@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-29 — Student release
+
+Pushed the portability/data/documentation history and regression release `29185e0` to the founder’s shared GitHub main and the managed project checkpoint. Fixed named lesson retrieval (`Explique-moi le logarithme` now selects `Fonction logarithme ln`) and portable relative PWA paths. The complete automated suite passes 92/92, typechecks and builds pass, and data validation returns no errors.
+
+Published the no-account static academy on `gh-pages` at https://roued69.github.io/Bac-Technqiue-2026-2027/. The Pages receipt confirms a public successful build, and unauthenticated HTTPS checks verify the entry, assets and matching offline-file hash. The actual offline HTML also opens through `file://` and starts a daily question. Static hosting uses embedded tutoring and local progress; founder APIs and paid AI belong to the separate backend deployment.
+
+Uploaded the offline HTML, inspected clean source ZIP, static build ZIP, audit, coverage, tests, documentation and knowledge exports to the private Prize2Pride Drive folder. Individual receipts and hashes are in `reports/delivery-manifest.json`; publication/access status and remaining work are in `FINAL-REPORT.md`.
+
 ## 2026-12-29 — Manus portability and validated expansion
 
 Imported the existing academy at revision `2866e5a15a807d3cc11c33eac8ff1b7435fbbf96` and recorded the baseline before fixes: 2,950 raw questions, 74 chapters/courses and 611 meaningful duplicate stems under the baseline normalization. The original npm install was blocked by an unavailable local Hatch SDK; four teacher binaries and the source snapshot were missing.

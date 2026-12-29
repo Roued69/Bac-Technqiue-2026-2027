@@ -1,0 +1,250 @@
+{
+  "runDate": "2026-12-29",
+  "repository": "https://github.com/Roued69/Bac-Technqiue-2026-2027",
+  "driveFolderId": "1hM799-qV_BIDwvyxjZLXF9tPem8b1TMs",
+  "driveFolderUrl": "https://drive.google.com/drive/folders/1hM799-qV_BIDwvyxjZLXF9tPem8b1TMs",
+  "containsSecrets": false,
+  "containsStudentData": false,
+  "uploads": [
+    {
+      "id": "1YW3T3PePviVWorSabbKq3TNVrBnqiexM",
+      "name": "prize2pride-offline-2026-12-29.html",
+      "webViewLink": "https://drive.google.com/file/d/1YW3T3PePviVWorSabbKq3TNVrBnqiexM/view?usp=drivesdk",
+      "localPath": "artifacts/prize2pride-offline.html",
+      "bytes": 13457436,
+      "sha256": "854412db699070dd65772c9b62d1e86cf0c3ff2f08e0461464e53e8393134a49"
+    },
+    {
+      "id": "18OMjNB04zJItKJHUy3vwahoQD8lmpOXH",
+      "name": "prize2pride-web-build.zip",
+      "webViewLink": "https://drive.google.com/file/d/18OMjNB04zJItKJHUy3vwahoQD8lmpOXH/view?usp=drivesdk",
+      "localPath": "artifacts/prize2pride-web-build.zip",
+      "bytes": 1539136,
+      "sha256": "ad6c13795b3a485dd841fc5cae00f3869e8bdbacd332395c1c2bdbf8e1fd4101"
+    },
+    {
+      "id": "1aTYM5h6fWoSiWW8CkC3p0V6jQb7XE--q",
+      "name": "AUDIT.md",
+      "webViewLink": "https://docs.google.com/document/d/1aTYM5h6fWoSiWW8CkC3p0V6jQb7XE--q/edit?usp=drivesdk&ouid=108425965217368251443&rtpof=true&sd=true",
+      "localPath": "AUDIT.md",
+      "bytes": 7669,
+      "sha256": "52736c7ab385dd63fca6064e5e189faa9d69af466a705388e7b799cd60b198b7"
+    },
+    {
+      "id": "1mxRnpijTbuMFAmhkblv3akrljxMRnO_O",
+      "name": "README.md",
+      "webViewLink": "https://docs.google.com/document/d/1mxRnpijTbuMFAmhkblv3akrljxMRnO_O/edit?usp=drivesdk&ouid=108425965217368251443&rtpof=true&sd=true",
+      "localPath": "README.md",
+      "bytes": 8781,
+      "sha256": "8135b3d1e7ff65871eaaa633392031fee0cef49607926e9a9bc3e43258f048ea"
+    },
+    {
+      "id": "1IZs_912XWTLyoVoxED9FMwSPfNqlARYO",
+      "name": "architecture.md",
+      "webViewLink": "https://docs.google.com/document/d/1IZs_912XWTLyoVoxED9FMwSPfNqlARYO/edit?usp=drivesdk&ouid=108425965217368251443&rtpof=true&sd=true",
+      "localPath": "architecture.md",
+      "bytes": 2225,
+      "sha256": "8ec32fe7aedca0e16cc84ac71e33fa79c485e6c6dd5f06b35e2bb126ac6403b6"
+    },
+    {
+      "id": "1eJR2gDiSGlwBVZH6ak3lxN5SNo-X9pH-",
+      "name": "requirements.md",
+      "webViewLink": "https://docs.google.com/document/d/1eJR2gDiSGlwBVZH6ak3lxN5SNo-X9pH-/edit?usp=drivesdk&ouid=108425965217368251443&rtpof=true&sd=true",
+      "localPath": "requirements.md",
+      "bytes": 2277,
+      "sha256": "6c00a702b2d4366d82d40027449454550f67e4b8f76a47bafbbb9b85622a5ab5"
+    },
+    {
+      "id": "1UYNypcT-cn3AKA-_f0o4ZHvjoImYAhOO",
+      "name": "ROADMAP.md",
+      "webViewLink": "https://docs.google.com/document/d/1UYNypcT-cn3AKA-_f0o4ZHvjoImYAhOO/edit?usp=drivesdk&ouid=108425965217368251443&rtpof=true&sd=true",
+      "localPath": "ROADMAP.md",
+      "bytes": 3856,
+      "sha256": "da5f266620557a8ac89ca1272e5592c46fcff8b64c90c2ebf2eb69b828287589"
+    },
+    {
+      "id": "1pbMUODIcD71eOw5iKt32lyGKDmkWLq_B",
+      "name": "CHANGELOG.md",
+      "webViewLink": "https://docs.google.com/document/d/1pbMUODIcD71eOw5iKt32lyGKDmkWLq_B/edit?usp=drivesdk&ouid=108425965217368251443&rtpof=true&sd=true",
+      "localPath": "CHANGELOG.md",
+      "bytes": 3827,
+      "sha256": "bca78d5c9e2de8feffc5f84640e2748f2bd90da06ba413c2be05bd2517091a71"
+    },
+    {
+      "id": "1PjC9kIp72G7tIxBOD0ERAOq5A5oX6cZD",
+      "name": "coverage.md",
+      "webViewLink": "https://docs.google.com/document/d/1PjC9kIp72G7tIxBOD0ERAOq5A5oX6cZD/edit?usp=drivesdk&ouid=108425965217368251443&rtpof=true&sd=true",
+      "localPath": "reports/coverage.md",
+      "bytes": 11655,
+      "sha256": "fbbb242fddeafd5770eb7d6ed415bedbb38040f960c8e1d74577600e8f608542"
+    },
+    {
+      "id": "1s4dAVFehD3X3DDR89P6Valt7PuLLy6Jq",
+      "name": "coverage.json",
+      "webViewLink": "https://drive.google.com/file/d/1s4dAVFehD3X3DDR89P6Valt7PuLLy6Jq/view?usp=drivesdk",
+      "localPath": "reports/coverage.json",
+      "bytes": 125954,
+      "sha256": "06d31a375d75ebb950364a3b05cdeb76d80e016afb0114ef749b7b2dad30eab2"
+    },
+    {
+      "id": "1Mn_Nyd1LBfQaHk2LTTTYHexBDi0N2YQh",
+      "name": "baseline-counts.json",
+      "webViewLink": "https://drive.google.com/file/d/1Mn_Nyd1LBfQaHk2LTTTYHexBDi0N2YQh/view?usp=drivesdk",
+      "localPath": "reports/baseline-counts.json",
+      "bytes": 26520,
+      "sha256": "fba76491ddeb9037871aaf896eadf2863356932fa4761ab11aa74c8ce61e66f9"
+    },
+    {
+      "id": "1YTCaWkvGXECUj-G3nOX_UWZoGZFT4m94",
+      "name": "tests.tap",
+      "webViewLink": "https://drive.google.com/file/d/1YTCaWkvGXECUj-G3nOX_UWZoGZFT4m94/view?usp=drivesdk",
+      "localPath": "reports/tests.tap",
+      "bytes": 21171,
+      "sha256": "eaabccb81bd74f6f81c504ec6e048af9a2dd53cc4b6c077d36aaf2a108763b9a"
+    },
+    {
+      "id": "1EbwCOfYyvt0AyjCva_Pxz-bSMdxRh3qu",
+      "name": "build-output.txt",
+      "webViewLink": "https://drive.google.com/file/d/1EbwCOfYyvt0AyjCva_Pxz-bSMdxRh3qu/view?usp=drivesdk",
+      "localPath": "reports/build-output.txt",
+      "bytes": 1167,
+      "sha256": "356fc4aa67ac444e5bff4bfaac4242120ad6b680ca5a1d674cd5aab6b71c9eef"
+    },
+    {
+      "id": "1_dAn_fCbjHsGRvKcfaFzsnnVJY0f3Bkn",
+      "name": "data-validation-output.txt",
+      "webViewLink": "https://drive.google.com/file/d/1_dAn_fCbjHsGRvKcfaFzsnnVJY0f3Bkn/view?usp=drivesdk",
+      "localPath": "reports/data-validation-output.txt",
+      "bytes": 1724,
+      "sha256": "aa09eead8f9a77970b74f4e76c02f9eade34db391a47b88ee9fd3a6e009ca58c"
+    },
+    {
+      "id": "1cPoANbcDbmeMhEt-reHKIx1BG9XgMpR7",
+      "name": "browser-smoke.json",
+      "webViewLink": "https://drive.google.com/file/d/1cPoANbcDbmeMhEt-reHKIx1BG9XgMpR7/view?usp=drivesdk",
+      "localPath": "reports/browser-smoke.json",
+      "bytes": 1208,
+      "sha256": "0c5a2bbe4b778e936474feac490c317218f7804c5a27b122df63ffd33aa59a31"
+    },
+    {
+      "id": "1iDj5Ypm6HE6sUwoytQ7NNz6K-jLMAuqP",
+      "name": "public-source-evidence.md",
+      "webViewLink": "https://docs.google.com/document/d/1iDj5Ypm6HE6sUwoytQ7NNz6K-jLMAuqP/edit?usp=drivesdk&ouid=108425965217368251443&rtpof=true&sd=true",
+      "localPath": "reports/public-source-evidence.md",
+      "bytes": 2946,
+      "sha256": "81630648a2427e3d60ce7cfa61e904273addb7a49b8035f35af05eac80819678"
+    },
+    {
+      "id": "1O39d1CnIyjKdn91njdY9edj5KiuSqG6x",
+      "name": "exercises.json",
+      "webViewLink": "https://drive.google.com/file/d/1O39d1CnIyjKdn91njdY9edj5KiuSqG6x/view?usp=drivesdk",
+      "localPath": "artifacts/exercises.json",
+      "bytes": 12829801,
+      "sha256": "39a93ea16b96b0668ab51c7b52ad7c2addc9483f0168dbaf0501a59da7b531c4"
+    },
+    {
+      "id": "1kiQrXMcRsj4tMYkxaCC_h94xB98X9EuK",
+      "name": "courses.json",
+      "webViewLink": "https://drive.google.com/file/d/1kiQrXMcRsj4tMYkxaCC_h94xB98X9EuK/view?usp=drivesdk",
+      "localPath": "artifacts/courses.json",
+      "bytes": 28059,
+      "sha256": "b8bb955804bc318b55997795e249da4c85f00716ee6f7eeec9510062ca923c65"
+    },
+    {
+      "id": "1sO1Lq8Xlew4ajTh09o_85lvLN2hZb-Wq",
+      "name": "knowledge.json",
+      "webViewLink": "https://drive.google.com/file/d/1sO1Lq8Xlew4ajTh09o_85lvLN2hZb-Wq/view?usp=drivesdk",
+      "localPath": "artifacts/knowledge.json",
+      "bytes": 62263,
+      "sha256": "a4b3d553b5e54fbc87639197e098f3897dfd1a22f8fed36e10986375931e8972"
+    },
+    {
+      "id": "1IhGAQs-ENLoS666eR-ejydA91bMqb2rD",
+      "name": "radar.json",
+      "webViewLink": "https://drive.google.com/file/d/1IhGAQs-ENLoS666eR-ejydA91bMqb2rD/view?usp=drivesdk",
+      "localPath": "artifacts/radar.json",
+      "bytes": 38613,
+      "sha256": "814a630e7fee25c388a2ae822928bd1672382f7f805512921fbdcbb526d65662"
+    },
+    {
+      "id": "1Q9-VOLfH96uJPnIKXiD9FN2pSW5UaEx-",
+      "name": "subjects.json",
+      "webViewLink": "https://drive.google.com/file/d/1Q9-VOLfH96uJPnIKXiD9FN2pSW5UaEx-/view?usp=drivesdk",
+      "localPath": "artifacts/subjects.json",
+      "bytes": 6547,
+      "sha256": "3c2f2ed6cbb9e58d9ec37b1a7698df0b22f96a0217169307270396a10b96424a"
+    },
+    {
+      "id": "1bCeI0Xn9usfOo5vBnZLe4MaGvg0S4dFN",
+      "name": "coefficients.json",
+      "webViewLink": "https://drive.google.com/file/d/1bCeI0Xn9usfOo5vBnZLe4MaGvg0S4dFN/view?usp=drivesdk",
+      "localPath": "artifacts/coefficients.json",
+      "bytes": 474,
+      "sha256": "895bab9a67d4f7bc38b0509a0242ca7f45d7b69aa1d475d2f4ddf9bbf5aa39f2"
+    },
+    {
+      "id": "1YaCVM_MT9WEekigNuEBft0S6r1IZazRo",
+      "name": "prize2pride-source-2026-12-29.zip",
+      "webViewLink": "https://drive.google.com/file/d/1YaCVM_MT9WEekigNuEBft0S6r1IZazRo/view?usp=drivesdk",
+      "localPath": "artifacts/prize2pride-source.zip",
+      "bytes": 4870160,
+      "sha256": "56ad1cbfab887879b4fb14b341a76d4d1c8a75485854342c03c31db1b315fe7c"
+    },
+    {
+      "id": "1RmBXhEifrG1_LbmDZ_PObaQ81xv_Yw-K",
+      "name": "release-package-check.md",
+      "webViewLink": "https://docs.google.com/document/d/1RmBXhEifrG1_LbmDZ_PObaQ81xv_Yw-K/edit?usp=drivesdk&ouid=108425965217368251443&rtpof=true&sd=true",
+      "localPath": "reports/release-package-check.md",
+      "bytes": 1530,
+      "sha256": "6239f3b26576af44f4b229452461e00ef2756485c51e2a146d56a432af790803"
+    },
+    {
+      "id": "1CONl91Os_zyhF3OKJB8aRdq9V_Q5hieb",
+      "name": "public-deployment-check.json",
+      "webViewLink": "https://drive.google.com/file/d/1CONl91Os_zyhF3OKJB8aRdq9V_Q5hieb/view?usp=drivesdk",
+      "localPath": "reports/public-deployment-check.json",
+      "bytes": 1744,
+      "sha256": "65a2a0466538a9fd483e32fef9c4c872de3746a29521e4bc3f33c36fd3c2be49"
+    },
+    {
+      "id": "1uDuAakZyn45xmWjJOiJM_W33mCsQEgBD",
+      "name": "managed-deployment-check.json",
+      "webViewLink": "https://drive.google.com/file/d/1uDuAakZyn45xmWjJOiJM_W33mCsQEgBD/view?usp=drivesdk",
+      "localPath": "reports/managed-deployment-check.json",
+      "bytes": 728,
+      "sha256": "c4295097a7b98a189150d5504960772ed04a3f51dabbcd473dfb06d402ff1c9b"
+    },
+    {
+      "id": "1wbTZaG0GVsN4wr6U0681vLQNXRjFt6K0",
+      "name": "offline-browser-check.json",
+      "webViewLink": "https://drive.google.com/file/d/1wbTZaG0GVsN4wr6U0681vLQNXRjFt6K0/view?usp=drivesdk",
+      "localPath": "reports/offline-browser-check.json",
+      "bytes": 756,
+      "sha256": "0776fcb6a4ee513c37ec979f15eef43747f21db612f1d37376698d5e6ca890f2"
+    },
+    {
+      "id": "1rMWzhsCwJYvIKIOtvK9xPk3lgeWfbHYi",
+      "name": "FINAL-REPORT.md",
+      "webViewLink": "https://docs.google.com/document/d/1rMWzhsCwJYvIKIOtvK9xPk3lgeWfbHYi/edit?usp=drivesdk&ouid=108425965217368251443&rtpof=true&sd=true",
+      "localPath": "FINAL-REPORT.md",
+      "bytes": 13963,
+      "sha256": "0df6eb21b7b0bf7156f972c06e2f20339a8ba2de1ea380bada965467487cafc2"
+    }
+  ],
+  "studentUrl": "https://roued69.github.io/Bac-Technqiue-2026-2027/",
+  "sourceCommit": "29185e09cb3726724b1541c3b05c58052ff1a870",
+  "pagesCommit": "3124dae9a9584d33f4074f990ccc805342c488fa",
+  "pagesPublic": true,
+  "managedDeployment": {
+    "url": "https://pridebac-qbfbv6po.manus.space",
+    "status": "published",
+    "visibility": "public",
+    "versionId": "29185e09cb3726724b1541c3b05c58052ff1a870"
+  },
+  "driveFolderPrivacy": "owner-only, verified by permissions read; no shares added",
+  "driveManifest": {
+    "id": "1EEgpwlCHITC2rXB-YHF4fKSri1nTB4E8",
+    "name": "delivery-manifest.json",
+    "webViewLink": "https://drive.google.com/file/d/1EEgpwlCHITC2rXB-YHF4fKSri1nTB4E8/view?usp=drivesdk"
+  }
+}

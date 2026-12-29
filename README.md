@@ -70,11 +70,13 @@ Prizer and Prizie are fictional adult AI-generated human portraits committed as 
 
 ## Portable deployment
 
+The verified public student academy is https://roued69.github.io/Bac-Technqiue-2026-2027/. No account is required. Its `gh-pages` branch contains the checked static build and the downloadable offline HTML; source and shared knowledge remain on `main`. This link runs the embedded tutor and local progress, not the private founder backend or live paid AI. GitHub built the branch successfully even though a subsequent Pages settings API call returned 403; the final Pages API receipt confirms `built` and `public:true`.
+
 The included `Dockerfile` installs, builds and starts Express with `PORT=3000`; `/api/health` is the unauthenticated health check. It can run on an ordinary container host. The Express production server serves the built `dist` client.
 
 `netlify.toml` supports a no-account static-only deployment of `dist`. Static hosting does not provide the founder API or live hosted tutor; local learning and the embedded tutor still work. No third-party hosting account has been created by this task.
 
-The Manus managed project is configured for static frontend plus container backend. First publication may be owner-only: choose **Public** in the publication card’s visibility selector before sending its URL to a student. That visibility setting is separate from the application’s no-account behavior.
+The full Manus academy is published publicly at https://pridebac-qbfbv6po.manus.space with static frontend plus container backend. The publish receipt and live-version check confirm release `29185e0`; no visibility change is needed. `/founder` loads the dashboard shell, while private operations fail closed until a server-only `FOUNDER_TOKEN` is configured. No live paid AI key is configured by default.
 
 ## Replacements and shared files
 

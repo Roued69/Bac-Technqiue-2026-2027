@@ -1,0 +1,51 @@
+{
+  "studentUrl": "https://roued69.github.io/Bac-Technqiue-2026-2027/",
+  "public": true,
+  "sourceCommit": "29185e09cb3726724b1541c3b05c58052ff1a870",
+  "pagesCommit": "3124dae9a9584d33f4074f990ccc805342c488fa",
+  "entryStatus": 200,
+  "checks": [
+    {
+      "url": "https://roued69.github.io/Bac-Technqiue-2026-2027/manifest.webmanifest",
+      "status": 200,
+      "bytes": 321
+    },
+    {
+      "url": "https://roued69.github.io/Bac-Technqiue-2026-2027/assets/index-DEHgJmI7.js",
+      "status": 200,
+      "bytes": 840102
+    },
+    {
+      "url": "https://roued69.github.io/Bac-Technqiue-2026-2027/assets/index-PZIZlNbn.css",
+      "status": 200,
+      "bytes": 24785
+    },
+    {
+      "url": "https://roued69.github.io/Bac-Technqiue-2026-2027/sw.js",
+      "status": 200,
+      "bytes": 1504
+    },
+    {
+      "url": "https://roued69.github.io/Bac-Technqiue-2026-2027/manifest.webmanifest",
+      "status": 200,
+      "bytes": 321
+    },
+    {
+      "url": "https://roued69.github.io/Bac-Technqiue-2026-2027/prize2pride-offline.html",
+      "status": 200,
+      "bytes": 13457436
+    }
+  ],
+  "browser": {
+    "entryLoadedWithoutAccount": true,
+    "dailyMissionStarted": true,
+    "questionCounter": "Question 1/10",
+    "firstQuestionChapter": "Fichiers & enregistrements",
+    "portraitsLoaded": true,
+    "horizontalOverflow": false,
+    "activeServiceWorker": "https://roued69.github.io/Bac-Technqiue-2026-2027/sw.js",
+    "cachedStudyAssets": 9,
+    "apiOrFounderCached": false
+  },
+  "notes": "Unauthenticated HTTPS checks and actual built-in browser mission; offline file SHA256 matches the local deliverable. Pages is static-only: embedded tutor, no founder API or live paid AI. Actual phone hardware remains unverified."
+}

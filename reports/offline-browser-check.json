@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-12-29T18:50:16Z",
+  "environment": "Manus Sandbox built-in browser",
+  "url": "file:///home/ubuntu/pridebac/artifacts/prize2pride-offline.html",
+  "title": "Prize2Pride Academy — Bac Sciences Techniques",
+  "entryLoaded": true,
+  "dailyMissionStarted": true,
+  "firstQuestion": "Compteurs — compteur modulo 6",
+  "questionCounter": "Question 1 / 10",
+  "horizontalOverflow": false,
+  "networkAssetsRequired": false,
+  "notes": "Opened the actual HTML file via file:// and clicked the daily mission. Only synthetic local testing was used. Actual Android/iOS file handling and microphone availability remain unverified. Core standalone scoring, correction, timer and backup behaviors are covered separately by persistent tests."
+}

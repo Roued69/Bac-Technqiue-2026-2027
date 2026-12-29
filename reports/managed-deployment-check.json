@@ -1,0 +1,33 @@
+{
+  "url": "https://pridebac-qbfbv6po.manus.space",
+  "status": "published",
+  "visibility": "public",
+  "versionId": "29185e09cb3726724b1541c3b05c58052ff1a870",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/founder",
+      "status": 200
+    },
+    {
+      "path": "/founder.js",
+      "status": 200
+    },
+    {
+      "path": "/api/founder/report",
+      "status": 503
+    }
+  ],
+  "notes": "Unauthenticated public HTTP checks. Founder operations return 503 because FOUNDER_TOKEN is not configured. No live founder AI key or student datastore is configured."
+}
