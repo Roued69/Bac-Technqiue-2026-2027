@@ -42,6 +42,10 @@ The student is in Tunisia and must open the academy and start learning immediate
 
 Both Muse and Manus Pro Unlimited use and grow the same whole Baccalauréat knowledge base inside the SaaS: **Baccalauréat Technique en toutes matières** — Technologie mécanique, Technologie électrique, Maths, Physique, Chimie, Informatique, Français, Anglais, Arabe and Philosophie. For every subject and chapter, build rich knowledge fiches (definitions, formulas, methods, typical bac question types, traps, worked examples), unlimited parametric exercises with computed answer keys, and retrieval so Prizer & Prizie can teach from the entire knowledge base in Arabic, French and English, everyday-example-first in Tunisian dialect. Every augmentation must be committed back to this repository so both sides always work from the same complete knowledge.
 
+## Teacher Mind / Exam Radar
+
+Augment the SaaS to model how Tunisian Sciences Techniques teachers think: research publicly available official programmes, past official subjects and corrections, and published devoirs/contrôles/synthèses anywhere on the web as inspiration. For each subject/chapter, capture favourite question types, recurring traps, marking habits, chapter frequency/weight and rotation patterns. Build an Exam Radar with honest probabilistic predictions (very likely / likely / possible — estimates from past patterns, never guarantees and never claimed knowledge of future exams), generate original teacher-style predicted exercises and mock exams with computed keys, and keep a growing index of public source links (links only, no verbatim copying of copyrighted tests/books) so the SaaS keeps growing more gigantic. Prizer & Prizie coach from this radar: teacher traps, daily predicted-question missions, weak + high-probability chapter priorities.
+
 ## Augmentation targets
 
 1. Hundreds of exercises and many courses/lessons for EACH subject, with verified answer keys; expand parametric generators so she never runs out of practice.
