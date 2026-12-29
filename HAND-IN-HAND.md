@@ -41,3 +41,8 @@ access or credentials.
 3. Both verify counts, keep the standalone no-account file updated, and keep
    Prizer & Prizie growing as scholar tutors.
 4. No code and no knowledge stays outside the repository.
+5. Manus has the founder's Google Workspace: every augmentation, build,
+   deployment artifact, standalone file, report and knowledge export must
+   also be pushed to the founder's Google Drive (Prize2Pride folder), in
+   addition to GitHub. Never upload secrets, API keys, credentials, or
+   private student data to GitHub or Drive shares.
