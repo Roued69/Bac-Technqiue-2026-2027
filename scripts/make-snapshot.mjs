@@ -29,6 +29,8 @@ const FILES = [
   "client/src/data.ts",
   "client/src/bank.ts",
   "client/src/courses.ts",
+  "client/src/knowledge.ts",
+  "client/src/radar.ts",
   "client/src/api.ts",
   "client/src/exportPackage.ts",
   "client/src/standalone.ts",

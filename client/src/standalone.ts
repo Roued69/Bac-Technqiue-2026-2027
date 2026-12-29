@@ -20,6 +20,10 @@ export interface StandaloneData {
   subjects: unknown;
   questions: unknown;
   courses: unknown;
+  knowledge: unknown;
+  radar: unknown;
+  teacherMind: unknown;
+  sourceIndex: unknown;
   coefficients: unknown;
   pastPapers: unknown;
   oldPapers: unknown;
@@ -134,6 +138,11 @@ body{background:#10131c;color:#f2efe6}.card,button{background:#1a1f2e;color:#f2e
 "use strict";
 var DATA = ${json};
 var SUBJECTS = DATA.subjects, QUESTIONS = DATA.questions, COURSES = DATA.courses;
+var KNOWLEDGE = DATA.knowledge || {}, RADAR = DATA.radar || [], TEACHER_MIND = DATA.teacherMind || [], SOURCE_INDEX = DATA.sourceIndex || [];
+var PREDICTED = QUESTIONS.filter(function(q){ return String(q.id).indexOf("pred-")===0; });
+function ficheCount(){ return Object.keys(KNOWLEDGE).length; }
+function radarOf(sid,ch){ for(var i=0;i<RADAR.length;i++){ if(RADAR[i].subject===sid&&RADAR[i].chapter===ch) return RADAR[i]; } return null; }
+function radarLabel(r){ return r.label==="very-likely"?"Très probable":r.label==="likely"?"Probable":"Possible"; }
 var COEFFICIENTS = DATA.coefficients;
 var LS_KEY = "prize2pride-academy-v1";
 var state = load();
@@ -202,7 +211,7 @@ function lessonCount(){
 var view="home", currentSubject=null, session=null, timerId=null;
 var app=document.getElementById("app"), nav=document.getElementById("mainNav");
 function renderNav(){
-  var items=[["home","🏠","Dar"],["subjects","📚","Mawed"],["tests","🧪","Tests"],["papers","📄","Sujets"],["progress","📈","Taqaddom"]];
+  var items=[["home","🏠","Dar"],["subjects","📚","Mawed"],["knowledge","🧠","Ma3rifa"],["radar","📡","Radar"],["tests","🧪","Tests"],["papers","📄","Sujets"],["progress","📈","Taqaddom"]];
   nav.innerHTML=items.map(function(it){
     return '<button type="button" data-nav="'+it[0]+'" class="'+(view===it[0]||(it[0]==="subjects"&&view==="subject")?"on":"")+'"><span>'+it[1]+'</span>'+it[2]+'</button>';
   }).join("");
@@ -217,6 +226,8 @@ function render(){
   if(view==="home") renderHome();
   else if(view==="subjects") renderSubjects();
   else if(view==="subject") renderSubject();
+  else if(view==="knowledge") renderKnowledge();
+  else if(view==="radar") renderRadar();
   else if(view==="tests") renderTests();
   else if(view==="papers") renderPapers();
   else if(view==="progress") renderProgress();
@@ -227,7 +238,7 @@ function renderHome(){
   var st=stats(), goalPct=Math.min(100,Math.round(st.today/state.goal*100));
   var html='<section class="card navy"><h2>'+(state.name?("Ahla "+esc(state.name)+" 👋"):"Ahla bik fi Prize2Pride 👋")+'</h2>'
     +'<p style="margin:0 0 10px;opacity:.92">Mission el youm testanna fik: '+QUESTIONS.length+' exercice (mi2at fi koll matière), '
-    +lessonCount()+' leçons, w Prizer w Prizie ma3ak fi el صندوق el sghir louta. Beshwaya beshwaya, koll nhar khotwa.</p>'
+    +lessonCount()+' leçons, '+ficheCount()+' fiches de connaissances, Exam Radar, w Prizer w Prizie ma3ak fi el صندوق el sghir louta. Beshwaya beshwaya, koll nhar khotwa.</p>'
     +'<div class="grid3"><div class="stat"><b>'+st.level+'</b><span>Niveau</span></div>'
     +'<div class="stat"><b>'+st.xp+'</b><span>XP</span></div>'
     +'<div class="stat"><b>🔥 '+st.streak+'</b><span>Jours de suite</span></div></div>'
@@ -241,7 +252,12 @@ function renderHome(){
     +'<button data-act="mistakes">🧹 Aghlati ('+st.mistakes.length+')</button>'
     +'<button data-act="bonus">🎁 Question bonus</button>'
     +'<button data-act="boss">👑 Boss Level</button>'
-    +'<button data-act="tests">🧪 Tests /20</button></div></section>'
+    +'<button data-act="tests">🧪 Tests /20</button></div>'
+    +'<div class="grid2" style="margin-top:10px">'
+    +'<button data-act="knowledge">🧠 Bibliothèque el ma3rifa ('+ficheCount()+' fiches)</button>'
+    +'<button data-act="radar">📡 Teacher Mind / Exam Radar</button></div>'
+    +'<button class="btn" data-act="predicted" style="margin-top:10px;background:#6741d9;border-color:#6741d9">🎯 Mission prédiction prof el youm (10)</button>'
+    +'<p class="dim">Estimations honnêtes d\\'après les sujets publics — jamais des garanties ni les questions du bac.</p></section>'
     +weeklyMission(st)
     +'<section class="card"><h2>🏅 Badges</h2><div>'
     +badges(st).map(function(b){ return '<span class="badge'+(b.got?"":" off")+'"><i>'+b.icon+'</i>'+esc(b.label)+'</span>'; }).join("")
@@ -301,7 +317,8 @@ function renderSubject(){
     if(course){
       html+='<div class="lesson"><p style="margin:0 0 8px">🏠 <b>Exemple mel hayat:</b> '+esc(course.ex)+'</p>'
         +'<p style="margin:0 0 8px">📐 <b>El 9a3da el رسمية:</b> '+esc(course.rule)+'</p>'
-        +'<p style="margin:0">⚠️ <b>Fakh el bac:</b> '+esc(course.trap)+'</p></div>'
+        +'<p style="margin:0 0 8px">⚠️ <b>Fakh el bac:</b> '+esc(course.trap)+'</p>'
+        +ficheHtml(s.id,ch)+'</div>'
         +'<details><summary style="font-weight:800;padding:8px 0;cursor:pointer">✏️ Exemples corrigés pas à pas ('+Math.min(10,n)+')</summary>'
         +chQs.slice(0,6).map(function(q,i){
             return '<div class="lesson"><p style="margin:0 0 6px" dir="auto"><b>Leçon '+(i+2)+'.</b> '+esc(q.q)+'</p>'
@@ -316,6 +333,98 @@ function renderSubject(){
   });
   app.innerHTML=html+'</section>';
 }
+
+function ficheHtml(sid,ch){
+  var f=KNOWLEDGE[sid+"|"+ch]; if(!f) return "";
+  var r=radarOf(sid,ch);
+  return '<div style="border-top:1px dashed #c9a227;margin-top:8px;padding-top:8px">'
+    +'<p style="margin:0 0 6px"><b>🧠 Fiche de connaissances</b></p>'
+    +'<p style="margin:0 0 6px">📖 <b>Définitions:</b> '+esc(f.definitions.join(" · "))+'</p>'
+    +'<p style="margin:0 0 6px">📐 <b>Formules:</b> '+esc(f.formulas.join(" · "))+'</p>'
+    +'<p style="margin:0 0 6px">🪜 <b>Méthodes:</b> '+esc(f.methods.join(" · "))+'</p>'
+    +'<p style="margin:0 0 6px">🎯 <b>Types de questions au bac:</b> '+esc(f.questionTypes.join(" · "))+'</p>'
+    +'<p style="margin:0 0 6px">🪤 <b>Pièges des professeurs:</b> '+esc(f.traps.join(" · "))+'</p>'
+    +(r?'<p style="margin:0">📡 <b>Exam Radar:</b> '+radarLabel(r)+' ~'+r.score+'% — '+esc(r.teacherLove)+' '+esc(r.rotation)+' (estimation honnête, pas une garantie.)</p>':"")
+    +'</div>';
+}
+var knowledgeQuery="";
+function renderKnowledge(){
+  var toks=tokens(knowledgeQuery);
+  var rows=[];
+  SUBJECTS.forEach(function(s){ s.chapters.forEach(function(ch){
+    var f=KNOWLEDGE[s.id+"|"+ch]; if(!f) return;
+    var hay=norm(s.label+" "+s.short+" "+ch+" "+f.keywords+" "+f.definitions.join(" ")+" "+f.formulas.join(" ")+" "+f.methods.join(" "));
+    var score=0; toks.forEach(function(w){ if(hay.indexOf(w)>=0) score+=w.length; });
+    if(!toks.length||score>0) rows.push({s:s,ch:ch,score:score});
+  }); });
+  rows.sort(function(a,b){ return b.score-a.score; });
+  var html='<section class="card"><h2>🧠 Bibliothèque el ma3rifa — koll el mawed</h2>'
+    +'<p class="dim">'+ficheCount()+' fiches: définitions, formules, méthodes, types de questions, pièges des professeurs. Lawwej b kelma (français, derja, عربي, English). Prizer w Prizie yesta3mlou nafs el fiches.</p>'
+    +'<input id="knowledgeSearch" type="search" placeholder="Lawwej: logarithme, GRAFCET, dosage, مقال, passive…" value="'+esc(knowledgeQuery)+'" aria-label="Rechercher dans la base de connaissances">'
+    +'<p class="dim" role="status">'+rows.length+' fiche(s)</p></section>';
+  rows.slice(0,40).forEach(function(row){
+    var course=COURSES[row.s.id+"|"+row.ch];
+    html+='<section class="card"><h3 style="margin-top:0">'+esc(row.ch)+'</h3>'
+      +'<p class="dim">'+esc(row.s.label)+'</p>'
+      +(course?'<p>🏠 <b>Exemple mel hayat:</b> '+esc(course.ex)+'</p><p>📐 <b>El 9a3da:</b> '+esc(course.rule)+'</p>':"")
+      +ficheHtml(row.s.id,row.ch)
+      +'<button class="btn-navy" data-chapter-practice="'+esc(row.ch)+'" data-subject-practice="'+row.s.id+'" style="margin-top:10px">▶️ Entraîner ce chapitre</button></section>';
+  });
+  if(!rows.length) html+='<section class="card"><p>Ma l9ina hata fiche. Jarreb esm el chapitre, walla es2el Prizer w Prizie bel مايك 🎙️</p></section>';
+  app.innerHTML=html;
+  var input=document.getElementById("knowledgeSearch");
+  if(input){ input.addEventListener("input",function(){ knowledgeQuery=input.value; var pos=input.selectionStart; renderKnowledge(); var el=document.getElementById("knowledgeSearch"); if(el){ el.focus(); try{ el.setSelectionRange(pos,pos); }catch(e){} } }); }
+}
+function predictedQuestions(count){
+  var st=stats(), weakKeys={};
+  st.weak.forEach(function(w){ weakKeys[w.subject+"|"+w.chapter]=true; });
+  var sorted=RADAR.slice().sort(function(a,b){
+    return (b.score+(weakKeys[b.subject+"|"+b.chapter]?25:0))-(a.score+(weakKeys[a.subject+"|"+a.chapter]?25:0));
+  });
+  var picked=[], seen={};
+  sorted.slice(0,8).forEach(function(r){
+    PREDICTED.filter(function(q){ return q.subject===r.subject&&q.chapter===r.chapter&&!seen[q.id]; })
+      .slice(0,2).forEach(function(q){ if(picked.length<count){ picked.push(q); seen[q.id]=true; } });
+  });
+  shuffle(PREDICTED).forEach(function(q){ if(picked.length<count&&!seen[q.id]){ picked.push(q); seen[q.id]=true; } });
+  return picked.slice(0,count);
+}
+function renderRadar(){
+  var st=stats(), weakKeys={};
+  st.weak.forEach(function(w){ weakKeys[w.subject+"|"+w.chapter]=true; });
+  var priorities=RADAR.slice().sort(function(a,b){
+    return (b.score+(weakKeys[b.subject+"|"+b.chapter]?25:0))-(a.score+(weakKeys[a.subject+"|"+a.chapter]?25:0));
+  }).slice(0,5);
+  var html='<section class="card navy"><h2>📡 Teacher Mind / Exam Radar</h2>'
+    +'<p style="opacity:.92;line-height:1.6">Kifeh yfakkrou asatdhet el Bac Technique: chnowa y7ebbou ye9tar7ou, el fakhakh elli yet3awdou, w el chapitres el akther i7timalan.</p>'
+    +'<p style="line-height:1.6">⚖️ Estimations d\\'après les motifs des sujets publics passés — jamais des garanties ni les questions du prochain examen. Ma na9rawch el afkar: na9raw el programme w el sujets w el devoirs el manshoura ('+SOURCE_INDEX.length+' sources), w nsan3ou exercices originaux.</p>'
+    +'<div class="grid2"><button class="btn" data-act="predicted">🎯 Mission prédiction (10)</button>'
+    +'<button class="btn-gold" data-act="predicted-mock">📡 Examen blanc prédiction (20)</button></div>'
+    +'<p class="dim" style="color:#f2c14e">'+PREDICTED.length+' exercices originaux « prédiction prof » b corrigés calculés.</p></section>'
+    +'<section class="card"><h2>🎯 Priorités mta3ek: faibles × très probables</h2>'
+    +priorities.map(function(r,i){
+        return '<p style="margin:8px 0"><b>'+(i+1)+'. '+esc(r.chapter)+'</b> — '+radarLabel(r)+' ~'+r.score+'%'
+          +(weakKeys[r.subject+"|"+r.chapter]?" · chapitre faible 🎯":"")
+          +'<br><span class="dim">'+esc(r.subjectLabel)+' · El asatdha y7ebbou: '+esc(r.teacherLove)+'</span></p>';
+      }).join("")+'</section>'
+    +'<section class="card"><h2>🧠 Kifeh yfakkrou el asatdha</h2>'
+    +TEACHER_MIND.map(function(m){
+        var s=subj(m.subject);
+        return '<details style="margin:8px 0"><summary style="font-weight:800;cursor:pointer">'+s.icon+' '+esc(s.label)+'</summary>'
+          +'<p>'+esc(m.mindset)+'</p><p><b>Formats favoris:</b> '+esc(m.favouriteFormats.join(" · "))+'</p>'
+          +'<p><b>Correction:</b> '+esc(m.markingHabits.join(" · "))+'</p>'
+          +'<p><b>Difficulté:</b> '+esc(m.difficultyProgression)+'</p></details>';
+      }).join("")+'</section>'
+    +'<section class="card"><h2>📊 Koll el chapitres bel Radar</h2>'
+    +RADAR.slice().sort(function(a,b){ return b.score-a.score; }).map(function(r){
+        return '<div class="chapter"><b>'+esc(r.chapter)+'</b> <span class="tag">'+radarLabel(r)+' ~'+r.score+'%</span>'
+          +'<p class="dim" style="margin:4px 0">'+esc(r.subjectLabel)+' · '+esc(r.rotation)+'</p>'
+          +'<div class="bar" style="background:#e3ded2"><i style="width:'+r.score+'%;background:#c9a227"></i></div>'
+          +'<p style="margin:6px 0">🎯 '+esc(r.teacherLove)+'</p></div>';
+      }).join("")+'</section>';
+  app.innerHTML=html;
+}
+
 function renderTests(){
   var opts=SUBJECTS.map(function(s){
     var n=QUESTIONS.filter(function(q){return q.subject===s.id;}).length;
@@ -386,7 +495,13 @@ function renderPapers(){
     +'<p class="dim">El liens hedhom y7ellou sujets رسمية mel internet (lazem connexion lel liens bark; el academy el kolha tekhdem offline). '
     +'W ken t7eb, es2el Prizer w Prizie: y3allmouk men ay examen 9dim خطوة بخطوة.</p>'
     +'<h3>Sujets récents</h3>'+list(DATA.pastPapers)
-    +'<h3>Examens 9dom (2010–2021)</h3>'+list(DATA.oldPapers)+'</section>';
+    +'<h3>Examens 9dom (2010–2021)</h3>'+list(DATA.oldPapers)
+    +'<h3>📡 Index des sources publiques ('+SOURCE_INDEX.length+') — yekber koll 3am</h3>'
+    +'<p class="dim">Programme officiel, sujets/corrigés publiés, devoirs de synthèse publiés: liens seulement, aucun contenu copié. Inspiration du Radar et des exercices originaux.</p>'
+    +SOURCE_INDEX.map(function(src){
+        return '<a class="paper" href="'+esc(src.url)+'" target="_blank" rel="noopener">📚 '+esc(src.label)
+          +'<small style="display:block" class="dim">'+esc(src.kind)+' · Inspire: '+esc(src.inspires)+'</small></a>';
+      }).join("")+'</section>';
 }
 function renderProgress(){
   var st=stats(), acc=st.total?Math.round(st.correct/st.total*100):0;
@@ -538,6 +653,7 @@ app.addEventListener("click",function(e){
   if(subjBtn){ currentSubject=subjBtn.getAttribute("data-subject"); view="subject"; render(); window.scrollTo(0,0); return; }
   var chP=e.target.closest("[data-chapter-practice]");
   if(chP){
+    if(chP.getAttribute("data-subject-practice")) currentSubject=chP.getAttribute("data-subject-practice");
     var ch=chP.getAttribute("data-chapter-practice");
     var pool=QUESTIONS.filter(function(q){return q.subject===currentSubject&&q.chapter===ch;});
     startSession("chapter","Entraînement — "+ch,shuffle(pool).slice(0,10),false,0); return;
@@ -560,6 +676,10 @@ app.addEventListener("click",function(e){
   if(a==="home") go("home");
   else if(a==="subjects") go("subjects");
   else if(a==="tests") go("tests");
+  else if(a==="knowledge") go("knowledge");
+  else if(a==="radar") go("radar");
+  else if(a==="predicted") startSession("test","🎯 Mission prédiction prof — estimations honnêtes",predictedQuestions(10),true,10*60);
+  else if(a==="predicted-mock") startSession("test","📡 Examen blanc prédiction prof (original)",shuffle(PREDICTED).slice(0,20),true,20*60);
   else if(a==="daily") startSession("daily","Mission el youm 🎯",dailyQuestions(),false,0);
   else if(a==="mistakes"){
     if(!st.mistakes.length){ alert("Ma 3andek hata ghalta testanna — bravo! 🎉 A3mel mission jdida."); return; }
@@ -634,8 +754,8 @@ var T={
   ar:{title:"Prizer & Prizie — Astra 7.5",sub:"أساتذتك في Prize2Pride · عربي · Français · English",
     both:"الزوز مع بعضهم",placeholder:"اكتب سؤالك… أي مادة، أي درس، أي تمرين",send:"ابعث",mic:"🎙️ احكي",
     listening:"نسمع فيك… احكي توا 🎙️",voiceOn:"🔊 الصوت",voiceOff:"🔇 الصوت",convo:"🗣️ محادثة بالمايك",
-    chips:["علّمني درس صعيب بمثال من الحياة","درّبني بسؤال من أضعف فصل عندي","علّمني من امتحان قديم","شنوّة خطتي اليوم؟","قولي نكتة 😄"],
-    greet:function(n,st){return "أهلا "+(n||"بطلتي")+"! احنا Prizer و Prizie، أساتذتك. عندي في يدي "+QUESTIONS.length+" تمرين بالتصحيح، "+Object.keys(COURSES).length+" درس، والتيستات والامتحانات القديمة. اليوم عملت "+st.today+" من "+state.goal+" تمرين"+(st.mistakes.length?"، وعندك "+st.mistakes.length+" غلطة نعاودوها مع بعضنا":"")+". اسألني بالمايك ولا اكتب، على أي حاجة في الباك!";},
+    chips:["علّمني درس صعيب بمثال من الحياة","درّبني بسؤال من أضعف فصل عندي","علّمني من امتحان قديم","شنوّة خطتي اليوم؟","شنوّة يحبّوا الأساتذة يقترحوا؟ 📡","تحدّي ممتع 🎮","قولي نكتة 😄"],
+    greet:function(n,st){return "أهلا "+(n||"بطلتي")+"! احنا Prizer و Prizie، أساتذتك. عندي في يدي "+QUESTIONS.length+" تمرين بالتصحيح، "+Object.keys(COURSES).length+" درس، "+ficheCount()+" fiche معرفة، Exam Radar، والتيستات والامتحانات القديمة. اليوم عملت "+st.today+" من "+state.goal+" تمرين"+(st.mistakes.length?"، وعندك "+st.mistakes.length+" غلطة نعاودوها مع بعضنا":"")+". اسألني بالمايك ولا اكتب، على أي حاجة في الباك!";},
     planTitle:"📋 خطتك اليوم",quizTitle:"سؤال التمرين",another:"سؤال آخر",teachMore:"فسّرلي الدرس",
     micNo:"المايك ما يخدمش في المتصفح هذا. جرّب Chrome، ولا اكتب سؤالك هنا — أنا معاك في الحالتين.",
     notFound:"سؤال باهي! ما لقيتش الدرس هذا بالضبط في البيانات اللي عندي. جرّب تسمّي المادة والفصل، مثال: «علّمني اللوغاريتم» ولا «درّبني فيزياء»، ولا اختار من الأزرار اللي تحت.",
@@ -643,8 +763,8 @@ var T={
   fr:{title:"Prizer & Prizie — Astra 7.5",sub:"Tes professeurs Prize2Pride · عربي · Français · English",
     both:"Les deux ensemble",placeholder:"Écris ta question… toute matière, tout cours",send:"Envoyer",mic:"🎙️ Parler",
     listening:"On t'écoute… parle maintenant 🎙️",voiceOn:"🔊 Voix",voiceOff:"🔇 Voix",convo:"🗣️ Conversation micro",
-    chips:["Explique-moi un cours difficile","Entraîne-moi sur mon chapitre faible","Apprends-moi un ancien examen","Quel est mon plan aujourd'hui ?","Raconte-moi une blague 😄"],
-    greet:function(n,st){return "Bonjour "+(n||"championne")+" ! Nous sommes Prizer et Prizie, tes professeurs. J'ai avec moi "+QUESTIONS.length+" exercices corrigés, "+Object.keys(COURSES).length+" cours, les tests et les anciens examens. Aujourd'hui : "+st.today+"/"+state.goal+" exercices"+(st.mistakes.length?", et "+st.mistakes.length+" erreurs à refaire ensemble":"")+". Parle au micro ou écris, demande-moi tout sur le bac !";},
+    chips:["Explique-moi un cours difficile","Entraîne-moi sur mon chapitre faible","Apprends-moi un ancien examen","Quel est mon plan aujourd'hui ?","Que proposent les professeurs ? 📡","Défi fun 🎮","Raconte-moi une blague 😄"],
+    greet:function(n,st){return "Bonjour "+(n||"championne")+" ! Nous sommes Prizer et Prizie, tes professeurs. J'ai avec moi "+QUESTIONS.length+" exercices corrigés, "+Object.keys(COURSES).length+" cours, "+ficheCount()+" fiches de connaissances, l\\'Exam Radar, les tests et les anciens examens. Aujourd'hui : "+st.today+"/"+state.goal+" exercices"+(st.mistakes.length?", et "+st.mistakes.length+" erreurs à refaire ensemble":"")+". Parle au micro ou écris, demande-moi tout sur le bac !";},
     planTitle:"📋 Ton plan aujourd'hui",quizTitle:"Question d'entraînement",another:"Autre question",teachMore:"Explique le cours",
     micNo:"Le micro ne marche pas dans ce navigateur. Essaie Chrome, ou écris ta question ici — je suis avec toi dans les deux cas.",
     notFound:"Bonne question ! Je n'ai pas trouvé exactement ce cours dans mes données. Nomme la matière et le chapitre, par exemple « explique-moi le logarithme » ou « entraîne-moi en physique », ou choisis un bouton ci-dessous.",
@@ -652,8 +772,8 @@ var T={
   en:{title:"Prizer & Prizie — Astra 7.5",sub:"Your Prize2Pride teachers · عربي · Français · English",
     both:"Both together",placeholder:"Ask anything… any subject, lesson, exercise",send:"Send",mic:"🎙️ Speak",
     listening:"Listening… speak now 🎙️",voiceOn:"🔊 Voice",voiceOff:"🔇 Voice",convo:"🗣️ Mic conversation",
-    chips:["Teach me a hard lesson","Train me on my weakest chapter","Teach me from an old exam","What is my plan today?","Tell me a joke 😄"],
-    greet:function(n,st){return "Hello "+(n||"champion")+"! We are Prizer and Prizie, your teachers. I carry "+QUESTIONS.length+" corrected exercises, "+Object.keys(COURSES).length+" lessons, the tests and the old exams. Today: "+st.today+"/"+state.goal+" exercises"+(st.mistakes.length?", with "+st.mistakes.length+" mistakes to redo together":"")+". Speak into the mic or type — ask me anything about the bac!";},
+    chips:["Teach me a hard lesson","Train me on my weakest chapter","Teach me from an old exam","What is my plan today?","What do teachers love to propose? 📡","Fun challenge 🎮","Tell me a joke 😄"],
+    greet:function(n,st){return "Hello "+(n||"champion")+"! We are Prizer and Prizie, your teachers. I carry "+QUESTIONS.length+" corrected exercises, "+Object.keys(COURSES).length+" lessons, "+ficheCount()+" knowledge fiches, the Exam Radar, the tests and the old exams. Today: "+st.today+"/"+state.goal+" exercises"+(st.mistakes.length?", with "+st.mistakes.length+" mistakes to redo together":"")+". Speak into the mic or type — ask me anything about the bac!";},
     planTitle:"📋 Your plan today",quizTitle:"Training question",another:"Another question",teachMore:"Explain the lesson",
     micNo:"The mic does not work in this browser. Try Chrome, or type your question here — I am with you either way.",
     notFound:"Good question! I could not find that exact lesson in my data. Name the subject and chapter, for example “teach me logarithms” or “train me in physics”, or tap a button below.",
@@ -844,7 +964,8 @@ function findChapter(text){
   var toks=tokens(text), best=null, bestScore=0;
   SUBJECTS.forEach(function(s){
     s.chapters.forEach(function(ch){
-      var hay=norm(s.label+" "+s.short+" "+ch);
+      var f=KNOWLEDGE[s.id+"|"+ch], r=radarOf(s.id,ch);
+      var hay=norm(s.label+" "+s.short+" "+ch+" "+(f?f.keywords+" "+f.definitions.join(" ")+" "+f.formulas.join(" "):"")+" "+(r?r.teacherLove:""));
       var score=0;
       toks.forEach(function(w){ if(hay.indexOf(w)>=0) score+=w.length; });
       if(score>bestScore){ bestScore=score; best={subject:s.id,chapter:ch,score:score}; }
@@ -869,7 +990,8 @@ function lessonHtml(subjectId,chapter){
   var html='<div class="lesson"><b>📚 '+esc(subj(subjectId).label)+' — '+esc(chapter)+'</b>'
     +'<p style="margin:8px 0">🏠 <b>Exemple mel hayat:</b> '+esc(course.ex)+'</p>'
     +'<p style="margin:8px 0">📐 <b>El 9a3da el رسمية:</b> '+esc(course.rule)+'</p>'
-    +'<p style="margin:8px 0">⚠️ <b>Fakh el bac:</b> '+esc(course.trap)+'</p>';
+    +'<p style="margin:8px 0">⚠️ <b>Fakh el bac:</b> '+esc(course.trap)+'</p>'
+    +ficheHtml(subjectId,chapter);
   if(worked){
     html+='<p style="margin:8px 0">✏️ <b>Exemple corrigé:</b> <span dir="auto">'+esc(worked.q)+'</span><br>'
       +'El jawab: <b dir="auto">'+esc(worked.choices[worked.answer])+'</b> — '+esc(worked.explain)+'</p>';
@@ -885,14 +1007,17 @@ function teachChapter(subjectId,chapter){
     :state.lang==="fr"
     ?"D'accord, je t'explique "+chapter+" : d'abord un exemple de la vie, puis la règle officielle, puis un exemple corrigé. Lis doucement, puis essaie le mini-quiz."
     :"Okay, let me teach you "+chapter+": first an everyday example, then the official rule, then a worked example. Read slowly, then try the mini-quiz.";
-  pushMsg(who,intro,lessonHtml(subjectId,chapter));
+  var check=state.lang==="ar"?" قبل ما نكملوا: جرّب تقولّي بكلماتك شنوّة فهمت من المثال، وبعد نصلّحوا مع بعضنا."
+    :state.lang==="fr"?" Avant de continuer : réexplique-moi avec tes mots ce que tu as compris de l\\'exemple, on corrige ensemble."
+    :" Before we continue: tell me in your own words what you understood from the example, we will fix it together.";
+  pushMsg(who,intro+check,lessonHtml(subjectId,chapter));
   speak(intro+(course?" "+course.ex+" "+course.rule:""),who);
   if(state.teacher==="both") addPrizieLine();
 }
 function addPrizieLine(){
   var lines={
     ar:"وأنا معاك زادة! كان فهمت المثال متاع الحياة، القاعدة تولّي ساهلة. جرّب سؤال واحد توا ونشوفوا مع بعضنا 💛",
-    fr:"Et moi aussi je suis là ! Si l'exemple de la vie est clair, la règle devient facile. Essaie une question maintenant, on regarde ensemble 💛",
+    fr:"Et moi aussi je suis là ! Si l\\'exemple de la vie est clair, la règle devient facile. Essaie une question maintenant, on regarde ensemble 💛",
     en:"And I am here too! If the everyday example makes sense, the rule becomes easy. Try one question now and we will look together 💛"
   };
   setTimeout(function(){ pushMsg("prizie",lines[state.lang]||lines.ar); },600);
@@ -938,7 +1063,7 @@ function answerQuiz(i){
   var joke=Math.random()<0.35?" "+JOKES[state.lang][Math.floor(Math.random()*JOKES[state.lang].length)]:"";
   var text=ok?praise+joke
     :(state.lang==="ar"?"قريب! ما يهمّش، الغلطة هي المعلّم الأوّل 🌱 الجواب الصحيح هو "+"ABCD"[q.answer]+". شوف المثال والتصحيح، وبعد نعاودوها حتى تثبت."
-      :state.lang==="fr"?"Presque ! Ce n'est rien, l'erreur est le premier professeur 🌱 La bonne réponse est "+"ABCD"[q.answer]+". Regarde l'exemple et la correction, on la refera jusqu'à ce qu'elle soit solide."
+      :state.lang==="fr"?"Presque ! Ce n'est rien, l'erreur est le premier professeur 🌱 La bonne réponse est "+"ABCD"[q.answer]+". Regarde l\\'exemple et la correction, on la refera jusqu'à ce qu'elle soit solide."
       :"Almost! It is okay, mistakes are the first teacher 🌱 The right answer is "+"ABCD"[q.answer]+". Look at the example and correction; we will redo it until it sticks.");
   var html='<div class="lesson"><p style="margin:0 0 8px">🏠 '+esc(q.example)+'</p>'
     +'<p style="margin:0 0 8px">📐 '+esc(q.explain)+'</p>'
@@ -999,6 +1124,41 @@ function askTeacher(text){
     if(state.teacher==="both") setTimeout(function(){ giveQuiz(null); },900);
     return;
   }
+  if(/رادار|radar|يحبّوا الأساتذة|يحبو الاساتذه|proposent les professeurs|teachers love|prédiction|prediction|احتمال/.test(n)){
+    var stR=stats(), weakKeysR={};
+    stR.weak.forEach(function(w){ weakKeysR[w.subject+"|"+w.chapter]=true; });
+    var prio=RADAR.slice().sort(function(a,b){
+      return (b.score+(weakKeysR[b.subject+"|"+b.chapter]?25:0))-(a.score+(weakKeysR[a.subject+"|"+a.chapter]?25:0));
+    }).slice(0,3);
+    var whoR=state.teacher==="prizie"?"prizie":"prizer";
+    var msgR=(state.lang==="ar"
+      ?"الأساتذة يحبّوا الفخاخ والأسئلة اللي شفتها في المواضيع المنشورة. أولوياتك توا (تقديرات، موش ضمانات): "
+      :state.lang==="fr"
+      ?"Les professeurs adorent les pièges et formats vus dans les sujets publics. Tes priorités (estimations, pas des garanties) : "
+      :"Teachers love the traps and formats seen in public papers. Your priorities (estimates, not guarantees): ")
+      +prio.map(function(r){ return r.chapter+" ("+radarLabel(r)+" ~"+r.score+"%)"; }).join(" · ")
+      +(state.lang==="ar"?". ندرّبك توا بسؤال prédiction prof أصلي من الأوّل فيهم:"
+        :state.lang==="fr"?". Je t\'entraîne maintenant avec une question prédiction prof originale sur le premier :"
+        :". Now a teacher-prediction original question on the first one:");
+    pushMsg(whoR,msgR); speak(msgR,whoR);
+    setTimeout(function(){
+      var pool=PREDICTED.filter(function(q){ return q.subject===prio[0].subject&&q.chapter===prio[0].chapter; });
+      if(pool.length){ pendingQuiz=shuffle(pool)[0];
+        pushMsg(whoR,state.lang==="ar"?"يالله، سؤال التحدّي:":state.lang==="fr"?"Allez, question défi :":"Here is your challenge question:",quizHtml(pendingQuiz));
+      } else giveQuiz(null);
+    },800);
+    return;
+  }
+  if(/تحدّي|تحدي|لعبة|défi|defi|jeu|game|challenge/.test(n)){
+    var whoG2=state.teacher==="prizer"?"prizer":"prizie";
+    var jokeG=JOKES[state.lang][Math.floor(Math.random()*JOKES[state.lang].length)];
+    var msgG=(state.lang==="ar"?"تحدّي ممتع! نقاط، ضحكة، وسؤال بسؤال — نبداو ساهل ونصعّبوا بشوية. "
+      :state.lang==="fr"?"Défi fun ! Points, blague, question par question — on commence facile et on monte doucement. "
+      :"Fun challenge! Points, a joke, one question at a time — start easy, then level up. ")+jokeG;
+    pushMsg(whoG2,msgG); speak(msgG,whoG2);
+    setTimeout(function(){ giveQuiz(null); },900);
+    return;
+  }
   if(/خطت|خطة|plan|programme du jour|today/.test(n)){ dailyPlan(); return; }
   if(/ضعف|faible|weak|اغلاط|أغلاط|erreurs|mistakes/.test(n)&&!/درّب|درب|سؤال|question|quiz|entrain|train/.test(n)){
     var st=stats(), whoW=state.teacher==="prizie"?"prizie":"prizer";
@@ -1043,7 +1203,7 @@ function askTeacher(text){
   if(fq){
     var whoQ=state.teacher==="prizie"?"prizie":"prizer";
     var introQ=state.lang==="ar"?"لقيت تمرين يشبه سؤالك في البنك متاعي. شوف المثال من الحياة والتصحيح:"
-      :state.lang==="fr"?"J'ai trouvé un exercice proche de ta question dans ma banque. Regarde l'exemple de la vie et la correction :"
+      :state.lang==="fr"?"J'ai trouvé un exercice proche de ta question dans ma banque. Regarde l\\'exemple de la vie et la correction :"
       :"I found an exercise close to your question in my bank. Look at the everyday example and the correction:";
     var htmlQ='<div class="lesson"><b>'+esc(subj(fq.subject).short)+' / '+esc(fq.chapter)+'</b>'
       +'<p dir="auto">'+esc(fq.q)+'</p><p>El jawab: <b dir="auto">'+esc(fq.choices[fq.answer])+'</b></p>'

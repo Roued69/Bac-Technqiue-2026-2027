@@ -38,7 +38,7 @@ export const SUBJECTS: Subject[] = [
     id: "maths", label: "Mathématiques", short: "Maths", coef: "3",
     color: "#6741d9", icon: "∑",
     derja: "Kima hesab el souk: koll chay yet9as, yet7seb, w yetfasser b tari9a wadh7a, khotwa b khotwa.",
-    chapters: ["Limites & continuité", "Dérivabilité & étude de fonctions", "Fonctions réciproques", "Primitives & calcul intégral", "Fonction logarithme ln", "Fonction exponentielle", "Nombres complexes", "Géométrie dans l'espace", "Systèmes linéaires", "Probabilités & statistiques"],
+    chapters: ["Limites & continuité", "Dérivabilité & étude de fonctions", "Fonctions réciproques", "Primitives & calcul intégral", "Fonction logarithme ln", "Fonction exponentielle", "Nombres complexes", "Géométrie dans l'espace", "Systèmes linéaires", "Probabilités & statistiques", "Suites numériques"],
     fiche: ["(ln u)' = u'/u  •  (e^u)' = u'·e^u", "lim x→+∞ e^x/x = +∞  •  lim x→0+ x·ln x = 0", "z = a+ib, |z| = √(a²+b²), z·z̄ = |z|²", "∫ₐᵇ f = F(b) − F(a)", "P(A|B) = P(A∩B)/P(B)"],
   },
   {

@@ -151,8 +151,13 @@ Founder: Roued Fadhel.
 Code package exported: ${new Date().toISOString().slice(0, 10)}
 (source snapshot: ${input.snapshotDate}).
 Content at export: ${input.exerciseCount} exercises with answer keys and
-Tunisian-dialect explanations, ${input.courseCount} written chapter courses,
-timed tests (10/20/40 questions, per-subject tests, Boss mock exam).
+Tunisian-dialect explanations (including original teacher-prediction
+exercises), ${input.courseCount} written chapter courses, knowledge fiches
+for every chapter (definitions, formulas, methods, bac question types,
+teacher traps), the Teacher Mind / Exam Radar (honest probability
+estimates from public past-paper patterns, never guarantees), a growing
+public source index (links only), timed tests (10/20/40, per-subject,
+Boss mock exam, predicted mock exam).
 
 > This package contains **no secrets, no API keys, no credentials, no
 > database and no private student data** (no attempts, no chat history, no
@@ -188,6 +193,12 @@ client/
                            by code, so keys are verified)
     courses.ts             written course for every chapter
                            (everyday example -> official rule -> bac trap)
+    knowledge.ts           knowledge base: one fiche per chapter
+                           (definitions, formulas, methods, question
+                           types, traps) + retrieval for the teachers
+    radar.ts               Teacher Mind / Exam Radar: per-chapter
+                           probability estimates, teacher mindset per
+                           subject, predicted missions, source index
     api.ts                 typed RPC client for the server actions
     exportPackage.ts       this ZIP exporter + README generator
     standalone.ts          ONE-file standalone academy exporter (no
@@ -215,6 +226,8 @@ content/                   content data as plain JSON (easy to reuse):
   exercises.json           every exercise: question, 4 choices, answer
                            index, everyday example, explanation
   courses.json             every written chapter course
+  knowledge-fiches.json    every chapter knowledge fiche
+  exam-radar.json          chapter radar, teacher mindset, source index
   subjects.json            subjects, chapters, coefficients, fiches
   papers-and-coefficients.json   past-paper links + coefficient table
 assets/outfits/            generated wardrobe photos, if any existed at
@@ -238,6 +251,11 @@ scripts/make-snapshot.mjs  regenerates server/src/projectSnapshot.ts
   outfit photos, stored as blobs.
 - **Voice**: browser-native \`speechSynthesis\` + \`SpeechRecognition\`
   (no server needed; exact voices depend on the student's device).
+- **Knowledge + Radar**: \`knowledge.ts\` fiches are retrieved client-side
+  per question and injected into the astraChat prompt; \`radar.ts\`
+  estimates chapter probability from public patterns (labelled very
+  likely / likely / possible, never guarantees) and powers predicted
+  missions/mock exams from original pred-* exercises in generators.ts.
 - **Pedagogy rules baked into prompts/UI**: everyday-life Tunisian example
   first, official exam terminology second; Tunisian dialect explanations;
   encouraging, never shaming; honest about old exams (linked years vs
@@ -387,6 +405,11 @@ The big prompt in the \`astraChat\` action. It defines:
 - Memory/context: student name, totals, today's count vs goal, streak,
   pending mistakes, weakest chapters, and any pending quiz to correct
   gently.
+- Scholar-coach layer: retrieved knowledge fiches + Exam Radar lines are
+  injected per message (context.knowledge / context.radar); Socratic
+  scaffolding, check-understanding questions, fun challenges/games,
+  streak protection, exam-day strategy. Radar = honest estimates from
+  public patterns, never guarantees or future questions.
 - Scope & honesty: all 10 subjects/chapters, the exercise bank, courses,
   tests, coefficients, and old exams/courses 2000-2026; if a specific old
   paper is not linked in the academy, say so and teach an original

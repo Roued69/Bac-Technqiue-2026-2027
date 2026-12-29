@@ -392,3 +392,11 @@ Object.assign(COURSES, {
     trap: "Ma tعاودش el cours: el dissertation تجاوب 3la sou2el, mouch tسرد معلومات.",
   },
 });
+
+Object.assign(COURSES, {
+  "maths|Suites numériques": {
+    ex: "Flous yetzedou koll chhar b nafs el 9ima (arithmétique) walla yetضربou fi nafs el nisba (géométrique): el suite hiya el liste mta3 el valeurs koll marra.",
+    rule: "Arithmétique: u_n = u0 + n·r. Géométrique: u_n = u0·q^n. Suite récurrente: on pose souvent v_n = u_n − L pour obtenir une suite géométrique, puis on revient à u_n et sa limite.",
+    trap: "Ma tنساش terja3 men v_n le u_n fi el aخير, w el limite mta3 u_n hiya L ken |q| < 1.",
+  },
+});

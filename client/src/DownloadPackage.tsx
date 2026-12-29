@@ -5,6 +5,8 @@ import {
 import { EXTRA_QUESTIONS } from "./bank";
 import { GENERATED_QUESTIONS } from "./generators";
 import { COURSES } from "./courses";
+import { KNOWLEDGE, KNOWLEDGE_FICHE_COUNT, KNOWLEDGE_ITEM_COUNT } from "./knowledge";
+import { CHAPTER_RADAR, TEACHER_MIND, SOURCE_INDEX, PREDICTED_QUESTIONS } from "./radar";
 import { buildProjectPackage, downloadBlob } from "./exportPackage";
 import { buildStandaloneHtml } from "./standalone";
 import { api } from "./api";
@@ -101,6 +103,10 @@ export function DownloadPackageCard(props: {
         subjects: SUBJECTS,
         questions: ALL_QUESTIONS,
         courses: COURSES,
+        knowledge: KNOWLEDGE,
+        radar: CHAPTER_RADAR,
+        teacherMind: TEACHER_MIND,
+        sourceIndex: SOURCE_INDEX,
         coefficients: COEFFICIENTS,
         pastPapers: PAST_PAPERS,
         oldPapers: OLD_PAPERS,
@@ -119,7 +125,7 @@ export function DownloadPackageCard(props: {
       const mb = (blob.size / (1024 * 1024)).toFixed(1);
       setStatus(
         `✅ Standalone academy downloaded (${mb} MB, one file): ${ALL_QUESTIONS.length} exercises, ` +
-        `${LESSON_COUNT} lessons, tests /20, Boss exam, simulator, and Prizer & Prizie with ` +
+        `${LESSON_COUNT} lessons, ${KNOWLEDGE_FICHE_COUNT} knowledge fiches, Exam Radar, tests /20, Boss exam, simulator, and Prizer & Prizie with ` +
         `${outfits.length} pre-made wardrobe photos. Send this file to the student as a ` +
         `WhatsApp/Messenger DOCUMENT (not a photo, not a link). She taps it, it opens in her ` +
         `phone browser straight into learning — no account, no sign-up, no sign-in, nothing ` +
@@ -153,6 +159,8 @@ export function DownloadPackageCard(props: {
         contentJson: [
           { path: "content/exercises.json", value: ALL_QUESTIONS },
           { path: "content/courses.json", value: COURSES },
+          { path: "content/knowledge-fiches.json", value: KNOWLEDGE },
+          { path: "content/exam-radar.json", value: { chapters: CHAPTER_RADAR, teacherMind: TEACHER_MIND, sourceIndex: SOURCE_INDEX } },
           { path: "content/subjects.json", value: SUBJECTS },
           {
             path: "content/papers-and-coefficients.json",
@@ -206,7 +214,11 @@ export function DownloadPackageCard(props: {
         </p>
         <p className="mt-1 text-sm leading-relaxed text-white/85">
           Inside: all subjects, {ALL_QUESTIONS.length} exercises with answer
-          keys and Tunisian-dialect explanations (hundreds per subject),{" "}
+          keys and Tunisian-dialect explanations (hundreds per subject, including{" "}
+          {PREDICTED_QUESTIONS.length} original teacher-prediction exercises),{" "}
+          {KNOWLEDGE_FICHE_COUNT} knowledge fiches ({KNOWLEDGE_ITEM_COUNT} definitions,
+          formulas, methods, question types, traps), the Teacher Mind / Exam Radar
+          with honest probability estimates, a growing public source index,{" "}
           {LESSON_COUNT} lessons ({courseCount} written courses + worked
           examples + mini-quizzes), timed 10/20/40 tests scored /20 with
           full corrections, daily missions, spaced repetition, Boss mock
@@ -248,7 +260,8 @@ export function DownloadPackageCard(props: {
         </h2>
         <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
           One ZIP with the whole Prize2Pride project: frontend, backend,
-          {" "}{ALL_QUESTIONS.length} exercises, {courseCount} courses, tests,
+          {" "}{ALL_QUESTIONS.length} exercises, {courseCount} courses,{" "}
+          {KNOWLEDGE_FICHE_COUNT} knowledge fiches, Exam Radar + source index, tests,
           Prizer &amp; Prizie prompts and photos — plus a README explaining
           the architecture, how to develop it further with ChatGPT, and how
           to host it standalone with a live AI backend so the student opens

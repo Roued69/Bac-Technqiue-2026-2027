@@ -9,6 +9,13 @@ import {
 import { EXTRA_QUESTIONS } from "./bank";
 import { GENERATED_QUESTIONS } from "./generators";
 import { COURSES } from "./courses";
+import {
+  KNOWLEDGE, KNOWLEDGE_FICHE_COUNT, KNOWLEDGE_ITEM_COUNT, retrieveKnowledge,
+} from "./knowledge";
+import {
+  CHAPTER_RADAR, TEACHER_MIND, SOURCE_INDEX, RADAR_DISCLAIMER, RADAR_LABEL_TEXT,
+  PREDICTED_QUESTIONS, radarForChapter, radarPriorities, predictedMission,
+} from "./radar";
 import { TeachersWidget, type WeakChapter } from "./teachers";
 import { DownloadPackageCard } from "./DownloadPackage";
 import prizerFull from "./assets/prizer.webp";
@@ -29,7 +36,7 @@ const LESSON_COUNT = SUBJECTS.reduce(
 const COUNT_BY_SUBJECT = new Map<string, number>();
 for (const q of ALL_QUESTIONS) COUNT_BY_SUBJECT.set(q.subject, (COUNT_BY_SUBJECT.get(q.subject) ?? 0) + 1);
 
-type View = "home" | "subjects" | "subject" | "practice" | "boss" | "progress" | "papers" | "astra";
+type View = "home" | "subjects" | "subject" | "practice" | "boss" | "progress" | "papers" | "astra" | "knowledge" | "radar";
 type SessionKind = "daily" | "subject" | "chapter" | "mistakes" | "boss" | "bonus" | "generated" | "test";
 
 interface Session {
@@ -258,7 +265,7 @@ export function App() {
           </p>
           <p className="mt-1 text-xs text-[var(--dim)]">Founder — Roued Fadhel</p>
           <p className="mt-2 inline-block rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-bold">
-            📚 {ALL_QUESTIONS.length} exercices (centaines par matière) · {LESSON_COUNT} leçons ({Object.keys(COURSES).length} cours écrits + exemples corrigés + mini-quiz) · tests w corrigés ✨
+            📚 {ALL_QUESTIONS.length} exercices (centaines par matière, dont {PREDICTED_QUESTIONS.length} prédictions prof) · {LESSON_COUNT} leçons · 🧠 {KNOWLEDGE_FICHE_COUNT} fiches de connaissances ({KNOWLEDGE_ITEM_COUNT} définitions/formules/méthodes/pièges) · 📡 Exam Radar ✨
           </p>
           {studentName && (
             <p className="mt-2 text-sm">Ahla <strong>{studentName}</strong> 👋 Yalla, mission jdida تستنى fik!</p>
@@ -285,6 +292,12 @@ export function App() {
             }}
             onSubject={(id) => { setSubjectId(id); setView("subject"); window.scrollTo({ top: 0 }); }}
             onTests={() => { setView("boss"); window.scrollTo({ top: 0 }); }}
+            onKnowledge={() => { setView("knowledge"); window.scrollTo({ top: 0 }); }}
+            onRadar={() => { setView("radar"); window.scrollTo({ top: 0 }); }}
+            onPredicted={() => startSession({
+              kind: "test", title: "🎯 Mission prédiction prof — estimations honnêtes",
+              questions: predictedMission(weakChapters, 10), timeLimitSec: 10 * 60,
+            })}
             onAstra={() => { setView("astra"); window.scrollTo({ top: 0 }); }}
             bySubject={stats.bySubject}
             generatedOutfits={outfitsQuery.data?.outfits ?? []}
@@ -365,8 +378,41 @@ export function App() {
           />
         )}
 
+        {!state.isPending && view === "knowledge" && (
+          <KnowledgeLibrary
+            onPractice={(sid, chapter) => {
+              const qs = shuffle(ALL_QUESTIONS.filter((q) => q.subject === sid && q.chapter === chapter));
+              startSession({ kind: "chapter", title: `${SUBJECTS.find((x) => x.id === sid)?.short ?? sid} — ${chapter}`, questions: qs.slice(0, 20), subjectId: sid, chapter });
+            }}
+            onAsk={askTeachers}
+          />
+        )}
+
+        {!state.isPending && view === "radar" && (
+          <ExamRadar
+            weakChapters={weakChapters}
+            onPredicted={() => startSession({
+              kind: "test", title: "🎯 Mission prédiction prof — estimations honnêtes",
+              questions: predictedMission(weakChapters, 10), timeLimitSec: 10 * 60,
+            })}
+            onPredictedMock={() => startSession({
+              kind: "test", title: "📡 Examen blanc prédiction prof (original)",
+              questions: shuffle(PREDICTED_QUESTIONS).slice(0, 20), timeLimitSec: 20 * 60,
+            })}
+            onPractice={(sid, chapter) => {
+              const qs = shuffle(ALL_QUESTIONS.filter((q) => q.subject === sid && q.chapter === chapter));
+              startSession({ kind: "chapter", title: `${SUBJECTS.find((x) => x.id === sid)?.short ?? sid} — ${chapter}`, questions: qs.slice(0, 20), subjectId: sid, chapter });
+            }}
+            onAsk={askTeachers}
+          />
+        )}
+
         {!state.isPending && view === "boss" && (
-          <Simulator onBoss={() => startSession(bossSession())} onTest={(n, sid) => startSession(testSession(n, sid))} />
+          <Simulator onBoss={() => startSession(bossSession())} onTest={(n, sid) => startSession(testSession(n, sid))}
+            onPredictedMock={() => startSession({
+              kind: "test", title: "📡 Examen blanc prédiction prof (original)",
+              questions: shuffle(PREDICTED_QUESTIONS).slice(0, 20), timeLimitSec: 20 * 60,
+            })} />
         )}
 
         {!state.isPending && view === "progress" && (
@@ -408,6 +454,24 @@ export function App() {
                   <a href={p.url} target="_blank" rel="noreferrer"
                     className="block rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 font-semibold underline-offset-2 hover:underline">
                     {p.label} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <h3 className="mt-6 text-lg font-extrabold">📡 Index des sources publiques — il grandit chaque année</h3>
+            <p className="mb-3 text-sm text-[var(--dim)]">
+              Programme officiel, sujets et corrigés publiés, devoirs de synthèse publiés:
+              des liens seulement, aucun contenu copié. C'est l'inspiration du Teacher Mind /
+              Exam Radar et des exercices originaux « prédiction prof ».
+            </p>
+            <ul className="space-y-2">
+              {SOURCE_INDEX.map((src) => (
+                <li key={src.url + src.label}>
+                  <a href={src.url} target="_blank" rel="noreferrer"
+                    className="block rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+                    <span className="font-semibold underline-offset-2 hover:underline">{src.label} ↗</span>
+                    <span className="block text-xs font-bold text-[var(--accent)]">{src.kind}</span>
+                    <span className="block text-sm text-[var(--dim)]">Inspire: {src.inspires}</span>
                   </a>
                 </li>
               ))}
@@ -479,6 +543,7 @@ function Home(props: {
   bySubject: Map<string, { total: number; correct: number }>;
   onDaily: () => void; onMistakes: () => void; onBoss: () => void; onBonus: () => void;
   onSubject: (id: SubjectId) => void; onTests: () => void; onAstra: () => void;
+  onKnowledge: () => void; onRadar: () => void; onPredicted: () => void;
   generatedOutfits: { teacher: string; outfit: string; url: string }[];
 }) {
   const { stats } = props;
@@ -560,6 +625,30 @@ function Home(props: {
         🧪 Tests kamlin — {ALL_QUESTIONS.length} exercices fi el banque
         <span className="block text-sm font-semibold opacity-90">
           Test 10 / 20 / 40 questions b wa9t, note /20, w corrigé kamel b el تفسير fi el aخير.
+        </span>
+      </button>
+
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <button type="button" onClick={props.onKnowledge}
+          className="rounded-[var(--radius)] border-2 border-[#6741d9] bg-[var(--surface)] px-3 py-3 text-start font-extrabold">
+          🧠 Bibliothèque el ma3rifa
+          <span className="block text-xs font-semibold text-[var(--dim)]">
+            {KNOWLEDGE_FICHE_COUNT} fiches · {KNOWLEDGE_ITEM_COUNT} définitions, formules, méthodes, pièges — koll el mawed
+          </span>
+        </button>
+        <button type="button" onClick={props.onRadar}
+          className="rounded-[var(--radius)] border-2 border-[#c9a227] bg-[#14213d] px-3 py-3 text-start font-extrabold text-white">
+          📡 Teacher Mind / Exam Radar
+          <span className="block text-xs font-semibold text-[#f2c14e]">
+            Chnowa y7ebbou el asatdha ye9tar7ou — estimations honnêtes, jamais des garanties
+          </span>
+        </button>
+      </div>
+      <button type="button" onClick={props.onPredicted}
+        className="mt-2 w-full rounded-[var(--radius)] bg-[#6741d9] px-4 py-3 text-start font-extrabold text-white">
+        🎯 Mission prédiction prof el youm — 10 questions originales style examen
+        <span className="block text-xs font-semibold opacity-90">
+          Chapitres faibles × très probables, corrigé kamel. Estimations d'après les sujets publics, pas les questions du bac.
         </span>
       </button>
 
@@ -713,6 +802,9 @@ function SubjectDetail(props: {
               <p className="text-xs text-[var(--dim)]">
                 {count} exercices · {1 + lessonsForChapter(s.id, chapter).length} leçons
                 (cours + exemples corrigés + mini-quiz)
+                {radarForChapter(s.id, chapter) && (
+                  <> · 📡 Radar: <strong>{RADAR_LABEL_TEXT[radarForChapter(s.id, chapter)?.label ?? "possible"]} ~{radarForChapter(s.id, chapter)?.score}%</strong> (estimation)</>
+                )}
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
                 <button type="button" onClick={() => props.onPracticeChapter(chapter)}
@@ -738,6 +830,19 @@ function SubjectDetail(props: {
                   <p><strong>🌍 مثال mel 7ayat:</strong> {COURSES[`${s.id}|${chapter}`]?.ex}</p>
                   <p><strong>📏 El 9a3da الرسمية:</strong> {COURSES[`${s.id}|${chapter}`]?.rule}</p>
                   <p><strong>⚠️ El فخ elli yet3awed fi el bac:</strong> {COURSES[`${s.id}|${chapter}`]?.trap}</p>
+                  {KNOWLEDGE[`${s.id}|${chapter}`] && (
+                    <div className="space-y-2 rounded-[var(--radius)] border border-[#6741d9]/40 bg-[var(--surface)] p-3">
+                      <p className="font-extrabold">🧠 Fiche de connaissances — {chapter}</p>
+                      <p><strong>📖 Définitions:</strong> {KNOWLEDGE[`${s.id}|${chapter}`]?.definitions.join(" · ")}</p>
+                      <p><strong>📐 Formules:</strong> {KNOWLEDGE[`${s.id}|${chapter}`]?.formulas.join(" · ")}</p>
+                      <p><strong>🪜 Méthodes:</strong> {KNOWLEDGE[`${s.id}|${chapter}`]?.methods.join(" · ")}</p>
+                      <p><strong>🎯 Types de questions au bac:</strong> {KNOWLEDGE[`${s.id}|${chapter}`]?.questionTypes.join(" · ")}</p>
+                      <p><strong>🪤 Pièges des professeurs:</strong> {KNOWLEDGE[`${s.id}|${chapter}`]?.traps.join(" · ")}</p>
+                      {radarForChapter(s.id, chapter) && (
+                        <p><strong>📡 Exam Radar:</strong> {RADAR_LABEL_TEXT[radarForChapter(s.id, chapter)?.label ?? "possible"]} ~{radarForChapter(s.id, chapter)?.score}% — {radarForChapter(s.id, chapter)?.teacherLove}. {radarForChapter(s.id, chapter)?.rotation}. (Estimation honnête, pas une garantie.)</p>
+                      )}
+                    </div>
+                  )}
                   <p className="pt-1 font-extrabold">✏️ Exemples corrigés pas à pas ({lessonsForChapter(s.id, chapter).length})</p>
                   {lessonsForChapter(s.id, chapter).slice(0, 6).map((q, i) => (
                     <div key={q.id} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-2.5">
@@ -989,7 +1094,7 @@ function Practice(props: {
 }
 
 // ── Moyenne simulator + Boss intro ───────────────────────────────────
-function Simulator(props: { onBoss: () => void; onTest: (count: number, sid?: SubjectId) => void }) {
+function Simulator(props: { onBoss: () => void; onTest: (count: number, sid?: SubjectId) => void; onPredictedMock: () => void }) {
   const [testSubject, setTestSubject] = useState<SubjectId>("maths");
   const [marks, setMarks] = useState<Record<string, string>>({});
   const [option, setOption] = useState("");
@@ -1046,6 +1151,14 @@ function Simulator(props: { onBoss: () => void; onTest: (count: number, sid?: Su
           ▶️ Test matière
         </button>
       </div>
+
+      <button type="button" onClick={props.onPredictedMock}
+        className="mt-4 w-full rounded-[var(--radius)] bg-[#6741d9] px-4 py-3 text-start font-extrabold text-white">
+        📡 Examen blanc prédiction prof — 20 questions originales, 20 min, /20
+        <span className="block text-xs font-semibold opacity-90">
+          Inspiré des motifs publics des sujets tunisiens, corrigés calculés. Estimations honnêtes, jamais les vraies questions.
+        </span>
+      </button>
 
       <h2 className="mt-6 text-xl font-extrabold">Simulateur el moyenne 🧮</h2>
       <p className="text-sm text-[var(--dim)]">
@@ -1259,6 +1372,8 @@ function TeachersPage(props: {
           ["📖 اشرحلي درس", "علّمني درس صعيب من أضعف فصل عندي، بمثال من الحياة اليومية أولا، وبعد القاعدة الرسمية خطوة بخطوة، وبعد اسألني سؤال."],
           ["🕰️ امتحان قديم 2000–2026", "علّمني من امتحان باك قديم من 2000 لـ2026: امش معايا في سؤال بأسلوب الامتحانات القديمة خطوة بخطوة، فسّر التصحيح بمثال من الحياة، وبعد أعطيني سؤال مشابه."],
           ["🧪 درّبني بسؤال", "درّبني توا بسؤال واحد من أضعف فصل عندي، واستنى جوابي وبعد صحّحلي بلطف."],
+          ["📡 Exam Radar", "استعمل Exam Radar: شنوّة الفصول الأكثر احتمالاً والفخاخ اللي يحبّوها الأساتذة؟ رتّب أولوياتي ودرّبني بسؤال prédiction prof، وذكّرني إنها تقديرات موش ضمانات."],
+          ["🎮 تحدّي ممتع", "اعملّي تحدّي ممتع: لعبة أسئلة سريعة بنقاط ونكتة صغيرة، سؤال بسؤال، شجّعني واحسب نقاطي."],
           ["🧮 المعدّل والـ Score", "فسّرلي كيفاش تتحسب المعدّل والـ Score FG في الباك تقنية بالمعاملات، بمثال بالأرقام، وقولّي وين نربح أكثر نقاط."],
         ] as [string, string][]).map(([label, prompt]) => (
           <button key={label} type="button" onClick={() => props.onAsk(prompt)}
@@ -1444,6 +1559,229 @@ function Progress(props: {
       </div>
 
       <DownloadPackageCard generatedOutfits={props.generatedOutfits} />
+    </section>
+  );
+}
+
+// ── Bibliothèque de connaissances (toutes matières) ──────────────────
+function KnowledgeLibrary(props: {
+  onPractice: (subject: SubjectId, chapter: string) => void;
+  onAsk: (prompt: string) => void;
+}) {
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState<SubjectId | "all">("all");
+  const [openKey, setOpenKey] = useState<string | null>(null);
+  const hits = query.trim()
+    ? retrieveKnowledge(query, [], 12)
+    : SUBJECTS.flatMap((s) => s.chapters.map((chapter) => ({
+        subject: s.id, subjectLabel: s.label, chapter, score: 0,
+        fiche: KNOWLEDGE[`${s.id}|${chapter}`] as NonNullable<(typeof KNOWLEDGE)[string]>,
+        course: COURSES[`${s.id}|${chapter}`],
+        examples: [],
+      })));
+  const shown = hits.filter((h) => filter === "all" || h.subject === filter);
+  return (
+    <section aria-label="Bibliothèque de connaissances">
+      <h2 className="py-3 text-xl font-extrabold">🧠 Bibliothèque el ma3rifa — Bac Technique en toutes matières</h2>
+      <p className="text-sm text-[var(--dim)]">
+        {KNOWLEDGE_FICHE_COUNT} fiches, {KNOWLEDGE_ITEM_COUNT} définitions, formules, méthodes,
+        types de questions et pièges — koll chapitre, koll matière. Lawwej b kelma (français,
+        derja, عربي, English): Prizer w Prizie yesta3mlou nafs el fiches ki y3allmouk.
+      </p>
+      <label className="sr-only" htmlFor="knowledge-search">Rechercher dans la base de connaissances</label>
+      <input id="knowledge-search" type="search" value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Lawwej: logarithme, GRAFCET, dosage, مقال, passive…"
+        className="mt-3 w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 font-semibold" />
+      <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Filtrer par matière">
+        <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}
+          className={`rounded-full px-3 py-1.5 text-sm font-extrabold ${filter === "all" ? "bg-[#6741d9] text-white" : "border border-[var(--border)] bg-[var(--surface)]"}`}>
+          Koll el mawed
+        </button>
+        {SUBJECTS.map((s) => (
+          <button key={s.id} type="button" aria-pressed={filter === s.id} onClick={() => setFilter(s.id)}
+            className={`rounded-full px-3 py-1.5 text-sm font-extrabold ${filter === s.id ? "bg-[#6741d9] text-white" : "border border-[var(--border)] bg-[var(--surface)]"}`}>
+            {s.icon} {s.short}
+          </button>
+        ))}
+      </div>
+      <p className="mt-2 text-sm font-semibold text-[var(--dim)]" role="status">
+        {shown.length} fiche{shown.length === 1 ? "" : "s"}{query.trim() ? ` lel recherche « ${query.trim()} »` : ""}
+      </p>
+      <ul className="mt-2 space-y-2">
+        {shown.map((h) => {
+          const key = `${h.subject}|${h.chapter}`;
+          const radar = radarForChapter(h.subject, h.chapter);
+          const open = openKey === key;
+          return (
+            <li key={key} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-3">
+              <button type="button" aria-expanded={open}
+                onClick={() => setOpenKey(open ? null : key)}
+                className="w-full text-start">
+                <span className="font-extrabold">{h.chapter}</span>
+                <span className="block text-xs font-bold text-[var(--dim)]">
+                  {h.subjectLabel}
+                  {radar ? ` · 📡 ${RADAR_LABEL_TEXT[radar.label]} ~${radar.score}% (estimation)` : ""}
+                </span>
+              </button>
+              {open && (
+                <div className="pop mt-2 space-y-2 text-sm leading-relaxed">
+                  {h.course && <p><strong>🌍 مثال mel 7ayat:</strong> {h.course.ex}</p>}
+                  <p><strong>📖 Définitions:</strong> {h.fiche.definitions.join(" · ")}</p>
+                  <p><strong>📐 Formules:</strong> {h.fiche.formulas.join(" · ")}</p>
+                  <p><strong>🪜 Méthodes:</strong> {h.fiche.methods.join(" · ")}</p>
+                  <p><strong>🎯 Types de questions au bac:</strong> {h.fiche.questionTypes.join(" · ")}</p>
+                  <p><strong>🪤 Pièges des professeurs:</strong> {h.fiche.traps.join(" · ")}</p>
+                  {h.examples.map((q) => (
+                    <p key={q.id} className="rounded-[var(--radius)] bg-[var(--bg)] p-2.5">
+                      ✏️ <span dir="auto">{q.q}</span><br />
+                      ✅ <strong dir="auto">{q.choices[q.answer]}</strong> — {q.explain}
+                    </p>
+                  ))}
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <button type="button" onClick={() => props.onPractice(h.subject, h.chapter)}
+                      className="rounded-full bg-[var(--navy)] px-3 py-1.5 font-extrabold text-white">
+                      ▶️ Entraîner ce chapitre
+                    </button>
+                    <button type="button"
+                      onClick={() => props.onAsk(`علّمني ${h.chapter} (${h.subjectLabel}) من fiche المعرفة: مثال من الحياة أولا، تعريف، قاعدة رسمية، مثال مصحّح، فخ الأساتذة، وبعد سؤال mini-quiz. اسألني أسئلة موجّهة وخلّيني نجرّب.`)}
+                      className="rounded-full bg-[var(--accent)] px-3 py-1.5 font-extrabold text-[var(--on-accent)]">
+                      🎙️ Prizer &amp; Prizie y3allmouni
+                    </button>
+                  </div>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      {shown.length === 0 && (
+        <p className="mt-4 text-center font-semibold text-[var(--dim)]">
+          Ma l9ina hata fiche b el kelma hethi. Jarreb esm el chapitre walla el matière,
+          walla es2el Prizer w Prizie bel مايك 🎙️
+        </p>
+      )}
+    </section>
+  );
+}
+
+// ── Teacher Mind / Exam Radar ────────────────────────────────────────
+function ExamRadar(props: {
+  weakChapters: WeakChapter[];
+  onPredicted: () => void;
+  onPredictedMock: () => void;
+  onPractice: (subject: SubjectId, chapter: string) => void;
+  onAsk: (prompt: string) => void;
+}) {
+  const [filter, setFilter] = useState<SubjectId | "all">("all");
+  const priorities = radarPriorities(props.weakChapters, 5);
+  const rows = CHAPTER_RADAR
+    .filter((r) => filter === "all" || r.subject === filter)
+    .sort((a, b) => b.score - a.score);
+  const mind = TEACHER_MIND.find((m) => m.subject === filter);
+  return (
+    <section aria-label="Teacher Mind et Exam Radar">
+      <div className="rounded-[var(--radius)] border-2 border-[#c9a227] bg-[#14213d] p-4 text-white">
+        <h2 className="text-xl font-extrabold">📡 Teacher Mind / Exam Radar</h2>
+        <p className="mt-1 text-sm font-semibold text-[#f2c14e]">
+          Kifeh yfakkrou asatdhet el Bac Technique el tounesiyyin: chnowa y7ebbou ye9tar7ou,
+          el fakhakh elli yet3awdou, w el chapitres el akther i7timalan.
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-white/85">
+          ⚖️ {RADAR_DISCLAIMER} Ma na9rawch el afkar w ma na3rfouch as2ilet el examen el jey:
+          na9raw el motifs el 3amma mel programme el rasmi w el sujets w el devoirs el
+          manshoura ({SOURCE_INDEX.length} sources fi el index), w nsan3ou exercices originaux
+          b nafs el style.
+        </p>
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <button type="button" onClick={props.onPredicted}
+            className="rounded-[var(--radius)] bg-[var(--accent)] px-3 py-3 font-extrabold text-[var(--on-accent)]">
+            🎯 Mission prédiction el youm (10)
+          </button>
+          <button type="button" onClick={props.onPredictedMock}
+            className="rounded-[var(--radius)] bg-[#c9a227] px-3 py-3 font-extrabold text-[#14213d]">
+            📡 Examen blanc prédiction (20)
+          </button>
+        </div>
+        <p className="mt-2 text-xs text-white/70">
+          {PREDICTED_QUESTIONS.length} exercices originaux « prédiction prof » b corrigés calculés,
+          étiquetés fi el énoncé. Estimations, jamais des garanties.
+        </p>
+      </div>
+
+      <h3 className="mt-5 text-lg font-extrabold">🎯 Priorités mta3ek: chapitres faibles × très probables</h3>
+      <ol className="mt-2 space-y-2">
+        {priorities.map((r, i) => (
+          <li key={`${r.subject}|${r.chapter}`}>
+            <button type="button" onClick={() => props.onPractice(r.subject, r.chapter)}
+              className="w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-start">
+              <span className="font-extrabold">{i + 1}. {r.chapter}</span>
+              <span className="block text-xs font-bold text-[var(--accent)]">
+                {r.subjectLabel} · {RADAR_LABEL_TEXT[r.label]} ~{r.score}%{r.weak ? " · chapitre faible mta3ek 🎯" : ""}
+              </span>
+              <span className="block text-sm text-[var(--dim)]">El asatdha y7ebbou: {r.teacherLove}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <button type="button"
+        onClick={() => props.onAsk("استعمل Exam Radar واشرحلي أولوياتي: الفصول الضعيفة × الأكثر احتمالاً، الفخاخ اللي يحبّوها الأساتذة، وخطة اليوم مع mission prédiction. ذكّرني إنها تقديرات موش ضمانات.")}
+        className="mt-3 w-full rounded-[var(--radius)] bg-[var(--navy)] px-4 py-3 font-extrabold text-white">
+        🎙️ Prizer &amp; Prizie yfassrouli el Radar w ykhattou ma3aya
+      </button>
+
+      <h3 className="mt-6 text-lg font-extrabold">🧠 Kifeh yfakkrou el asatdha, matière b matière</h3>
+      <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Filtrer le radar par matière">
+        <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}
+          className={`rounded-full px-3 py-1.5 text-sm font-extrabold ${filter === "all" ? "bg-[#14213d] text-[#f2c14e]" : "border border-[var(--border)] bg-[var(--surface)]"}`}>
+          Koll el mawed
+        </button>
+        {SUBJECTS.map((s) => (
+          <button key={s.id} type="button" aria-pressed={filter === s.id} onClick={() => setFilter(s.id)}
+            className={`rounded-full px-3 py-1.5 text-sm font-extrabold ${filter === s.id ? "bg-[#14213d] text-[#f2c14e]" : "border border-[var(--border)] bg-[var(--surface)]"}`}>
+            {s.icon} {s.short}
+          </button>
+        ))}
+      </div>
+      {mind && (
+        <div className="mt-3 space-y-2 rounded-[var(--radius)] border border-[#c9a227]/60 bg-[#fdf3e3] p-4 text-sm leading-relaxed text-[#14213d]">
+          <p><strong>🧠 El 3a9liya:</strong> {mind.mindset}</p>
+          <p><strong>🎯 Formats favoris:</strong> {mind.favouriteFormats.join(" · ")}</p>
+          <p><strong>✍️ Habitudes de correction:</strong> {mind.markingHabits.join(" · ")}</p>
+          <p><strong>🪜 Progression de difficulté:</strong> {mind.difficultyProgression}</p>
+        </div>
+      )}
+      <ul className="mt-3 space-y-2">
+        {rows.map((r) => (
+          <li key={`${r.subject}|${r.chapter}`}
+            className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-3">
+            <div className="flex items-start justify-between gap-2">
+              <p className="font-extrabold">{r.chapter}</p>
+              <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-extrabold ${
+                r.label === "very-likely" ? "bg-[#c0392b] text-white"
+                : r.label === "likely" ? "bg-[#e8590c] text-white" : "bg-[var(--border)]"}`}>
+                {RADAR_LABEL_TEXT[r.label]} ~{r.score}%
+              </span>
+            </div>
+            <p className="text-xs font-bold text-[var(--dim)]">{r.subjectLabel} · {r.rotation}</p>
+            <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[var(--border)]" role="progressbar"
+              aria-valuenow={r.score} aria-valuemin={0} aria-valuemax={100}
+              aria-label={`Probabilité estimée ${r.chapter}: ${r.score} pour cent`}>
+              <div className="h-full bg-[#c9a227]" style={{ width: `${r.score}%` }} />
+            </div>
+            <p className="mt-1.5 text-sm">🎯 El asatdha y7ebbou: {r.teacherLove}</p>
+            <button type="button" onClick={() => props.onPractice(r.subject, r.chapter)}
+              className="mt-2 rounded-full bg-[var(--navy)] px-3 py-1.5 text-sm font-extrabold text-white">
+              ▶️ Entraîner ce chapitre
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 text-sm text-[var(--dim)]">
+        📚 Sources w inspiration: {SOURCE_INDEX.length} liens publics fi page « Sujets »
+        (programme officiel, sujets/corrigés publiés, devoirs de synthèse publiés) — liens
+        seulement, aucun contenu copié. El index yekber koll 3am, w el SaaS yekber ma3ah.
+      </p>
     </section>
   );
 }

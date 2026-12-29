@@ -151,5 +151,77 @@
   philosophie 203 (hundreds per subject; Technologie/Maths/Physique-
   Chimie/Informatique prioritized, then languages/philosophy writing
   practice). Lessons: 73 written courses + up to 10 worked examples
-  per chapter + mini-quiz = 803 lessons, counted/labeled honestly in
+  per chapter + mini-quiz = 796 lessons, counted/labeled honestly in
   app and standalone file. Source-code package remains founder-only.
+
+## Augmentation 2026-12-29 — whole-knowledge base, Teacher Mind / Exam Radar, scholar-teachers
+
+User direction (2026-12-29, three messages): use the whole Baccalauréat
+Technique knowledge base in all subjects; model how Tunisian Bac Technique
+teachers think and what they might propose, inspired by publicly published
+tests, so the SaaS keeps growing; upgrade Prizer & Prizie into greater
+scholar-teachers (chatting, tutoring, interacting, explaining, fun tutoring,
+coaching).
+
+Implemented legitimately, with explicit rejections:
+- NO literal mind-reading, NO claim to know future exam questions, NO
+  verbatim scraping/copying of copyrighted tests or books. Predictions are
+  probabilistic estimates from public past patterns, labelled
+  Très probable / Probable / Possible with a visible disclaimer.
+- Knowledge base (`client/src/knowledge.ts`): one original fiche per chapter
+  — 74 fiches (Maths gained the missing "Suites numériques" chapter + course),
+  847 knowledge items (definitions, formulas, methods, typical bac question
+  types, teacher traps, multilingual keywords). Client-side retrieval ranks
+  fiches per question (accent/Arabic-normalised, weak-chapter boost) and
+  injects them into the Prizer/Prizie server prompt; the standalone teachers
+  search the same fiches offline.
+- Teacher Mind / Exam Radar (`client/src/radar.ts`): per-subject teacher
+  mindset, favourite formats, marking habits, difficulty progression;
+  per-chapter probability score + rotation note + "what teachers love";
+  priorities = weak chapters × high probability; daily predicted mission
+  and predicted mock exam.
+- 355 original "🎯 [Prédiction prof — exercice original]" exercises added in
+  `generators.ts` (computed keys, industrial-system contexts à la sujets:
+  convoyeur, pont roulant, malaxeur, parking à vélos, presse, tapis de
+  course, remplissage, ascenseur), total now 2,950 exercises.
+- Scholar-teacher upgrade: server prompt + standalone behaviour — Socratic
+  scaffolding, check-understanding, difficulty adaptation, explanation
+  structure (everyday example → official rule → worked example → teacher
+  trap → mini-quiz), fun games/challenges/jokes/rewards, streak protection,
+  exam-day strategy, radar coaching. Warm, professional, trilingual.
+- Standalone no-account file embeds knowledge fiches, radar, teacher mind
+  and source index; new Ma3rifa + Radar views; predicted mission/mock.
+  Founder ZIP gains content/knowledge-fiches.json + content/exam-radar.json;
+  snapshot regenerated (33 files).
+
+Public sources researched 2026-12-29 (patterns only; links in SOURCE_INDEX,
+33 entries incl. existing past-paper links; URLs copied verbatim from
+search results):
+- https://www.ibe.unesco.org/curricula/tunisia/ti_us_tc_2006_fre.pdf
+- https://www.na9ranal3ab.tn/niveau/concours-bac-techniques
+- https://www.reviserbac.tn/section/technique
+- https://www.reviserbac.tn/sujets/technique/technologie/2025-principale
+- https://fahmio.tn/annales/techniques/genie-electrique/2025/principale
+- https://examens.tn/fr/correction-bac-technique-2018-rattrapage-583/
+- https://examens.tn/fr/correction-bac-technique-2012-rattrapage-182/
+- https://examens.tn/fr/bac-technique-2025-reforme-epreuve-maths-522/
+- https://waelacademy.com/fr/ressources/bac-technique/sciences-physiques/examen-bac-2025-session-principale-c15c46
+- https://mo3dli.tn/corriges-bac.html
+- https://examens.tn/fr/bac-2019-examen-informatique-sciences-techniques-230/
+- https://fr.scribd.com/document/748577141/info-c
+- https://www.inlumya.com/bac/annee/2022
+- https://www.inlumya.com/bac/annee/2021
+- https://www.inlumya.com/bac/annee/2020
+- https://www.inlumya.com/bac/annee/2019
+- https://archive.org/stream/bac_technique_physique_2021_2015/bac_technique_francais_2021_2015_djvu.txt
+
+Observed patterns encoded in the radar: Technologie = dossier technique,
+génie mécanique 10 + génie électrique 10, FAST/chaîne d'énergie, engrenages,
+cotation fonctionnelle, GRAFCET synchronisé, moteur asynchrone, ALI, PIC
+16F876A; Maths = 4 exercices (complexes, étude de fonction ln/exp, suites
+récurrentes, intégrales, géométrie/probabilités en rotation); Sciences
+physiques = chimie 7 (acide-base, dosage, piles, équilibre) + physique 13
+(RC/RL, filtres, oscillations, ondes); Informatique = déclarations/appels,
+trace de fonction, grand problème modulaire (tableaux, chaînes, fichiers);
+Français/Anglais/Arabe = texte + langue + essai/writing/مقال; Philosophie =
+dissertation ou explication de texte sur les notions du programme.

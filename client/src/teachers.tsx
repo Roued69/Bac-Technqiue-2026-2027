@@ -5,6 +5,8 @@ import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
 import type { Actions } from "../../server/src/actions";
 
 const FIELDS = actionFields<typeof Actions>();
+import { retrieveKnowledge, formatKnowledgeForTeachers, KNOWLEDGE_FICHE_COUNT, ALL_QUESTIONS_KB } from "./knowledge";
+import { formatRadarForTeachers, PREDICTED_QUESTIONS } from "./radar";
 import prizerFull from "./assets/prizer.webp";
 import prizieFull from "./assets/prizie.webp";
 import prizerFace from "./assets/prizer-face.webp";
@@ -52,12 +54,16 @@ const T = {
       "درّبني بسؤال من أضعف فصل عندي",
       "علّمني من امتحان قديم خطوة بخطوة",
       "شنوّة خطتي اليوم؟",
+      "شنوّة يحبّوا الأساتذة يقترحوا؟ (Radar)",
+      "تحدّي ممتع: لعبة أسئلة سريعة 🎮",
     ],
     chipPrompts: [
       "علّمني درس صعيب من أضعف فصل عندي، بمثال من الحياة اليومية أولا، وبعد القاعدة الرسمية، وبعد اسألني سؤال باش تتأكد إني فهمت.",
       "درّبني توا بسؤال واحد من أضعف فصل عندي، واستنى جوابي وبعد صحّحلي بلطف.",
       "علّمني من امتحان باك قديم (من 2000 لـ2026): اختار سؤال في أسلوب الامتحانات القديمة في مادة مهمة، امش معايا خطوة بخطوة، فسّر التصحيح بمثال من الحياة، وبعد أعطيني سؤال مشابه نتمرّن عليه.",
       "شنوّة خطتي اليوم بالضبط؟ رتّبلي النهار حسب أغلاطي وأضعف فصولي وهدفي اليومي، وشجّعني.",
+      "استعمل Exam Radar: شنوّة الفصول الأكثر احتمالاً والفخاخ اللي يحبّوها الأساتذة؟ رتّب أولوياتي بين أضعف فصولي والفصول المحتملة، وذكّرني إنها تقديرات موش ضمانات، وبعد درّبني بسؤال prédiction prof.",
+      "اعملّي تحدّي ممتع: لعبة أسئلة سريعة بنقاط ونكتة صغيرة، سؤال بسؤال، شجّعني واحسب نقاطي، وابدأ بسؤال ساهل وبعد صعّب بشوية.",
     ],
     quizTitle: "سؤال التمرين", correct: "صحيح! برافو عليك 🎉", wrong: "قريب! شوف التصحيح بشوية 🌱",
     another: "سؤال آخر", explainMore: "فسّرلي أكثر",
@@ -84,12 +90,16 @@ const T = {
       "Entraîne-moi sur mon chapitre faible",
       "Apprends-moi un ancien examen",
       "Quel est mon plan aujourd'hui ?",
+      "Que proposent les professeurs ? (Radar)",
+      "Défi fun : jeu de questions rapides 🎮",
     ],
     chipPrompts: [
       "Explique-moi un cours difficile de mon chapitre le plus faible, d'abord avec un exemple de la vie quotidienne, puis la règle officielle, puis pose-moi une question pour vérifier.",
       "Entraîne-moi maintenant avec une question de mon chapitre le plus faible, attends ma réponse puis corrige-moi doucement.",
       "Apprends-moi depuis un ancien examen du bac (2000 à 2026) : choisis une question dans le style des anciens sujets, guide-moi pas à pas, explique la correction avec un exemple de la vie, puis donne-moi une question similaire.",
       "Quel est exactement mon plan aujourd'hui ? Organise ma journée selon mes erreurs, mes chapitres faibles et mon objectif, et encourage-moi.",
+      "Utilise l'Exam Radar : quels chapitres sont très probables et quels pièges les professeurs adorent-ils ? Classe mes priorités entre chapitres faibles et probables, rappelle que ce sont des estimations, puis entraîne-moi avec une question prédiction prof.",
+      "Lance un défi fun : jeu de questions rapides avec points et une petite blague, question par question, encourage-moi, compte mes points, commence facile puis monte la difficulté.",
     ],
     quizTitle: "Question d'entraînement", correct: "Correct ! Bravo 🎉", wrong: "Presque ! Regarde la correction 🌱",
     another: "Autre question", explainMore: "Explique davantage",
@@ -116,12 +126,16 @@ const T = {
       "Train me on my weakest chapter",
       "Teach me from an old exam",
       "What is my plan today?",
+      "What do teachers love to propose? (Radar)",
+      "Fun challenge: quick question game 🎮",
     ],
     chipPrompts: [
       "Teach me a hard lesson from my weakest chapter, first with an everyday-life example, then the official rule, then ask me a question to check I understood.",
       "Train me now with one question from my weakest chapter, wait for my answer, then correct me gently.",
       "Teach me from an old bac exam (2000 to 2026): pick a question in the style of old exam papers, walk me through it step by step, explain the correction with a life example, then give me a similar question to practice.",
       "What exactly is my plan today? Organize my day around my mistakes, weak chapters and daily goal, and encourage me.",
+      "Use the Exam Radar: which chapters are very likely and which traps do teachers love? Rank my priorities between weak and likely chapters, remind me these are estimates, then train me with a teacher-prediction question.",
+      "Start a fun challenge: quick question game with points and a small joke, one question at a time, encourage me, keep my score, start easy then raise the difficulty.",
     ],
     quizTitle: "Practice question", correct: "Correct! Well done 🎉", wrong: "Close! Look at the correction 🌱",
     another: "Another question", explainMore: "Explain more",
@@ -249,6 +263,17 @@ export function TeachersWidget(props: {
           subjectLabel: w.subjectLabel, chapter: w.chapter,
           total: w.total, correct: w.correct,
         })),
+        knowledge: formatKnowledgeForTeachers(retrieveKnowledge(
+          message,
+          props.context.weakChapters.map((w) => ({ subject: w.subject, chapter: w.chapter })),
+          3,
+        )),
+        radar: formatRadarForTeachers(
+          props.context.weakChapters.map((w) => ({ subject: w.subject, chapter: w.chapter })),
+        ),
+        exerciseCount: ALL_QUESTIONS_KB.length,
+        ficheCount: KNOWLEDGE_FICHE_COUNT,
+        predictedCount: PREDICTED_QUESTIONS.length,
         pendingQuiz: quiz && quizPick === null ? {
           question: quiz.question,
           correctAnswer: quiz.choices[quiz.correctIndex] ?? "",

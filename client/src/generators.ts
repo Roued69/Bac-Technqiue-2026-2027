@@ -888,6 +888,299 @@ for (let rep = 0; rep < 3; rep++) for (const [q, good, bad] of AR_VOCAB) {
     `الجواب الصحيح: ${good}.`);
 }
 
+
+// ── Exam Radar: exercices originaux « prédiction prof » ──────────────
+// Inspirés des motifs publics des sujets et devoirs de synthèse
+// tunisiens (système industriel, étude de fonction, dosage, problème
+// modulaire…), jamais copiés: valeurs et contextes nouveaux, corrigés
+// calculés par le code, étiquetés « Prédiction prof — exercice
+// original » dans l'énoncé. Estimations, pas les questions du bac.
+function pred(
+  subject: SubjectId, chapter: string, difficulty: 1 | 2 | 3,
+  q: string, correct: string, distractors: string[],
+  example: string, explain: string,
+): void {
+  mk(subject, chapter, difficulty,
+    `🎯 [Prédiction prof — exercice original] ${q}`,
+    correct, distractors, example,
+    `${explain} (Exercice original inspiré des motifs des sujets publics, pas une question du prochain bac.)`);
+  const last = out[out.length - 1];
+  if (last) last.id = `pred-${subject}-${counter}`;
+}
+const SYSTEMS = ["convoyeur de tri", "pont roulant d'atelier", "malaxeur industriel", "parking automatique à vélos", "presse de carreaux", "tapis de course motorisé", "machine de remplissage de bouteilles", "ascenseur de chantier"];
+// Mécanique: FAST, liaisons, obtention, embrayages (chapitres à renforcer)
+for (const sys of SYSTEMS) {
+  pred("technologie-meca", "Analyse fonctionnelle (FAST)", 1,
+    `Dans le FAST du ${sys}, la case à droite de « Transmettre le mouvement » contient le plus souvent :`,
+    "Une solution technologique (engrenage, courroie…)", ["La fonction principale", "Le besoin de l'utilisateur", "Le prix du système"],
+    "FAST yemchi b « kifeh ? »: koll fonction tenzel le solution a9rab lel pièce.",
+    "De gauche à droite on répond à « Comment ? »: on passe des fonctions aux solutions technologiques.");
+  pred("technologie-meca", "Liaisons & assemblages", 2,
+    `L'arbre de sortie du ${sys} est guidé par deux roulements à billes. La liaison arbre/bâti réalisée est :`,
+    "Une liaison pivot", ["Une liaison glissière", "Un encastrement", "Une liaison hélicoïdale"],
+    "El roulements ykhalou el arbre ydour 3la axe wa7ed w yثبتouh fi blasteh.",
+    "Deux roulements sur le même axe suppriment tout sauf la rotation: liaison pivot.");
+  pred("technologie-meca", "Obtention des pièces", 2,
+    `Pour fabriquer en grande série le carter de forme complexe du ${sys}, le procédé le plus adapté est :`,
+    "Le moulage", ["Le tournage", "Le pliage de tôle", "Le perçage"],
+    "Forme معقدة w كمية كبيرة: el moule yخدم el koll b nafs el شكل.",
+    "Moulage: formes complexes et grandes séries; l'usinage finirait ensuite les surfaces fonctionnelles.");
+  pred("technologie-meca", "Embrayages & freins", 2,
+    `Sur le ${sys}, l'embrayage à friction patine au démarrage. Pendant le patinage :`,
+    "Le couple est transmis progressivement, avec glissement", ["Aucun couple n'est transmis", "Les deux arbres tournent à la même vitesse", "Le moteur est arrêté"],
+    "Kima embrayage el karhba ki tsaybou bchwaya: el haraka tetna9el bchwaya bchwaya.",
+    "Patinage = transmission progressive du couple avec différence de vitesse entre les disques.");
+}
+for (const m of [2, 2.5, 3, 4]) for (const z1 of [18, 24, 30]) for (const z2 of [36, 48, 60]) {
+  const a = (m * (z1 + z2)) / 2;
+  pred("technologie-meca", "Engrenages & trains", 3,
+    `Engrenage droit: module m = ${fmt(m, 1)} mm, Z1 = ${z1}, Z2 = ${z2}. L'entraxe a vaut :`,
+    `${fmt(a, 0)} mm`, [`${fmt(a * 2, 0)} mm`, `${fmt(m * z1, 0)} mm`, `${fmt(a / 2, 0)} mm`],
+    "El entraxe houwa noss مجموع el diamètres primitifs mta3 el zouz roues.",
+    `a = m(Z1+Z2)/2 = ${fmt(m, 1)}×(${z1}+${z2})/2 = ${fmt(a, 0)} mm. Condition d'engrènement: même module.`);
+}
+for (const ja of [0.2, 0.4, 0.6]) for (const tol of [0.1, 0.2]) {
+  pred("technologie-meca", "Cotation fonctionnelle", 2,
+    `Condition fonctionnelle Ja = ${fmt(ja, 1)} ± ${fmt(tol, 1)} mm. Le jeu minimal garanti vaut :`,
+    `${fmt(ja - tol, 1)} mm`, [`${fmt(ja + tol, 1)} mm`, `${fmt(ja, 1)} mm`, `${fmt(tol, 1)} mm`],
+    "El jeu el a9al houwa ki el pièces fi el حالة el أضيق.",
+    `Ja_min = ${fmt(ja, 1)} − ${fmt(tol, 1)} = ${fmt(ja - tol, 1)} mm; Ja_max = ${fmt(ja + tol, 1)} mm.`);
+}
+// Électrique: GRAFCET, PIC, ALI, compteurs
+for (const sys of SYSTEMS) {
+  pred("technologie-elec", "GRAFCET & API", 2,
+    `Dans le GRAFCET du ${sys}, l'étape « Avancer » est active et le capteur de fin de course passe à 1. Que se passe-t-il ?`,
+    "La transition est franchie: l'étape suivante s'active", ["Rien, il faut aussi appuyer sur marche", "Toutes les étapes s'activent", "Le cycle s'arrête définitivement"],
+    "Étape active + réceptivité vraie = tet3adda lel étape elli ba3dha, kima feu akhdhar w enti wasel.",
+    "Franchissement = étape amont active ET réceptivité vraie, en même temps.");
+  pred("technologie-elec", "Microcontrôleur PIC", 2,
+    `Sur la carte PIC du ${sys}, un capteur est branché sur RB0 et un moteur est commandé par RB1. La configuration correcte est :`,
+    "TRISB0 = 1 (entrée), TRISB1 = 0 (sortie)", ["TRISB0 = 0, TRISB1 = 1", "TRISB0 = 1, TRISB1 = 1", "TRISB0 = 0, TRISB1 = 0"],
+    "TRIS kima bab: 1 = yدخل el معلومة (capteur), 0 = yخرج el أمر (moteur).",
+    "TRIS: 1 = entrée, 0 = sortie. Capteur en entrée, commande moteur en sortie.");
+}
+for (const bits of [10, 8]) for (const vref of [5, 3.3]) {
+  const res = vref / 2 ** bits * 1000;
+  pred("technologie-elec", "Microcontrôleur PIC", 3,
+    `CAN ${bits} bits du PIC, tension de référence ${fmt(vref, 1)} V. Le pas de quantification (1 LSB) vaut environ :`,
+    `${fmt(res, 1)} mV`, [`${fmt(res * 10, 0)} mV`, `${fmt(vref, 1)} mV`, `${fmt(res / 10, 2)} mV`],
+    "El CAN y9assem el tension le درجات: koll ma el bits akther, koll ma el قياس adق.",
+    `Pas = Vref/2^${bits} = ${fmt(vref, 1)}/${2 ** bits} ≈ ${fmt(res, 1)} mV.`);
+}
+for (const r of [10, 22, 47]) for (const ve of [0.2, 0.5, 1]) {
+  pred("technologie-elec", "Amplificateur linéaire intégré", 3,
+    `Conditionnement de capteur: ALI soustracteur de gain ${r === 10 ? 10 : r === 22 ? 22 : 47}, différence d'entrée ${fmt(ve, 1)} V. La sortie vaut environ :`,
+    `${fmt((r) * ve, 1)} V`, [`${fmt(ve, 1)} V`, `−${fmt(r * ve, 1)} V`, `${fmt(r / ve, 0)} V`],
+    "El soustracteur ya5ou el far9 bin zouz tensions w yكبrou: hakka na9raw el capteur.",
+    `Vs = gain × (V2 − V1) = ${r} × ${fmt(ve, 1)} = ${fmt(r * ve, 1)} V, à vérifier ≤ Vsat.`);
+}
+for (const mod of [6, 10, 12, 60]) {
+  pred("technologie-elec", "Compteurs", 2,
+    `Un compteur modulo ${mod} affiche successivement 0, 1, 2… Sa dernière valeur avant retour à 0 est :`,
+    String(mod - 1), [String(mod), String(mod + 1), String(mod / 2)],
+    "Modulo N ya3ni N حالات: men 0 le N−1, ba3d yerja3 lel sifr.",
+    `Modulo ${mod}: ${mod} états de 0 à ${mod - 1}, puis remise à zéro.`);
+}
+for (const u of [230, 400]) for (const i of [8, 12, 20]) {
+  const p = Math.sqrt(3) * u * i * 0.85;
+  pred("technologie-elec", "Triphasé", 2,
+    `Moteur triphasé: U = ${u} V, I = ${i} A, cos φ = 0,85. La puissance absorbée vaut environ :`,
+    `${fmt(p / 1000, 1)} kW`, [`${fmt((u * i) / 1000, 1)} kW`, `${fmt(p / 500, 1)} kW`, `${fmt(p / 10000, 2)} kW`],
+    "Ma tensach el √3 fi el triphasé: thalatha phases yetعاونou.",
+    `P = √3·U·I·cosφ = 1,732×${u}×${i}×0,85 ≈ ${fmt(p / 1000, 1)} kW.`);
+}
+// Maths: suites, complexes, étude de fonction, intégral, probabilités
+for (const q of [0.5, 0.25, 0.75]) for (const l of [2, 4, 6]) {
+  pred("maths", "Suites numériques", 3,
+    `Suite récurrente u_(n+1) = ${fmt(q)}·u_n + ${fmt(l * (1 - q), 1)}. On pose v_n = u_n − ${l}. La suite (v_n) est :`,
+    `Géométrique de raison ${fmt(q)}`, [`Arithmétique de raison ${fmt(q)}`, "Constante", `Géométrique de raison ${l}`],
+    "El astuce mta3 el prof: na9es el نقطة el ثابتة, el suite twalli géométrique sahla.",
+    `v_(n+1) = u_(n+1) − ${l} = ${fmt(q)}(u_n − ${l}) = ${fmt(q)}·v_n. Donc (v_n) géométrique de raison ${fmt(q)}, et u_n → ${l}.`);
+}
+for (const b of [2, 4, 6]) {
+  pred("maths", "Nombres complexes", 3,
+    `L'équation z² − 2z + ${1 + b} = 0 a pour solutions :`,
+    `1 + i√${b} et 1 − i√${b}`, [`1 + √${b} et 1 − √${b}`, `−1 + i√${b} et −1 − i√${b}`, "Aucune solution"],
+    "Discriminant négatif fi ℂ ma ya3nich ma fama chay: el حلول conjuguées.",
+    `Δ = 4 − 4(1+${b}) = −4×${b} < 0. Solutions conjuguées: z = 1 ± i√${b}.`);
+}
+for (const a of [1, 2, 3]) {
+  pred("maths", "Fonction logarithme ln", 3,
+    `f(x) = x − ${a}·ln x sur ]0, +∞[. f'(x) = (x − ${a})/x. f est décroissante sur :`,
+    `]0, ${a}]`, [`[${a}, +∞[`, "]0, +∞[", `]0, ${a + 1}]`],
+    "Signe mta3 f' houwa signe mta3 (x − ${a}) 5ater x موجب dima fi el domaine.",
+    `f'(x) < 0 ⇔ x − ${a} < 0 ⇔ x < ${a}. Donc f décroissante sur ]0, ${a}], croissante après, minimum en ${a}.`);
+  pred("maths", "Primitives & calcul intégral", 2,
+    `∫ de 0 à 1 de (${a}x + 1) dx vaut :`,
+    fmt(a / 2 + 1, 1), [fmt(a + 1, 1), fmt(a / 2, 1), fmt(a, 1)],
+    "Primitive wa7da wa7da, ba3d el far9 bin el bornes.",
+    `Primitive: ${a}x²/2 + x. Valeur = ${fmt(a / 2, 1)} + 1 = ${fmt(a / 2 + 1, 1)}.`);
+}
+for (const p of [0.3, 0.4, 0.6]) {
+  pred("maths", "Probabilités & statistiques", 2,
+    `Arbre pondéré: P(A) = ${fmt(p, 1)}, P(B|A) = 0,5. P(A∩B) vaut :`,
+    fmt(p * 0.5), [fmt(p + 0.5, 1), fmt(p / 0.5, 1), "0,5"],
+    "A3la el branche: aضرب el احتمالات w enti temchi fi el tari9.",
+    `P(A∩B) = P(A)×P(B|A) = ${fmt(p, 1)}×0,5 = ${fmt(p * 0.5)}.`);
+}
+// Physique-chimie: courbes, filtres, dosage, piles, équilibre
+for (const tau of [20, 50, 100]) {
+  pred("physique", "Condensateur & dipôle RC", 2,
+    `Sur la courbe de charge uC(t) sous E = 6 V, uC atteint 3,8 V à t = ${tau} ms. La constante de temps τ vaut environ :`,
+    `${tau} ms`, [`${tau * 5} ms`, `${tau / 5} ms`, "6 ms"],
+    "3,8 V hiya 63% men 6 V: ghadi belضبط wa9t τ.",
+    `uC(τ) = 0,63×E ≈ 3,8 V, donc τ ≈ ${tau} ms. Régime permanent vers 5τ = ${tau * 5} ms.`);
+}
+for (const fc of [200, 1000, 5000]) {
+  pred("physique", "Filtres électriques", 2,
+    `Filtre passe-bas: à f = ${fc} Hz, le gain chute de 3 dB sous le gain maximal. ${fc} Hz est :`,
+    "La fréquence de coupure fc", ["La fréquence de résonance", "La bande passante entière", "Une fréquence interdite"],
+    "−3 dB hiya el علامة mta3 el coupure: Vs twalli 0,707 mel max.",
+    `Par définition, fc est la fréquence où G = G_max − 3 dB.`);
+}
+for (const ca of [0.05, 0.1]) for (const va of [20, 25]) for (const cb of [0.1, 0.05]) {
+  const vb = (ca * va) / cb;
+  pred("chimie", "Dosages acide-base", 2,
+    `Dosage pH-métrique: Va = ${va} mL d'acide inconnu, base Cb = ${fmt(cb)} mol/L, saut de pH à Vb = ${fmt(vb, 0)} mL. Ca vaut :`,
+    `${fmt(ca)} mol/L`, [`${fmt(ca * 2)} mol/L`, `${fmt(ca / 2, 3)} mol/L`, `${fmt(cb)} mol/L`],
+    "El saut mta3 el pH ywarrik el équivalence: ghadi el كميات yetساواو.",
+    `À l'équivalence Ca·Va = Cb·Vb → Ca = ${fmt(cb)}×${fmt(vb, 0)}/${va} = ${fmt(ca)} mol/L.`);
+}
+for (const [m1, e1, m2, e2] of [["Zn", -0.76, "Cu", 0.34], ["Pb", -0.13, "Sn", -0.14], ["Co", -0.28, "Ni", -0.25]] as [string, number, string, number][]) {
+  const anode = e1 < e2 ? m1 : m2;
+  pred("chimie", "Piles électrochimiques", 2,
+    `Pile ${m1}/${m2}: E°(${m1}) = ${fmt(e1)} V, E°(${m2}) = ${fmt(e2)} V. L'anode (oxydation) est :`,
+    `Le ${anode}`, [`Le ${anode === m1 ? m2 : m1}`, "Le pont salin", "Les deux à la fois"],
+    "El métal elli 3andou E° a9al houwa elli yetأكسد w ya3ti el électrons.",
+    `L'anode est le couple au potentiel standard le plus petit: ${anode}. E = E°(cathode) − E°(anode) = ${fmt(Math.abs(e2 - e1))} V.`);
+}
+for (const [k, q] of [[100, 1], [0.01, 1], [10, 100]] as [number, number][]) {
+  pred("chimie", "Loi d'action de masse", 3,
+    `Équilibre de constante K = ${k}; à l'instant étudié Q = ${q}. Le système évolue :`,
+    q < k ? "Dans le sens direct (vers les produits)" : "Dans le sens inverse (vers les réactifs)",
+    [q < k ? "Dans le sens inverse" : "Dans le sens direct", "Il est déjà à l'équilibre", "Il s'arrête"],
+    "Qaارن Q b K: el système yemchi lel jiha elli t9arrebou lel توازن.",
+    `Q ${q < k ? "<" : ">"} K, donc évolution dans le sens ${q < k ? "direct" : "inverse"} jusqu'à Q = K.`);
+}
+// Informatique: appels, traces, tableaux, chaînes, fichiers
+const INFO_PRED: [string, string, string, string][] = [
+  ["Fonctions & procédures", "Procédure Traitement(@x: réel, a: entier). L'appel Traitement(3, y) avec y réel est :", "Invalide (types et ordre des paramètres)", "Valide|Valide si y est petit|Valide sans @"],
+  ["Fonctions & procédures", "Fonction f(T: Tab, n, x: entier): entier qui compte les occurrences de x. Pour remplir V[i] par le nombre d'occurrences de i, on écrit :", "V[i] ← f(T, n, i)", "f(T, n, i) ← V[i]|V[i] ← f(i)|f ← V[i]"],
+  ["Tableaux", "T contient les chiffres [3, 6, 3, 1, 6, 3]. Le tableau d'occurrences V (indices 1..9) donne V[3] =", "3", "2|6|1"],
+  ["Chaînes de caractères", "Un code valide a 8 chiffres et commence par un nombre premier. Le premier test à écrire est :", "Long(code) = 8", "code = 8|Long(code) > 8 toujours|code[8] = 0"],
+  ["Algorithmique & traces", "x ← 5403; nb ← 0; Tant que x > 0: nb ← nb + 1; x ← x Div 10. À la fin nb vaut :", "4", "3|5|5403"],
+  ["Fichiers & enregistrements", "Pour traiter tous les enregistrements d'un fichier d'élèves, la structure correcte est :", "Ouvrir, boucle de lecture jusqu'à fin de fichier, fermer", "Lire sans ouvrir|Fermer avant de lire|Une seule lecture suffit toujours"],
+  ["Boucles (Pour / Tant que)", "Saisie contrôlée de N entre 2 et 100: la boucle adaptée est :", "Répéter … Jusqu'à (2 ≤ N ≤ 100)", "Pour i de 1 à N|Si N > 100 alors|Tant que vrai"],
+  ["Structures conditionnelles", "Si (note ≥ 10) alors « admis » sinon si (note ≥ 7) alors « contrôle » sinon « ajourné ». Pour note = 7 :", "contrôle", "admis|ajourné|rien"],
+];
+for (let rep = 0; rep < 4; rep++) for (const [ch, q, good, bad] of INFO_PRED) {
+  pred("informatique", ch, 2, rep === 0 ? q : `${q} (variante ${rep + 1})`, good, bad.split("|"),
+    "El prof y7eb el analyse 9bal el code: entrées, sorties, w el modules elli yetعاودو.",
+    `El jawab el s7i7: ${good}.`);
+}
+// Langues, arabe, philosophie: formats d'épreuve
+const LANG_PRED: [SubjectId, string, string, string, string][] = [
+  ["francais", "Production écrite (essai)", "Sujet d'essai: « La technologie rapproche-t-elle les hommes ? » La problématique doit :", "Opposer rapprochement et isolement avant de trancher", "Donner la réponse dès la première phrase|Lister des exemples sans question|Réciter un cours sur la technologie"],
+  ["francais", "Compréhension de texte", "« Bien qu'il soit seul, il ne se sent pas isolé. » Cette phrase exprime :", "Une concession", "Une cause|Une conséquence|Un but"],
+  ["anglais", "Writing (paragraph/essay)", "Essay: “Social media: a bridge or a wall?” The best plan is:", "Introduction, advantages, disadvantages, balanced conclusion", "Only advantages|Conclusion first|Questions without opinion"],
+  ["anglais", "Passive & reported speech", "“The school was built in 1990.” This sentence is:", "Passive voice, past simple", "Active voice|Present perfect|Reported speech"],
+  ["arabe", "المقال الأدبي", "موضوع: «هل تقرّب وسائل التواصل الناس أم تبعدهم؟» الإشكالية الجيّدة:", "تواجه بين التقريب والإبعاد قبل التركيب", "تعطي الجواب من أوّل جملة|تسرد الأمثلة دون سؤال|تنقل درساً محفوظاً"],
+  ["arabe", "البلاغة", "«ابتسمَ الحظُّ له» الصورة البلاغية:", "استعارة مكنية", "تشبيه تامّ|كناية|طباق"],
+  ["philosophie", "La liberté", "« Peut-on être libre en obéissant aux lois ? » La problématique oppose :", "Liberté comme absence de contrainte et liberté par la loi juste", "Loi et nature seulement|Obéissance et paresse|Liberté et bonheur sans tension"],
+  ["philosophie", "Le travail & la technique", "Pour une section technique, un sujet sur la technique attend surtout :", "L'ambivalence: libération et domination, avec exemples techniques", "Un éloge sans critique|Une liste de machines|Le refus de toute technique"],
+];
+for (let rep = 0; rep < 5; rep++) for (const [sid, ch, q, good, bad] of LANG_PRED) {
+  pred(sid, ch, 3, rep === 0 ? q : `${q} (variante ${rep + 1})`, good, bad.split("|"),
+    "El prof y7eb el إشكالية w el أمثلة el واضحة: fekra, حجة, مثال, انتقال.",
+    `El jawab el s7i7: ${good}.`);
+}
+// Renfort chapitres faibles en nombre: résumé, تلخيص, réciproques, fichiers
+const BOOST: [SubjectId, string, string, string, string][] = [
+  ["francais", "Résumé & compte rendu", "Dans un résumé, les exemples du texte doivent être :", "Supprimés ou très réduits", "Copiés en entier|Remplacés par tes exemples|Mis en conclusion"],
+  ["arabe", "التلخيص", "في التلخيص، الأمثلة الواردة في النصّ:", "تُحذف أو تُختصر كثيراً", "تُنسخ كاملة|تُستبدل بأمثلة من عندك|توضع في الخاتمة"],
+  ["maths", "Fonctions réciproques", "f est continue et strictement croissante sur [0, 2], f(0)=1, f(2)=5. f réalise une bijection de [0,2] sur :", "[1, 5]", "[0, 2]|[5, 1]|ℝ"],
+  ["informatique", "Fichiers & enregistrements", "Un enregistrement Élève contient nom (chaîne), âge (entier), moyenne (réel). C'est :", "Un regroupement de champs de types différents", "Un tableau d'entiers|Une boucle|Un fichier texte seulement"],
+  ["chimie", "Loi d'action de masse", "Dans l'expression de K, un solide pur :", "N'apparaît pas", "Apparaît au numérateur|Apparaît au dénominateur|Vaut toujours 0"],
+  ["technologie-elec", "GRAFCET & API", "Deux tâches du GRAFCET synchronisé se coordonnent par :", "Des étapes d'attente et des réceptivités partagées", "Le hasard|Un seul capteur pour tout|La suppression des transitions"],
+];
+for (let rep = 0; rep < 6; rep++) for (const [sid, ch, q, good, bad] of BOOST) {
+  pred(sid, ch, 2, rep === 0 ? q : `${q} (variante ${rep + 1})`, good, bad.split("|"),
+    "Chapitre yetعاود fi el فروض: aخدمou bchwaya w el نقاط yetجمعو.",
+    `El jawab el s7i7: ${good}.`);
+}
+
+// Renfort prédictions: suites et chapitres à haute probabilité
+for (const u0 of [1, 2, 5]) for (const r of [2, 3, -1]) for (const n of [5, 10]) {
+  pred("maths", "Suites numériques", 2,
+    `Suite arithmétique u0 = ${u0}, raison r = ${r}. u_${n} vaut :`,
+    String(u0 + n * r), [String(u0 + (n - 1) * r), String(u0 * r ** n), String(u0 + r)],
+    "Koll marra tzid nafs el 9ima: ba3d n marra, zedt n×r.",
+    `u_${n} = u0 + ${n}·r = ${u0} + ${n}×(${r}) = ${u0 + n * r}.`);
+}
+for (const u0 of [1, 3]) for (const q of [2, 0.5]) for (const n of [4, 6]) {
+  const v = u0 * q ** n;
+  pred("maths", "Suites numériques", 2,
+    `Suite géométrique u0 = ${u0}, raison q = ${fmt(q, 1)}. u_${n} vaut :`,
+    fmt(v, 3), [fmt(u0 + n * q, 1), fmt(u0 * q ** (n - 1), 3), fmt(v * 2, 2)],
+    "Koll marra tضرب fi nafs el nisba: el 9ouwa hiya 3adad el marat.",
+    `u_${n} = u0·q^${n} = ${u0}×${fmt(q, 1)}^${n} = ${fmt(v, 3)}.`);
+}
+for (const d1 of [60, 90, 120]) for (const d2 of [180, 240, 360]) for (const n1 of [900, 1500]) {
+  const n2 = (n1 * d1) / d2;
+  pred("technologie-meca", "Transmission de puissance", 2,
+    `Transmission par courroie: poulie motrice Ø${d1} mm à ${n1} tr/min, poulie réceptrice Ø${d2} mm. Sa vitesse vaut :`,
+    `${fmt(n2, 0)} tr/min`, [`${fmt((n1 * d2) / d1, 0)} tr/min`, `${n1} tr/min`, `${fmt(n2 / 2, 0)} tr/min`],
+    "Poulie kbira tdour abta2: el nisba hiya el diamètres bel عكس.",
+    `r = D_menante/D_menée = ${d1}/${d2}. N2 = ${n1}×${d1}/${d2} = ${fmt(n2, 0)} tr/min.`);
+}
+for (const ns of [1000, 1500, 3000]) for (const n of [ns - 30, ns - 60]) {
+  const g = ((ns - n) / ns) * 100;
+  pred("technologie-elec", "Moteur asynchrone", 2,
+    `Moteur asynchrone du système: ns = ${ns} tr/min, rotor à n = ${n} tr/min. Le glissement vaut :`,
+    `${fmt(g, 1)} %`, [`${fmt(g * 10, 0)} %`, `${fmt(100 - g, 1)} %`, "0 %"],
+    "El rotor yet2akher chwaya wra el champ: el far9 el sghir houwa el glissement.",
+    `g = (ns − n)/ns = (${ns} − ${n})/${ns} = ${fmt(g, 1)} %.`);
+}
+for (const l of [0.2, 0.5, 1]) for (const r of [20, 50]) {
+  pred("physique", "Bobine & dipôle RL", 2,
+    `Dipôle RL: L = ${fmt(l, 1)} H, R = ${r} Ω. Sur la courbe i(t), τ vaut :`,
+    `${fmt((l / r) * 1000, 0)} ms`, [`${fmt((r / l) * 10, 0)} ms`, `${fmt(l * r * 10, 0)} ms`, `${fmt((l / r) * 100, 0)} ms`],
+    "τ hiya wa9t el 63% mel courant el aخير.",
+    `τ = L/R = ${fmt(l, 1)}/${r} = ${fmt((l / r) * 1000, 0)} ms.`);
+}
+for (const v of [340, 1500]) for (const d of [34, 68, 150]) {
+  pred("physique", "Ondes mécaniques progressives", 2,
+    `Onde de célérité v = ${v} m/s; un point situé à d = ${d} m de la source reçoit la perturbation avec un retard de :`,
+    `${fmt(d / v, 3)} s`, [`${fmt(v / d, 1)} s`, `${fmt(d * v / 1000, 1)} s`, `${fmt(d / v * 10, 2)} s`],
+    "El retard houwa el masafa 3la el sor3a, kima wa9t el safar.",
+    `τ = d/v = ${d}/${v} = ${fmt(d / v, 3)} s.`);
+}
+for (const c of [0.01, 0.001, 0.1]) {
+  pred("chimie", "pH des solutions", 1,
+    `On dilue 10 fois une solution d'acide fort de pH = ${fmt(-Math.log10(c), 0)}. Le nouveau pH vaut environ :`,
+    fmt(-Math.log10(c) + 1, 0), [fmt(-Math.log10(c) - 1, 0), fmt(-Math.log10(c), 0), "7"],
+    "Dilution ×10 t9arreb el pH lel 7 b درجة wa7da, ma tfouthach.",
+    `Dilution ×10: [H3O+] divisée par 10, pH augmente de 1: ${fmt(-Math.log10(c), 0)} → ${fmt(-Math.log10(c) + 1, 0)}.`);
+}
+for (const n of [6, 8, 10, 12]) {
+  pred("informatique", "Tableaux", 2,
+    `Algorithme: M ← T[1]; Pour i de 2 à ${n}: Si T[i] > M alors M ← T[i]. À la fin, M contient :`,
+    "Le maximum du tableau", ["Le minimum du tableau|La somme du tableau|Le dernier élément".split("|")[0] as string, "La somme du tableau", "Le nombre d'éléments"],
+    "Kima tlawwej 3la atwal wa7ed fi el classe: tقارن koll wa7ed bel champion el حالي.",
+    `M garde la plus grande valeur rencontrée: c'est le maximum des ${n} éléments.`);
+}
+const VOCAB_PRED: [SubjectId, string, string, string, string][] = [
+  ["francais", "Vocabulaire & synonymes", "Dans « un progrès rapide », le synonyme de « rapide » est :", "prompt", "lent|faible|rare"],
+  ["anglais", "Vocabulary", "“To achieve a goal” means:", "to reach an objective", "to avoid a task|to forget a plan|to delay work"],
+  ["arabe", "فهم النصّ", "مرادف «المثابرة» في سياق النجاح:", "المواصلة بلا استسلام", "السرعة|الحظّ|الراحة"],
+  ["philosophie", "La vérité & la science", "Une théorie que rien ne peut réfuter est, pour Popper :", "Non scientifique", "Parfaitement prouvée|La vérité absolue|Une loi de la nature"],
+];
+for (let rep = 0; rep < 6; rep++) for (const [sid, ch, q, good, bad] of VOCAB_PRED) {
+  pred(sid, ch, 1, rep === 0 ? q : `${q} (variante ${rep + 1})`, good, bad.split("|"),
+    "Kelmet el examen yetعاودو: a7fedhhom fi jomla, mouch wa7edhom.",
+    `El jawab el s7i7: ${good}.`);
+}
+
 export const GENERATED_QUESTIONS: Question[] = out;
 
 export const GENERATED_COUNT_BY_SUBJECT: Record<string, number> = (() => {
