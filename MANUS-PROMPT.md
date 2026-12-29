@@ -46,6 +46,8 @@ Both Muse and Manus Pro Unlimited use and grow the same whole Baccalauréat know
 
 Augment the SaaS to model how Tunisian Sciences Techniques teachers think: research publicly available official programmes, past official subjects and corrections, and published devoirs/contrôles/synthèses anywhere on the web as inspiration. For each subject/chapter, capture favourite question types, recurring traps, marking habits, chapter frequency/weight and rotation patterns. Build an Exam Radar with honest probabilistic predictions (very likely / likely / possible — estimates from past patterns, never guarantees and never claimed knowledge of future exams), generate original teacher-style predicted exercises and mock exams with computed keys, and keep a growing index of public source links (links only, no verbatim copying of copyrighted tests/books) so the SaaS keeps growing more gigantic. Prizer & Prizie coach from this radar: teacher traps, daily predicted-question missions, weak + high-probability chapter priorities.
 
+Prizer & Prizie must keep growing into greater scholar-teachers of the Bac Technique: deeper knowledge of every subject/chapter and the Exam Radar, stronger chatting and tutoring (Socratic questions, step-by-step scaffolding, checking understanding, adapting difficulty), clearer explaining, fun tutoring with jokes/games/challenges, and real coaching (daily plan, weak + high-probability priorities, encouragement, exam-day strategy), trilingual with microphone interaction.
+
 ## Augmentation targets
 
 1. Hundreds of exercises and many courses/lessons for EACH subject, with verified answer keys; expand parametric generators so she never runs out of practice.
