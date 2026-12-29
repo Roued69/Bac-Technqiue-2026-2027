@@ -1,0 +1,11 @@
+# Prize2Pride product requirements
+
+Continue the existing Roued69/Bac-Technqiue-2026-2027 repository; do not replace working features. First record an unmodified baseline audit with exact subject/chapter counts, then fix portability and augment the shared knowledge base. The student must enter learning without an account, sign-in, waitlist or Muse dependency. All learning, progress and embedded tutoring must work locally; provide one offline HTML artifact built from the same data as the web app.
+
+Preserve daily/weekly missions, XP, badges, chapter checklists, courses, 10/20/40-question timed tests, scoring /20, full corrections, mistakes, boss sessions, formulas, simulator, past-paper links, search, Teacher Mind and teacher panels. No shame, success guarantees, founder contact details, copied official tests or fabricated official sources. Explain with a daily-life Tunisian example, exam terminology, worked correction, trap and mini-check. Encourage rest.
+
+Add repeatable data gates for IDs, meaningful duplicate questions, distinct choices, chapters and computed generator keys. Separate written courses from exercise-based lesson units in all counts. Expansion must be original and substantive; do not inflate counts with numbered copies. Aim for 1,000+ per subject, but report real progress and retain unfinished content targets in ROADMAP.md.
+
+Replace Hatch/Muse build, SDK, actions, database and media ties with Vite, React, a standard Node REST backend and local-first storage. API keys and founder authentication stay server-side. The AI endpoint must validate inputs, rate-limit and fall back to embedded knowledge. Founder sync is opt-in, pseudonymous and authenticated; no student records in git. Existing binary teacher photos are absent, so generate and commit replacements where possible. Browser microphone/voice always has text fallback; do not claim universal native voice support.
+
+Keep audit, source evidence, coverage, limitations, architecture, README, ROADMAP and CHANGELOG in the repository. Commit changes clearly and attempt the explicitly authorized upstream push. Publish the managed app, disclose any platform visibility gate and provide the independent offline HTML regardless. Verify the requested mobile viewport and important flows.

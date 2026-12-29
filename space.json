@@ -1,0 +1,8 @@
+{
+  "description": "An interactive practice platform for a Tunisian Baccalauréat Sciences Techniques student, covering the bac technique subjects with repeated exercises and progress tracking.",
+  "entry": "client/dist/index.html",
+  "name": "Prize2Pride Academy Of All Sciences Arts and Humanities",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "bac-sciences-techniques-practice"
+}

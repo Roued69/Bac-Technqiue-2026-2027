@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px; --text-xs--line-height: 16px;
+  --text-sm: 14px; --text-sm--line-height: 20px;
+  --text-base: 16px; --text-base--line-height: 24px;
+  --text-lg: 18px; --text-lg--line-height: 28px;
+  --text-xl: 20px; --text-xl--line-height: 28px;
+  --text-2xl: 24px; --text-2xl--line-height: 32px;
+  --text-3xl: 30px; --text-3xl--line-height: 36px;
+  --text-4xl: 36px; --text-4xl--line-height: 40px;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #f7f5ef;
+  --surface: #fffdf8;
+  --text: #14213d;
+  --dim: #5b6472;
+  --border: #e3ded2;
+  --accent: #e8590c;
+  --on-accent: #ffffff;
+  --navy: #14213d;
+  --green: #1e7f4f;
+  --red: #c0392b;
+  --gold: #b8860b;
+  --radius: 16px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10131c;
+    --surface: #1a1f2e;
+    --text: #f2efe6;
+    --dim: #a7adbb;
+    --border: #2c3348;
+    --accent: #ff8a3d;
+    --on-accent: #1a1005;
+    --navy: #0b0f1a;
+    --green: #3ecf8e;
+    --red: #ff7a6b;
+    --gold: #f2c14e;
+  }
+}
+
+body {
+  font-family: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px),
+    var(--bg);
+  background-size: 28px 28px, 28px 28px, auto;
+  background-attachment: fixed;
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.92); opacity: 0; }
+  60% { transform: scale(1.03); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pop { animation: pop 0.35s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .pop { animation: none; }
+}
