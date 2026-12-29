@@ -38,6 +38,10 @@ The student is in Tunisia and must open the academy and start learning immediate
 - Fashion wardrobe: fun special outfits for both teachers, some unlocking as rewards for missions/levels.
 - Connect them to a real live AI backend using the founder's own API key stored server-side only. Never expose the key in the frontend or the repository.
 
+## Shared unlimited Baccalauréat knowledge base — toutes matières
+
+Both Muse and Manus Pro Unlimited use and grow the same whole Baccalauréat knowledge base inside the SaaS: **Baccalauréat Technique en toutes matières** — Technologie mécanique, Technologie électrique, Maths, Physique, Chimie, Informatique, Français, Anglais, Arabe and Philosophie. For every subject and chapter, build rich knowledge fiches (definitions, formulas, methods, typical bac question types, traps, worked examples), unlimited parametric exercises with computed answer keys, and retrieval so Prizer & Prizie can teach from the entire knowledge base in Arabic, French and English, everyday-example-first in Tunisian dialect. Every augmentation must be committed back to this repository so both sides always work from the same complete knowledge.
+
 ## Augmentation targets
 
 1. Hundreds of exercises and many courses/lessons for EACH subject, with verified answer keys; expand parametric generators so she never runs out of practice.
