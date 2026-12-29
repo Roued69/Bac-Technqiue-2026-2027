@@ -1,0 +1,5572 @@
+{
+  "generatedAt": "2026-12-29T18:42:39.476Z",
+  "valid": true,
+  "quality": {
+    "raw": 9022,
+    "retained": 8216,
+    "duplicates": 790,
+    "rejected": 16,
+    "augmented": 6072,
+    "subjects": [
+      {
+        "id": "technologie-meca",
+        "raw": 1411,
+        "retained": 1381,
+        "duplicates": 30,
+        "rejected": 0
+      },
+      {
+        "id": "technologie-elec",
+        "raw": 1413,
+        "retained": 1362,
+        "duplicates": 51,
+        "rejected": 0
+      },
+      {
+        "id": "maths",
+        "raw": 1498,
+        "retained": 1482,
+        "duplicates": 13,
+        "rejected": 3
+      },
+      {
+        "id": "physique",
+        "raw": 1256,
+        "retained": 1252,
+        "duplicates": 4,
+        "rejected": 0
+      },
+      {
+        "id": "chimie",
+        "raw": 1237,
+        "retained": 1206,
+        "duplicates": 31,
+        "rejected": 0
+      },
+      {
+        "id": "informatique",
+        "raw": 1269,
+        "retained": 1204,
+        "duplicates": 64,
+        "rejected": 1
+      },
+      {
+        "id": "francais",
+        "raw": 244,
+        "retained": 135,
+        "duplicates": 109,
+        "rejected": 0
+      },
+      {
+        "id": "anglais",
+        "raw": 223,
+        "retained": 101,
+        "duplicates": 110,
+        "rejected": 12
+      },
+      {
+        "id": "arabe",
+        "raw": 246,
+        "retained": 56,
+        "duplicates": 190,
+        "rejected": 0
+      },
+      {
+        "id": "philosophie",
+        "raw": 225,
+        "retained": 37,
+        "duplicates": 188,
+        "rejected": 0
+      }
+    ]
+  },
+  "authoredCourses": 74,
+  "knowledgeFiches": 74,
+  "exerciseReferences": 8216,
+  "structuredStudyPaths": 222,
+  "metadata": {
+    "teacherTrap": 8216,
+    "estimatedTimeSec": 8216,
+    "sourceStyle": 8216,
+    "correctionSteps": 8216,
+    "derja": 8216,
+    "formulaMetadata": 6048
+  },
+  "sourceStyles": {
+    "original": 7967,
+    "past-exam-style": 0,
+    "predicted": 249
+  },
+  "independentlyAuditedNewComputations": 6048,
+  "curatedNewInterpretationQuestions": 24,
+  "templates": [
+    {
+      "key": "clearance",
+      "subject": "technologie-meca",
+      "chapter": "Cotation fonctionnelle",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "shaft"
+      ]
+    },
+    {
+      "key": "screw-travel",
+      "subject": "technologie-meca",
+      "chapter": "Liaisons & assemblages",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "turns"
+      ]
+    },
+    {
+      "key": "torsion-solid",
+      "subject": "technologie-meca",
+      "chapter": "Torsion",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "torque"
+      ]
+    },
+    {
+      "key": "beam-central",
+      "subject": "technologie-meca",
+      "chapter": "Flexion",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "force"
+      ]
+    },
+    {
+      "key": "turning-speed",
+      "subject": "technologie-meca",
+      "chapter": "Obtention des pièces",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "rpm"
+      ]
+    },
+    {
+      "key": "brake-energy",
+      "subject": "technologie-meca",
+      "chapter": "Embrayages & freins",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "speed"
+      ]
+    },
+    {
+      "key": "counter-divider",
+      "subject": "technologie-elec",
+      "chapter": "Compteurs",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "clock"
+      ]
+    },
+    {
+      "key": "pic-timer",
+      "subject": "technologie-elec",
+      "chapter": "Microcontrôleur PIC",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "ticks"
+      ]
+    },
+    {
+      "key": "ali-noninverting",
+      "subject": "technologie-elec",
+      "chapter": "Amplificateur linéaire intégré",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "ratio"
+      ]
+    },
+    {
+      "key": "dc-motor",
+      "subject": "technologie-elec",
+      "chapter": "Moteur à courant continu",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "current"
+      ]
+    },
+    {
+      "key": "chopper-duty",
+      "subject": "technologie-elec",
+      "chapter": "Hacheur & asservissement",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "duty"
+      ]
+    },
+    {
+      "key": "three-phase-power",
+      "subject": "technologie-elec",
+      "chapter": "Triphasé",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "current"
+      ]
+    },
+    {
+      "key": "affine-inverse",
+      "subject": "maths",
+      "chapter": "Fonctions réciproques",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "x"
+      ]
+    },
+    {
+      "key": "integral-linear",
+      "subject": "maths",
+      "chapter": "Primitives & calcul intégral",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "bound"
+      ]
+    },
+    {
+      "key": "log-product",
+      "subject": "maths",
+      "chapter": "Fonction logarithme ln",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "x"
+      ]
+    },
+    {
+      "key": "exponential-growth",
+      "subject": "maths",
+      "chapter": "Fonction exponentielle",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "time"
+      ]
+    },
+    {
+      "key": "conditional-probability",
+      "subject": "maths",
+      "chapter": "Probabilités & statistiques",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "intersection"
+      ]
+    },
+    {
+      "key": "arithmetic-sequence",
+      "subject": "maths",
+      "chapter": "Suites numériques",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "index"
+      ]
+    },
+    {
+      "key": "rc-constant",
+      "subject": "physique",
+      "chapter": "Condensateur & dipôle RC",
+      "parameterPairs": 72,
+      "modes": [
+        "result",
+        "capacitance"
+      ]
+    },
+    {
+      "key": "rl-constant",
+      "subject": "physique",
+      "chapter": "Bobine & dipôle RL",
+      "parameterPairs": 72,
+      "modes": [
+        "result",
+        "inductance"
+      ]
+    },
+    {
+      "key": "lc-period",
+      "subject": "physique",
+      "chapter": "Oscillations libres RLC",
+      "parameterPairs": 72,
+      "modes": [
+        "result",
+        "capacitance"
+      ]
+    },
+    {
+      "key": "resonance-frequency",
+      "subject": "physique",
+      "chapter": "Oscillations forcées",
+      "parameterPairs": 72,
+      "modes": [
+        "result",
+        "inductance"
+      ]
+    },
+    {
+      "key": "filter-decibels",
+      "subject": "physique",
+      "chapter": "Filtres électriques",
+      "parameterPairs": 72,
+      "modes": [
+        "result",
+        "output"
+      ]
+    },
+    {
+      "key": "spring-period",
+      "subject": "physique",
+      "chapter": "Pendule élastique",
+      "parameterPairs": 72,
+      "modes": [
+        "result",
+        "stiffness"
+      ]
+    },
+    {
+      "key": "wave-wavelength",
+      "subject": "physique",
+      "chapter": "Ondes mécaniques progressives",
+      "parameterPairs": 72,
+      "modes": [
+        "result",
+        "frequency"
+      ]
+    },
+    {
+      "key": "equilibrium-extent",
+      "subject": "chimie",
+      "chapter": "Équilibre chimique",
+      "parameterPairs": 72,
+      "modes": [
+        "result",
+        "fraction"
+      ]
+    },
+    {
+      "key": "mass-action",
+      "subject": "chimie",
+      "chapter": "Loi d'action de masse",
+      "parameterPairs": 72,
+      "modes": [
+        "result",
+        "product"
+      ]
+    },
+    {
+      "key": "buffer-ph",
+      "subject": "chimie",
+      "chapter": "Acides & bases (Ka, pKa)",
+      "parameterPairs": 72,
+      "modes": [
+        "result",
+        "ratio"
+      ]
+    },
+    {
+      "key": "strong-acid-ph",
+      "subject": "chimie",
+      "chapter": "pH des solutions",
+      "parameterPairs": 72,
+      "modes": [
+        "result",
+        "concentration"
+      ]
+    },
+    {
+      "key": "acid-titration",
+      "subject": "chimie",
+      "chapter": "Dosages acide-base",
+      "parameterPairs": 72,
+      "modes": [
+        "result",
+        "acidConcentration"
+      ]
+    },
+    {
+      "key": "cell-emf",
+      "subject": "chimie",
+      "chapter": "Piles électrochimiques",
+      "parameterPairs": 72,
+      "modes": [
+        "result",
+        "anode"
+      ]
+    },
+    {
+      "key": "electrolysis-charge",
+      "subject": "chimie",
+      "chapter": "Électrolyse",
+      "parameterPairs": 72,
+      "modes": [
+        "result",
+        "time"
+      ]
+    },
+    {
+      "key": "division-remainder",
+      "subject": "informatique",
+      "chapter": "Algorithmique & traces",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "quotient"
+      ]
+    },
+    {
+      "key": "loop-sum",
+      "subject": "informatique",
+      "chapter": "Boucles (Pour / Tant que)",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "initial"
+      ]
+    },
+    {
+      "key": "array-sum",
+      "subject": "informatique",
+      "chapter": "Tableaux",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "first"
+      ]
+    },
+    {
+      "key": "string-length",
+      "subject": "informatique",
+      "chapter": "Chaînes de caractères",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "wordLength"
+      ]
+    },
+    {
+      "key": "function-affine",
+      "subject": "informatique",
+      "chapter": "Fonctions & procédures",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "argument"
+      ]
+    },
+    {
+      "key": "record-file-size",
+      "subject": "informatique",
+      "chapter": "Fichiers & enregistrements",
+      "parameterPairs": 84,
+      "modes": [
+        "result",
+        "records"
+      ]
+    }
+  ],
+  "subjects": [
+    {
+      "id": "technologie-meca",
+      "label": "Technologie — Génie mécanique",
+      "exercises": 1381,
+      "authoredCourses": 10,
+      "chapters": [
+        {
+          "chapter": "Analyse fonctionnelle (FAST)",
+          "exercises": 11,
+          "authoredCourse": true,
+          "exerciseReferences": 11,
+          "augmented": 0,
+          "formulaAuditable": 0,
+          "difficulties": [
+            11,
+            0,
+            0
+          ]
+        },
+        {
+          "chapter": "Cotation fonctionnelle",
+          "exercises": 189,
+          "authoredCourse": true,
+          "exerciseReferences": 189,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            48,
+            57,
+            84
+          ]
+        },
+        {
+          "chapter": "Liaisons & assemblages",
+          "exercises": 180,
+          "authoredCourse": true,
+          "exerciseReferences": 180,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            52,
+            44,
+            84
+          ]
+        },
+        {
+          "chapter": "Transmission de puissance",
+          "exercises": 98,
+          "authoredCourse": true,
+          "exerciseReferences": 98,
+          "augmented": 0,
+          "formulaAuditable": 0,
+          "difficulties": [
+            26,
+            72,
+            0
+          ]
+        },
+        {
+          "chapter": "Engrenages & trains",
+          "exercises": 77,
+          "authoredCourse": true,
+          "exerciseReferences": 77,
+          "augmented": 0,
+          "formulaAuditable": 0,
+          "difficulties": [
+            31,
+            0,
+            46
+          ]
+        },
+        {
+          "chapter": "Embrayages & freins",
+          "exercises": 190,
+          "authoredCourse": true,
+          "exerciseReferences": 190,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            49,
+            57,
+            84
+          ]
+        },
+        {
+          "chapter": "Traction & compression",
+          "exercises": 70,
+          "authoredCourse": true,
+          "exerciseReferences": 70,
+          "augmented": 0,
+          "formulaAuditable": 0,
+          "difficulties": [
+            32,
+            10,
+            28
+          ]
+        },
+        {
+          "chapter": "Torsion",
+          "exercises": 191,
+          "authoredCourse": true,
+          "exerciseReferences": 191,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            48,
+            37,
+            106
+          ]
+        },
+        {
+          "chapter": "Flexion",
+          "exercises": 195,
+          "authoredCourse": true,
+          "exerciseReferences": 195,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            48,
+            53,
+            94
+          ]
+        },
+        {
+          "chapter": "Obtention des pièces",
+          "exercises": 180,
+          "authoredCourse": true,
+          "exerciseReferences": 180,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            51,
+            45,
+            84
+          ]
+        }
+      ]
+    },
+    {
+      "id": "technologie-elec",
+      "label": "Technologie — Génie électrique",
+      "exercises": 1362,
+      "authoredCourses": 10,
+      "chapters": [
+        {
+          "chapter": "Arithmétique binaire",
+          "exercises": 69,
+          "authoredCourse": true,
+          "exerciseReferences": 69,
+          "augmented": 0,
+          "formulaAuditable": 0,
+          "difficulties": [
+            54,
+            15,
+            0
+          ]
+        },
+        {
+          "chapter": "Logique combinatoire & UAL",
+          "exercises": 34,
+          "authoredCourse": true,
+          "exerciseReferences": 34,
+          "augmented": 0,
+          "formulaAuditable": 0,
+          "difficulties": [
+            33,
+            1,
+            0
+          ]
+        },
+        {
+          "chapter": "Compteurs",
+          "exercises": 187,
+          "authoredCourse": true,
+          "exerciseReferences": 187,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            48,
+            55,
+            84
+          ]
+        },
+        {
+          "chapter": "GRAFCET & API",
+          "exercises": 12,
+          "authoredCourse": true,
+          "exerciseReferences": 12,
+          "augmented": 0,
+          "formulaAuditable": 0,
+          "difficulties": [
+            1,
+            11,
+            0
+          ]
+        },
+        {
+          "chapter": "Microcontrôleur PIC",
+          "exercises": 197,
+          "authoredCourse": true,
+          "exerciseReferences": 197,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            48,
+            45,
+            104
+          ]
+        },
+        {
+          "chapter": "Amplificateur linéaire intégré",
+          "exercises": 228,
+          "authoredCourse": true,
+          "exerciseReferences": 228,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            48,
+            67,
+            113
+          ]
+        },
+        {
+          "chapter": "Triphasé",
+          "exercises": 207,
+          "authoredCourse": true,
+          "exerciseReferences": 207,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            48,
+            65,
+            94
+          ]
+        },
+        {
+          "chapter": "Moteur asynchrone",
+          "exercises": 40,
+          "authoredCourse": true,
+          "exerciseReferences": 40,
+          "augmented": 0,
+          "formulaAuditable": 0,
+          "difficulties": [
+            0,
+            40,
+            0
+          ]
+        },
+        {
+          "chapter": "Moteur à courant continu",
+          "exercises": 197,
+          "authoredCourse": true,
+          "exerciseReferences": 197,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            48,
+            65,
+            84
+          ]
+        },
+        {
+          "chapter": "Hacheur & asservissement",
+          "exercises": 191,
+          "authoredCourse": true,
+          "exerciseReferences": 191,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            48,
+            59,
+            84
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maths",
+      "label": "Mathématiques",
+      "exercises": 1482,
+      "authoredCourses": 11,
+      "chapters": [
+        {
+          "chapter": "Limites & continuité",
+          "exercises": 34,
+          "authoredCourse": true,
+          "exerciseReferences": 34,
+          "augmented": 0,
+          "formulaAuditable": 0,
+          "difficulties": [
+            22,
+            11,
+            1
+          ]
+        },
+        {
+          "chapter": "Dérivabilité & étude de fonctions",
+          "exercises": 87,
+          "authoredCourse": true,
+          "exerciseReferences": 87,
+          "augmented": 0,
+          "formulaAuditable": 0,
+          "difficulties": [
+            59,
+            28,
+            0
+          ]
+        },
+        {
+          "chapter": "Fonctions réciproques",
+          "exercises": 179,
+          "authoredCourse": true,
+          "exerciseReferences": 179,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            48,
+            47,
+            84
+          ]
+        },
+        {
+          "chapter": "Primitives & calcul intégral",
+          "exercises": 205,
+          "authoredCourse": true,
+          "exerciseReferences": 205,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            48,
+            73,
+            84
+          ]
+        },
+        {
+          "chapter": "Fonction logarithme ln",
+          "exercises": 204,
+          "authoredCourse": true,
+          "exerciseReferences": 204,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            54,
+            63,
+            87
+          ]
+        },
+        {
+          "chapter": "Fonction exponentielle",
+          "exercises": 199,
+          "authoredCourse": true,
+          "exerciseReferences": 199,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            53,
+            62,
+            84
+          ]
+        },
+        {
+          "chapter": "Nombres complexes",
+          "exercises": 83,
+          "authoredCourse": true,
+          "exerciseReferences": 83,
+          "augmented": 0,
+          "formulaAuditable": 0,
+          "difficulties": [
+            30,
+            50,
+            3
+          ]
+        },
+        {
+          "chapter": "Géométrie dans l'espace",
+          "exercises": 47,
+          "authoredCourse": true,
+          "exerciseReferences": 47,
+          "augmented": 0,
+          "formulaAuditable": 0,
+          "difficulties": [
+            0,
+            47,
+            0
+          ]
+        },
+        {
+          "chapter": "Systèmes linéaires",
+          "exercises": 34,
+          "authoredCourse": true,
+          "exerciseReferences": 34,
+          "augmented": 0,
+          "formulaAuditable": 0,
+          "difficulties": [
+            0,
+            34,
+            0
+          ]
+        },
+        {
+          "chapter": "Probabilités & statistiques",
+          "exercises": 207,
+          "authoredCourse": true,
+          "exerciseReferences": 207,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            82,
+            40,
+            85
+          ]
+        },
+        {
+          "chapter": "Suites numériques",
+          "exercises": 203,
+          "authoredCourse": true,
+          "exerciseReferences": 203,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            48,
+            62,
+            93
+          ]
+        }
+      ]
+    },
+    {
+      "id": "physique",
+      "label": "Sciences physiques — Physique",
+      "exercises": 1252,
+      "authoredCourses": 7,
+      "chapters": [
+        {
+          "chapter": "Condensateur & dipôle RC",
+          "exercises": 211,
+          "authoredCourse": true,
+          "exerciseReferences": 211,
+          "augmented": 144,
+          "formulaAuditable": 144,
+          "difficulties": [
+            67,
+            62,
+            82
+          ]
+        },
+        {
+          "chapter": "Bobine & dipôle RL",
+          "exercises": 186,
+          "authoredCourse": true,
+          "exerciseReferences": 186,
+          "augmented": 144,
+          "formulaAuditable": 144,
+          "difficulties": [
+            52,
+            53,
+            81
+          ]
+        },
+        {
+          "chapter": "Oscillations libres RLC",
+          "exercises": 164,
+          "authoredCourse": true,
+          "exerciseReferences": 164,
+          "augmented": 144,
+          "formulaAuditable": 144,
+          "difficulties": [
+            36,
+            56,
+            72
+          ]
+        },
+        {
+          "chapter": "Oscillations forcées",
+          "exercises": 164,
+          "authoredCourse": true,
+          "exerciseReferences": 164,
+          "augmented": 144,
+          "formulaAuditable": 144,
+          "difficulties": [
+            36,
+            45,
+            83
+          ]
+        },
+        {
+          "chapter": "Filtres électriques",
+          "exercises": 186,
+          "authoredCourse": true,
+          "exerciseReferences": 186,
+          "augmented": 144,
+          "formulaAuditable": 144,
+          "difficulties": [
+            52,
+            40,
+            94
+          ]
+        },
+        {
+          "chapter": "Pendule élastique",
+          "exercises": 171,
+          "authoredCourse": true,
+          "exerciseReferences": 171,
+          "augmented": 144,
+          "formulaAuditable": 144,
+          "difficulties": [
+            36,
+            63,
+            72
+          ]
+        },
+        {
+          "chapter": "Ondes mécaniques progressives",
+          "exercises": 170,
+          "authoredCourse": true,
+          "exerciseReferences": 170,
+          "augmented": 144,
+          "formulaAuditable": 144,
+          "difficulties": [
+            56,
+            42,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chimie",
+      "label": "Sciences physiques — Chimie",
+      "exercises": 1206,
+      "authoredCourses": 7,
+      "chapters": [
+        {
+          "chapter": "Équilibre chimique",
+          "exercises": 157,
+          "authoredCourse": true,
+          "exerciseReferences": 157,
+          "augmented": 144,
+          "formulaAuditable": 144,
+          "difficulties": [
+            36,
+            49,
+            72
+          ]
+        },
+        {
+          "chapter": "Loi d'action de masse",
+          "exercises": 156,
+          "authoredCourse": true,
+          "exerciseReferences": 156,
+          "augmented": 144,
+          "formulaAuditable": 144,
+          "difficulties": [
+            36,
+            44,
+            76
+          ]
+        },
+        {
+          "chapter": "Acides & bases (Ka, pKa)",
+          "exercises": 173,
+          "authoredCourse": true,
+          "exerciseReferences": 173,
+          "augmented": 144,
+          "formulaAuditable": 144,
+          "difficulties": [
+            36,
+            47,
+            90
+          ]
+        },
+        {
+          "chapter": "pH des solutions",
+          "exercises": 196,
+          "authoredCourse": true,
+          "exerciseReferences": 196,
+          "augmented": 144,
+          "formulaAuditable": 144,
+          "difficulties": [
+            77,
+            47,
+            72
+          ]
+        },
+        {
+          "chapter": "Dosages acide-base",
+          "exercises": 187,
+          "authoredCourse": true,
+          "exerciseReferences": 187,
+          "augmented": 144,
+          "formulaAuditable": 144,
+          "difficulties": [
+            36,
+            79,
+            72
+          ]
+        },
+        {
+          "chapter": "Piles électrochimiques",
+          "exercises": 170,
+          "authoredCourse": true,
+          "exerciseReferences": 170,
+          "augmented": 144,
+          "formulaAuditable": 144,
+          "difficulties": [
+            36,
+            62,
+            72
+          ]
+        },
+        {
+          "chapter": "Électrolyse",
+          "exercises": 167,
+          "authoredCourse": true,
+          "exerciseReferences": 167,
+          "augmented": 144,
+          "formulaAuditable": 144,
+          "difficulties": [
+            36,
+            49,
+            82
+          ]
+        }
+      ]
+    },
+    {
+      "id": "informatique",
+      "label": "Informatique",
+      "exercises": 1204,
+      "authoredCourses": 7,
+      "chapters": [
+        {
+          "chapter": "Algorithmique & traces",
+          "exercises": 228,
+          "authoredCourse": true,
+          "exerciseReferences": 228,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            106,
+            38,
+            84
+          ]
+        },
+        {
+          "chapter": "Structures conditionnelles",
+          "exercises": 23,
+          "authoredCourse": true,
+          "exerciseReferences": 23,
+          "augmented": 0,
+          "formulaAuditable": 0,
+          "difficulties": [
+            22,
+            1,
+            0
+          ]
+        },
+        {
+          "chapter": "Boucles (Pour / Tant que)",
+          "exercises": 207,
+          "authoredCourse": true,
+          "exerciseReferences": 207,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            68,
+            55,
+            84
+          ]
+        },
+        {
+          "chapter": "Tableaux",
+          "exercises": 193,
+          "authoredCourse": true,
+          "exerciseReferences": 193,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            58,
+            51,
+            84
+          ]
+        },
+        {
+          "chapter": "Chaînes de caractères",
+          "exercises": 199,
+          "authoredCourse": true,
+          "exerciseReferences": 199,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            63,
+            52,
+            84
+          ]
+        },
+        {
+          "chapter": "Fonctions & procédures",
+          "exercises": 181,
+          "authoredCourse": true,
+          "exerciseReferences": 181,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            48,
+            49,
+            84
+          ]
+        },
+        {
+          "chapter": "Fichiers & enregistrements",
+          "exercises": 173,
+          "authoredCourse": true,
+          "exerciseReferences": 173,
+          "augmented": 168,
+          "formulaAuditable": 168,
+          "difficulties": [
+            48,
+            41,
+            84
+          ]
+        }
+      ]
+    },
+    {
+      "id": "francais",
+      "label": "Français",
+      "exercises": 135,
+      "authoredCourses": 6,
+      "chapters": [
+        {
+          "chapter": "Compréhension de texte",
+          "exercises": 5,
+          "authoredCourse": true,
+          "exerciseReferences": 5,
+          "augmented": 1,
+          "formulaAuditable": 0,
+          "difficulties": [
+            0,
+            4,
+            1
+          ]
+        },
+        {
+          "chapter": "Vocabulaire & synonymes",
+          "exercises": 39,
+          "authoredCourse": true,
+          "exerciseReferences": 39,
+          "augmented": 1,
+          "formulaAuditable": 0,
+          "difficulties": [
+            25,
+            14,
+            0
+          ]
+        },
+        {
+          "chapter": "Grammaire & conjugaison",
+          "exercises": 60,
+          "authoredCourse": true,
+          "exerciseReferences": 60,
+          "augmented": 1,
+          "formulaAuditable": 0,
+          "difficulties": [
+            42,
+            18,
+            0
+          ]
+        },
+        {
+          "chapter": "Connecteurs logiques",
+          "exercises": 16,
+          "authoredCourse": true,
+          "exerciseReferences": 16,
+          "augmented": 1,
+          "formulaAuditable": 0,
+          "difficulties": [
+            2,
+            14,
+            0
+          ]
+        },
+        {
+          "chapter": "Production écrite (essai)",
+          "exercises": 10,
+          "authoredCourse": true,
+          "exerciseReferences": 10,
+          "augmented": 1,
+          "formulaAuditable": 0,
+          "difficulties": [
+            0,
+            3,
+            7
+          ]
+        },
+        {
+          "chapter": "Résumé & compte rendu",
+          "exercises": 5,
+          "authoredCourse": true,
+          "exerciseReferences": 5,
+          "augmented": 1,
+          "formulaAuditable": 0,
+          "difficulties": [
+            0,
+            5,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anglais",
+      "label": "Anglais",
+      "exercises": 101,
+      "authoredCourses": 5,
+      "chapters": [
+        {
+          "chapter": "Reading comprehension",
+          "exercises": 5,
+          "authoredCourse": true,
+          "exerciseReferences": 5,
+          "augmented": 1,
+          "formulaAuditable": 0,
+          "difficulties": [
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "chapter": "Vocabulary",
+          "exercises": 31,
+          "authoredCourse": true,
+          "exerciseReferences": 31,
+          "augmented": 1,
+          "formulaAuditable": 0,
+          "difficulties": [
+            29,
+            2,
+            0
+          ]
+        },
+        {
+          "chapter": "Grammar (tenses)",
+          "exercises": 44,
+          "authoredCourse": true,
+          "exerciseReferences": 44,
+          "augmented": 1,
+          "formulaAuditable": 0,
+          "difficulties": [
+            33,
+            11,
+            0
+          ]
+        },
+        {
+          "chapter": "Passive & reported speech",
+          "exercises": 13,
+          "authoredCourse": true,
+          "exerciseReferences": 13,
+          "augmented": 2,
+          "formulaAuditable": 0,
+          "difficulties": [
+            0,
+            4,
+            9
+          ]
+        },
+        {
+          "chapter": "Writing (paragraph/essay)",
+          "exercises": 8,
+          "authoredCourse": true,
+          "exerciseReferences": 8,
+          "augmented": 1,
+          "formulaAuditable": 0,
+          "difficulties": [
+            1,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arabe",
+      "label": "العربية",
+      "exercises": 56,
+      "authoredCourses": 5,
+      "chapters": [
+        {
+          "chapter": "فهم النصّ",
+          "exercises": 15,
+          "authoredCourse": true,
+          "exerciseReferences": 15,
+          "augmented": 1,
+          "formulaAuditable": 0,
+          "difficulties": [
+            12,
+            3,
+            0
+          ]
+        },
+        {
+          "chapter": "اللغة: النحو والصرف",
+          "exercises": 16,
+          "authoredCourse": true,
+          "exerciseReferences": 16,
+          "augmented": 2,
+          "formulaAuditable": 0,
+          "difficulties": [
+            2,
+            14,
+            0
+          ]
+        },
+        {
+          "chapter": "البلاغة",
+          "exercises": 11,
+          "authoredCourse": true,
+          "exerciseReferences": 11,
+          "augmented": 1,
+          "formulaAuditable": 0,
+          "difficulties": [
+            1,
+            9,
+            1
+          ]
+        },
+        {
+          "chapter": "المقال الأدبي",
+          "exercises": 10,
+          "authoredCourse": true,
+          "exerciseReferences": 10,
+          "augmented": 1,
+          "formulaAuditable": 0,
+          "difficulties": [
+            1,
+            4,
+            5
+          ]
+        },
+        {
+          "chapter": "التلخيص",
+          "exercises": 4,
+          "authoredCourse": true,
+          "exerciseReferences": 4,
+          "augmented": 1,
+          "formulaAuditable": 0,
+          "difficulties": [
+            0,
+            4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "philosophie",
+      "label": "Philosophie",
+      "exercises": 37,
+      "authoredCourses": 6,
+      "chapters": [
+        {
+          "chapter": "La conscience & l'inconscient",
+          "exercises": 5,
+          "authoredCourse": true,
+          "exerciseReferences": 5,
+          "augmented": 1,
+          "formulaAuditable": 0,
+          "difficulties": [
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "chapter": "Le travail & la technique",
+          "exercises": 6,
+          "authoredCourse": true,
+          "exerciseReferences": 6,
+          "augmented": 1,
+          "formulaAuditable": 0,
+          "difficulties": [
+            0,
+            5,
+            1
+          ]
+        },
+        {
+          "chapter": "La liberté",
+          "exercises": 5,
+          "authoredCourse": true,
+          "exerciseReferences": 5,
+          "augmented": 1,
+          "formulaAuditable": 0,
+          "difficulties": [
+            0,
+            4,
+            1
+          ]
+        },
+        {
+          "chapter": "La vérité & la science",
+          "exercises": 6,
+          "authoredCourse": true,
+          "exerciseReferences": 6,
+          "augmented": 1,
+          "formulaAuditable": 0,
+          "difficulties": [
+            1,
+            4,
+            1
+          ]
+        },
+        {
+          "chapter": "L'État & la justice",
+          "exercises": 5,
+          "authoredCourse": true,
+          "exerciseReferences": 5,
+          "augmented": 1,
+          "formulaAuditable": 0,
+          "difficulties": [
+            0,
+            4,
+            1
+          ]
+        },
+        {
+          "chapter": "Méthode de la dissertation",
+          "exercises": 10,
+          "authoredCourse": true,
+          "exerciseReferences": 10,
+          "augmented": 1,
+          "formulaAuditable": 0,
+          "difficulties": [
+            1,
+            4,
+            5
+          ]
+        }
+      ]
+    }
+  ],
+  "duplicates": [
+    {
+      "id": "bank-11",
+      "keptId": "meca-10",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "bank-123",
+      "keptId": "elec-1",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "bank-164",
+      "keptId": "bank-161",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "bank-168",
+      "keptId": "bank-161",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "bank-169",
+      "keptId": "bank-163",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "bank-170",
+      "keptId": "bank-162",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "bank-185",
+      "keptId": "bank-181",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "bank-187",
+      "keptId": "bank-184",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "bank-188",
+      "keptId": "bank-183",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "bank-190",
+      "keptId": "bank-182",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "bank-237",
+      "keptId": "bank-233",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "bank-238",
+      "keptId": "bank-232",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "bank-301",
+      "keptId": "math-5",
+      "subject": "maths"
+    },
+    {
+      "id": "bank-318",
+      "keptId": "bank-313",
+      "subject": "maths"
+    },
+    {
+      "id": "bank-326",
+      "keptId": "bank-322",
+      "subject": "maths"
+    },
+    {
+      "id": "bank-341",
+      "keptId": "math-11",
+      "subject": "maths"
+    },
+    {
+      "id": "bank-347",
+      "keptId": "bank-342",
+      "subject": "maths"
+    },
+    {
+      "id": "bank-401",
+      "keptId": "phy-4",
+      "subject": "physique"
+    },
+    {
+      "id": "bank-411",
+      "keptId": "phy-7",
+      "subject": "physique"
+    },
+    {
+      "id": "bank-474",
+      "keptId": "bank-472",
+      "subject": "chimie"
+    },
+    {
+      "id": "bank-476",
+      "keptId": "bank-471",
+      "subject": "chimie"
+    },
+    {
+      "id": "bank-477",
+      "keptId": "bank-473",
+      "subject": "chimie"
+    },
+    {
+      "id": "bank-479",
+      "keptId": "bank-472",
+      "subject": "chimie"
+    },
+    {
+      "id": "bank-480",
+      "keptId": "bank-473",
+      "subject": "chimie"
+    },
+    {
+      "id": "bank-484",
+      "keptId": "bank-481",
+      "subject": "chimie"
+    },
+    {
+      "id": "bank-486",
+      "keptId": "bank-482",
+      "subject": "chimie"
+    },
+    {
+      "id": "bank-487",
+      "keptId": "bank-483",
+      "subject": "chimie"
+    },
+    {
+      "id": "bank-488",
+      "keptId": "bank-481",
+      "subject": "chimie"
+    },
+    {
+      "id": "bank-490",
+      "keptId": "bank-483",
+      "subject": "chimie"
+    },
+    {
+      "id": "bank-541",
+      "keptId": "info-1",
+      "subject": "informatique"
+    },
+    {
+      "id": "bank-551",
+      "keptId": "info-2",
+      "subject": "informatique"
+    },
+    {
+      "id": "bank-571",
+      "keptId": "info-3",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-technologie-meca-31",
+      "keptId": "meca-2",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-45",
+      "keptId": "bank-51",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-51",
+      "keptId": "bank-52",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-57",
+      "keptId": "bank-53",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-64",
+      "keptId": "bank-55",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-156",
+      "keptId": "gen-technologie-meca-148",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-157",
+      "keptId": "gen-technologie-meca-149",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-158",
+      "keptId": "gen-technologie-meca-150",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-159",
+      "keptId": "gen-technologie-meca-151",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-160",
+      "keptId": "gen-technologie-meca-152",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-161",
+      "keptId": "gen-technologie-meca-153",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-162",
+      "keptId": "gen-technologie-meca-154",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-163",
+      "keptId": "gen-technologie-meca-155",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-164",
+      "keptId": "gen-technologie-meca-148",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-165",
+      "keptId": "gen-technologie-meca-149",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-166",
+      "keptId": "gen-technologie-meca-150",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-167",
+      "keptId": "gen-technologie-meca-151",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-168",
+      "keptId": "gen-technologie-meca-152",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-169",
+      "keptId": "gen-technologie-meca-153",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-170",
+      "keptId": "gen-technologie-meca-154",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-171",
+      "keptId": "gen-technologie-meca-155",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-172",
+      "keptId": "gen-technologie-meca-148",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-173",
+      "keptId": "gen-technologie-meca-149",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-174",
+      "keptId": "gen-technologie-meca-150",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-175",
+      "keptId": "gen-technologie-meca-151",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-176",
+      "keptId": "gen-technologie-meca-152",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-177",
+      "keptId": "gen-technologie-meca-153",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-178",
+      "keptId": "gen-technologie-meca-154",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-meca-179",
+      "keptId": "gen-technologie-meca-155",
+      "subject": "technologie-meca"
+    },
+    {
+      "id": "gen-technologie-elec-180",
+      "keptId": "bank-140",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-181",
+      "keptId": "bank-133",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-244",
+      "keptId": "gen-technologie-elec-243",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-245",
+      "keptId": "gen-technologie-elec-243",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-246",
+      "keptId": "gen-technologie-elec-243",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-248",
+      "keptId": "gen-technologie-elec-247",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-249",
+      "keptId": "gen-technologie-elec-247",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-250",
+      "keptId": "gen-technologie-elec-247",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-252",
+      "keptId": "gen-technologie-elec-251",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-253",
+      "keptId": "gen-technologie-elec-251",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-254",
+      "keptId": "gen-technologie-elec-251",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-256",
+      "keptId": "gen-technologie-elec-255",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-257",
+      "keptId": "gen-technologie-elec-255",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-258",
+      "keptId": "gen-technologie-elec-255",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-260",
+      "keptId": "gen-technologie-elec-259",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-261",
+      "keptId": "gen-technologie-elec-259",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-262",
+      "keptId": "gen-technologie-elec-259",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-264",
+      "keptId": "gen-technologie-elec-263",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-265",
+      "keptId": "gen-technologie-elec-263",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-266",
+      "keptId": "gen-technologie-elec-263",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-369",
+      "keptId": "gen-technologie-elec-364",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-370",
+      "keptId": "gen-technologie-elec-365",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-371",
+      "keptId": "gen-technologie-elec-366",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-372",
+      "keptId": "gen-technologie-elec-367",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-373",
+      "keptId": "gen-technologie-elec-368",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-374",
+      "keptId": "gen-technologie-elec-364",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-375",
+      "keptId": "gen-technologie-elec-365",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-376",
+      "keptId": "gen-technologie-elec-366",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-377",
+      "keptId": "gen-technologie-elec-367",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-378",
+      "keptId": "gen-technologie-elec-368",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-379",
+      "keptId": "gen-technologie-elec-364",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-380",
+      "keptId": "gen-technologie-elec-365",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-381",
+      "keptId": "gen-technologie-elec-366",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-382",
+      "keptId": "gen-technologie-elec-367",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-technologie-elec-383",
+      "keptId": "gen-technologie-elec-368",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "gen-maths-481",
+      "keptId": "gen-maths-477",
+      "subject": "maths"
+    },
+    {
+      "id": "gen-maths-497",
+      "keptId": "gen-maths-487",
+      "subject": "maths"
+    },
+    {
+      "id": "gen-maths-503",
+      "keptId": "gen-maths-499",
+      "subject": "maths"
+    },
+    {
+      "id": "gen-physique-727",
+      "keptId": "phy-4",
+      "subject": "physique"
+    },
+    {
+      "id": "gen-physique-733",
+      "keptId": "bank-404",
+      "subject": "physique"
+    },
+    {
+      "id": "gen-chimie-894",
+      "keptId": "gen-chimie-890",
+      "subject": "chimie"
+    },
+    {
+      "id": "gen-chimie-895",
+      "keptId": "gen-chimie-891",
+      "subject": "chimie"
+    },
+    {
+      "id": "gen-chimie-896",
+      "keptId": "gen-chimie-892",
+      "subject": "chimie"
+    },
+    {
+      "id": "gen-chimie-897",
+      "keptId": "gen-chimie-893",
+      "subject": "chimie"
+    },
+    {
+      "id": "gen-chimie-898",
+      "keptId": "gen-chimie-890",
+      "subject": "chimie"
+    },
+    {
+      "id": "gen-chimie-899",
+      "keptId": "gen-chimie-891",
+      "subject": "chimie"
+    },
+    {
+      "id": "gen-chimie-900",
+      "keptId": "gen-chimie-892",
+      "subject": "chimie"
+    },
+    {
+      "id": "gen-chimie-901",
+      "keptId": "gen-chimie-893",
+      "subject": "chimie"
+    },
+    {
+      "id": "gen-chimie-902",
+      "keptId": "gen-chimie-890",
+      "subject": "chimie"
+    },
+    {
+      "id": "gen-chimie-903",
+      "keptId": "gen-chimie-891",
+      "subject": "chimie"
+    },
+    {
+      "id": "gen-chimie-904",
+      "keptId": "gen-chimie-892",
+      "subject": "chimie"
+    },
+    {
+      "id": "gen-chimie-905",
+      "keptId": "gen-chimie-893",
+      "subject": "chimie"
+    },
+    {
+      "id": "gen-chimie-906",
+      "keptId": "gen-chimie-890",
+      "subject": "chimie"
+    },
+    {
+      "id": "gen-chimie-907",
+      "keptId": "gen-chimie-891",
+      "subject": "chimie"
+    },
+    {
+      "id": "gen-chimie-908",
+      "keptId": "gen-chimie-892",
+      "subject": "chimie"
+    },
+    {
+      "id": "gen-chimie-909",
+      "keptId": "gen-chimie-893",
+      "subject": "chimie"
+    },
+    {
+      "id": "gen-informatique-927",
+      "keptId": "gen-informatique-925",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-929",
+      "keptId": "gen-informatique-925",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-931",
+      "keptId": "gen-informatique-925",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-933",
+      "keptId": "gen-informatique-925",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-935",
+      "keptId": "gen-informatique-925",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-937",
+      "keptId": "gen-informatique-925",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-939",
+      "keptId": "gen-informatique-925",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-941",
+      "keptId": "gen-informatique-925",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-943",
+      "keptId": "gen-informatique-925",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-945",
+      "keptId": "gen-informatique-925",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-947",
+      "keptId": "gen-informatique-925",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-949",
+      "keptId": "gen-informatique-925",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-1021",
+      "keptId": "gen-informatique-1017",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-1022",
+      "keptId": "gen-informatique-1018",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-1023",
+      "keptId": "gen-informatique-1019",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-1024",
+      "keptId": "gen-informatique-1020",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-1025",
+      "keptId": "gen-informatique-1017",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-1026",
+      "keptId": "gen-informatique-1018",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-1027",
+      "keptId": "gen-informatique-1019",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-1028",
+      "keptId": "gen-informatique-1020",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-1029",
+      "keptId": "gen-informatique-1017",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-1030",
+      "keptId": "gen-informatique-1018",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-1031",
+      "keptId": "gen-informatique-1019",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-1032",
+      "keptId": "gen-informatique-1020",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-1033",
+      "keptId": "gen-informatique-1017",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-1034",
+      "keptId": "gen-informatique-1018",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-1035",
+      "keptId": "gen-informatique-1019",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-1036",
+      "keptId": "gen-informatique-1020",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-1037",
+      "keptId": "gen-informatique-1017",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-1038",
+      "keptId": "gen-informatique-1018",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-1039",
+      "keptId": "gen-informatique-1019",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-informatique-1040",
+      "keptId": "gen-informatique-1020",
+      "subject": "informatique"
+    },
+    {
+      "id": "gen-francais-1125",
+      "keptId": "gen-francais-1119",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1126",
+      "keptId": "gen-francais-1120",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1127",
+      "keptId": "gen-francais-1121",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1128",
+      "keptId": "gen-francais-1122",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1129",
+      "keptId": "gen-francais-1123",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1130",
+      "keptId": "gen-francais-1124",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1131",
+      "keptId": "gen-francais-1119",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1132",
+      "keptId": "gen-francais-1120",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1133",
+      "keptId": "gen-francais-1121",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1134",
+      "keptId": "gen-francais-1122",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1135",
+      "keptId": "gen-francais-1123",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1136",
+      "keptId": "gen-francais-1124",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1137",
+      "keptId": "gen-francais-1119",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1138",
+      "keptId": "gen-francais-1120",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1139",
+      "keptId": "gen-francais-1121",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1140",
+      "keptId": "gen-francais-1122",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1141",
+      "keptId": "gen-francais-1123",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1142",
+      "keptId": "gen-francais-1124",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1143",
+      "keptId": "gen-francais-1119",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1144",
+      "keptId": "gen-francais-1120",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1145",
+      "keptId": "gen-francais-1121",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1146",
+      "keptId": "gen-francais-1122",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1147",
+      "keptId": "gen-francais-1123",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1148",
+      "keptId": "gen-francais-1124",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1155",
+      "keptId": "gen-francais-1149",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1156",
+      "keptId": "gen-francais-1150",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1157",
+      "keptId": "gen-francais-1151",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1158",
+      "keptId": "gen-francais-1152",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1159",
+      "keptId": "gen-francais-1153",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1160",
+      "keptId": "gen-francais-1154",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1161",
+      "keptId": "gen-francais-1149",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1162",
+      "keptId": "gen-francais-1150",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1163",
+      "keptId": "gen-francais-1151",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1164",
+      "keptId": "gen-francais-1152",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1165",
+      "keptId": "gen-francais-1153",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1166",
+      "keptId": "gen-francais-1154",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1167",
+      "keptId": "gen-francais-1149",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1168",
+      "keptId": "gen-francais-1150",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1169",
+      "keptId": "gen-francais-1151",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1170",
+      "keptId": "gen-francais-1152",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1171",
+      "keptId": "gen-francais-1153",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1172",
+      "keptId": "gen-francais-1154",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1173",
+      "keptId": "gen-francais-1149",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1174",
+      "keptId": "gen-francais-1150",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1175",
+      "keptId": "gen-francais-1151",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1176",
+      "keptId": "gen-francais-1152",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1177",
+      "keptId": "gen-francais-1153",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1178",
+      "keptId": "gen-francais-1154",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1179",
+      "keptId": "gen-francais-1149",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1180",
+      "keptId": "gen-francais-1150",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1181",
+      "keptId": "gen-francais-1151",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1182",
+      "keptId": "gen-francais-1152",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1183",
+      "keptId": "gen-francais-1153",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1184",
+      "keptId": "gen-francais-1154",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1188",
+      "keptId": "gen-francais-1185",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1189",
+      "keptId": "gen-francais-1186",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1190",
+      "keptId": "gen-francais-1187",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1191",
+      "keptId": "gen-francais-1185",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1192",
+      "keptId": "gen-francais-1186",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1193",
+      "keptId": "gen-francais-1187",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1194",
+      "keptId": "gen-francais-1185",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1195",
+      "keptId": "gen-francais-1186",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1196",
+      "keptId": "gen-francais-1187",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1197",
+      "keptId": "gen-francais-1185",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1198",
+      "keptId": "gen-francais-1186",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1199",
+      "keptId": "gen-francais-1187",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1200",
+      "keptId": "gen-francais-1185",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1201",
+      "keptId": "gen-francais-1186",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1202",
+      "keptId": "gen-francais-1187",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1203",
+      "keptId": "gen-francais-1185",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1204",
+      "keptId": "gen-francais-1186",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1205",
+      "keptId": "gen-francais-1187",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1206",
+      "keptId": "gen-francais-1185",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1207",
+      "keptId": "gen-francais-1186",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1208",
+      "keptId": "gen-francais-1187",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-anglais-1270",
+      "keptId": "gen-anglais-1266",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1271",
+      "keptId": "gen-anglais-1267",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1272",
+      "keptId": "gen-anglais-1268",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1273",
+      "keptId": "gen-anglais-1269",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1274",
+      "keptId": "gen-anglais-1266",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1275",
+      "keptId": "gen-anglais-1267",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1276",
+      "keptId": "gen-anglais-1268",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1277",
+      "keptId": "gen-anglais-1269",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1278",
+      "keptId": "gen-anglais-1266",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1279",
+      "keptId": "gen-anglais-1267",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1280",
+      "keptId": "gen-anglais-1268",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1281",
+      "keptId": "gen-anglais-1269",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1282",
+      "keptId": "gen-anglais-1266",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1283",
+      "keptId": "gen-anglais-1267",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1284",
+      "keptId": "gen-anglais-1268",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1285",
+      "keptId": "gen-anglais-1269",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1286",
+      "keptId": "gen-anglais-1266",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1287",
+      "keptId": "gen-anglais-1267",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1288",
+      "keptId": "gen-anglais-1268",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1289",
+      "keptId": "gen-anglais-1269",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1290",
+      "keptId": "gen-anglais-1266",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1291",
+      "keptId": "gen-anglais-1267",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1292",
+      "keptId": "gen-anglais-1268",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1293",
+      "keptId": "gen-anglais-1269",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1298",
+      "keptId": "gen-anglais-1294",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1299",
+      "keptId": "gen-anglais-1295",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1300",
+      "keptId": "gen-anglais-1296",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1301",
+      "keptId": "gen-anglais-1297",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1302",
+      "keptId": "gen-anglais-1294",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1303",
+      "keptId": "gen-anglais-1295",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1304",
+      "keptId": "gen-anglais-1296",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1305",
+      "keptId": "gen-anglais-1297",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1306",
+      "keptId": "gen-anglais-1294",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1307",
+      "keptId": "gen-anglais-1295",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1308",
+      "keptId": "gen-anglais-1296",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1309",
+      "keptId": "gen-anglais-1297",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1310",
+      "keptId": "gen-anglais-1294",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1311",
+      "keptId": "gen-anglais-1295",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1312",
+      "keptId": "gen-anglais-1296",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1313",
+      "keptId": "gen-anglais-1297",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1314",
+      "keptId": "gen-anglais-1294",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1315",
+      "keptId": "gen-anglais-1295",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1316",
+      "keptId": "gen-anglais-1296",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1317",
+      "keptId": "gen-anglais-1297",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1321",
+      "keptId": "gen-anglais-1318",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1322",
+      "keptId": "gen-anglais-1319",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1323",
+      "keptId": "gen-anglais-1320",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1324",
+      "keptId": "gen-anglais-1318",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1325",
+      "keptId": "gen-anglais-1319",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1326",
+      "keptId": "gen-anglais-1320",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1327",
+      "keptId": "gen-anglais-1318",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1328",
+      "keptId": "gen-anglais-1319",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1329",
+      "keptId": "gen-anglais-1320",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1330",
+      "keptId": "gen-anglais-1318",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1331",
+      "keptId": "gen-anglais-1319",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1332",
+      "keptId": "gen-anglais-1320",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1333",
+      "keptId": "gen-anglais-1318",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1334",
+      "keptId": "gen-anglais-1319",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1335",
+      "keptId": "gen-anglais-1320",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1336",
+      "keptId": "gen-anglais-1318",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1337",
+      "keptId": "gen-anglais-1319",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1338",
+      "keptId": "gen-anglais-1320",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1339",
+      "keptId": "gen-anglais-1318",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1340",
+      "keptId": "gen-anglais-1319",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1341",
+      "keptId": "gen-anglais-1320",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-arabe-1352",
+      "keptId": "gen-arabe-1342",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1353",
+      "keptId": "gen-arabe-1343",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1354",
+      "keptId": "gen-arabe-1344",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1355",
+      "keptId": "gen-arabe-1345",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1356",
+      "keptId": "gen-arabe-1346",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1357",
+      "keptId": "gen-arabe-1347",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1358",
+      "keptId": "gen-arabe-1348",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1359",
+      "keptId": "gen-arabe-1349",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1360",
+      "keptId": "gen-arabe-1350",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1361",
+      "keptId": "gen-arabe-1351",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1362",
+      "keptId": "gen-arabe-1342",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1363",
+      "keptId": "gen-arabe-1343",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1364",
+      "keptId": "gen-arabe-1344",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1365",
+      "keptId": "gen-arabe-1345",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1366",
+      "keptId": "gen-arabe-1346",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1367",
+      "keptId": "gen-arabe-1347",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1368",
+      "keptId": "gen-arabe-1348",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1369",
+      "keptId": "gen-arabe-1349",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1370",
+      "keptId": "gen-arabe-1350",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1371",
+      "keptId": "gen-arabe-1351",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1372",
+      "keptId": "gen-arabe-1342",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1373",
+      "keptId": "gen-arabe-1343",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1374",
+      "keptId": "gen-arabe-1344",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1375",
+      "keptId": "gen-arabe-1345",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1376",
+      "keptId": "gen-arabe-1346",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1377",
+      "keptId": "gen-arabe-1347",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1378",
+      "keptId": "gen-arabe-1348",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1379",
+      "keptId": "gen-arabe-1349",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1380",
+      "keptId": "gen-arabe-1350",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1381",
+      "keptId": "gen-arabe-1351",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1382",
+      "keptId": "gen-arabe-1342",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1383",
+      "keptId": "gen-arabe-1343",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1384",
+      "keptId": "gen-arabe-1344",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1385",
+      "keptId": "gen-arabe-1345",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1386",
+      "keptId": "gen-arabe-1346",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1387",
+      "keptId": "gen-arabe-1347",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1388",
+      "keptId": "gen-arabe-1348",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1389",
+      "keptId": "gen-arabe-1349",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1390",
+      "keptId": "gen-arabe-1350",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1391",
+      "keptId": "gen-arabe-1351",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1392",
+      "keptId": "gen-arabe-1342",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1393",
+      "keptId": "gen-arabe-1343",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1394",
+      "keptId": "gen-arabe-1344",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1395",
+      "keptId": "gen-arabe-1345",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1396",
+      "keptId": "gen-arabe-1346",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1397",
+      "keptId": "gen-arabe-1347",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1398",
+      "keptId": "gen-arabe-1348",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1399",
+      "keptId": "gen-arabe-1349",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1400",
+      "keptId": "gen-arabe-1350",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1401",
+      "keptId": "gen-arabe-1351",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1402",
+      "keptId": "gen-arabe-1342",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1403",
+      "keptId": "gen-arabe-1343",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1404",
+      "keptId": "gen-arabe-1344",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1405",
+      "keptId": "gen-arabe-1345",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1406",
+      "keptId": "gen-arabe-1346",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1407",
+      "keptId": "gen-arabe-1347",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1408",
+      "keptId": "gen-arabe-1348",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1409",
+      "keptId": "gen-arabe-1349",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1410",
+      "keptId": "gen-arabe-1350",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1411",
+      "keptId": "gen-arabe-1351",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1412",
+      "keptId": "gen-arabe-1342",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1413",
+      "keptId": "gen-arabe-1343",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1414",
+      "keptId": "gen-arabe-1344",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1415",
+      "keptId": "gen-arabe-1345",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1416",
+      "keptId": "gen-arabe-1346",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1417",
+      "keptId": "gen-arabe-1347",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1418",
+      "keptId": "gen-arabe-1348",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1419",
+      "keptId": "gen-arabe-1349",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1420",
+      "keptId": "gen-arabe-1350",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1421",
+      "keptId": "gen-arabe-1351",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1428",
+      "keptId": "gen-arabe-1422",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1429",
+      "keptId": "gen-arabe-1423",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1430",
+      "keptId": "gen-arabe-1424",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1431",
+      "keptId": "gen-arabe-1425",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1432",
+      "keptId": "gen-arabe-1426",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1433",
+      "keptId": "gen-arabe-1427",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1434",
+      "keptId": "gen-arabe-1422",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1435",
+      "keptId": "gen-arabe-1423",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1436",
+      "keptId": "gen-arabe-1424",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1437",
+      "keptId": "gen-arabe-1425",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1438",
+      "keptId": "gen-arabe-1426",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1439",
+      "keptId": "gen-arabe-1427",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1440",
+      "keptId": "gen-arabe-1422",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1441",
+      "keptId": "gen-arabe-1423",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1442",
+      "keptId": "gen-arabe-1424",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1443",
+      "keptId": "gen-arabe-1425",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1444",
+      "keptId": "gen-arabe-1426",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1445",
+      "keptId": "gen-arabe-1427",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1446",
+      "keptId": "gen-arabe-1422",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1447",
+      "keptId": "gen-arabe-1423",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1448",
+      "keptId": "gen-arabe-1424",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1449",
+      "keptId": "gen-arabe-1425",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1450",
+      "keptId": "gen-arabe-1426",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1451",
+      "keptId": "gen-arabe-1427",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1452",
+      "keptId": "gen-arabe-1422",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1453",
+      "keptId": "gen-arabe-1423",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1454",
+      "keptId": "gen-arabe-1424",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1455",
+      "keptId": "gen-arabe-1425",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1456",
+      "keptId": "gen-arabe-1426",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1457",
+      "keptId": "gen-arabe-1427",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1458",
+      "keptId": "gen-arabe-1422",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1459",
+      "keptId": "gen-arabe-1423",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1460",
+      "keptId": "gen-arabe-1424",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1461",
+      "keptId": "gen-arabe-1425",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1462",
+      "keptId": "gen-arabe-1426",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1463",
+      "keptId": "gen-arabe-1427",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1464",
+      "keptId": "gen-arabe-1422",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1465",
+      "keptId": "gen-arabe-1423",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1466",
+      "keptId": "gen-arabe-1424",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1467",
+      "keptId": "gen-arabe-1425",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1468",
+      "keptId": "gen-arabe-1426",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1469",
+      "keptId": "gen-arabe-1427",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1474",
+      "keptId": "gen-arabe-1470",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1475",
+      "keptId": "gen-arabe-1471",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1476",
+      "keptId": "gen-arabe-1472",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1477",
+      "keptId": "gen-arabe-1473",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1478",
+      "keptId": "gen-arabe-1470",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1479",
+      "keptId": "gen-arabe-1471",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1480",
+      "keptId": "gen-arabe-1472",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1481",
+      "keptId": "gen-arabe-1473",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1482",
+      "keptId": "gen-arabe-1470",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1483",
+      "keptId": "gen-arabe-1471",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1484",
+      "keptId": "gen-arabe-1472",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1485",
+      "keptId": "gen-arabe-1473",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1486",
+      "keptId": "gen-arabe-1470",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1487",
+      "keptId": "gen-arabe-1471",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1488",
+      "keptId": "gen-arabe-1472",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1489",
+      "keptId": "gen-arabe-1473",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1490",
+      "keptId": "gen-arabe-1470",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1491",
+      "keptId": "gen-arabe-1471",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1492",
+      "keptId": "gen-arabe-1472",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1493",
+      "keptId": "gen-arabe-1473",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1494",
+      "keptId": "gen-arabe-1470",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1495",
+      "keptId": "gen-arabe-1471",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1496",
+      "keptId": "gen-arabe-1472",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1497",
+      "keptId": "gen-arabe-1473",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1498",
+      "keptId": "gen-arabe-1470",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1499",
+      "keptId": "gen-arabe-1471",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1500",
+      "keptId": "gen-arabe-1472",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1501",
+      "keptId": "gen-arabe-1473",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1506",
+      "keptId": "gen-arabe-1502",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1507",
+      "keptId": "gen-arabe-1503",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1508",
+      "keptId": "gen-arabe-1504",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1509",
+      "keptId": "gen-arabe-1505",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1510",
+      "keptId": "gen-arabe-1502",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1511",
+      "keptId": "gen-arabe-1503",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1512",
+      "keptId": "gen-arabe-1504",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1513",
+      "keptId": "gen-arabe-1505",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1514",
+      "keptId": "gen-arabe-1502",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1515",
+      "keptId": "gen-arabe-1503",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1516",
+      "keptId": "gen-arabe-1504",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1517",
+      "keptId": "gen-arabe-1505",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-philosophie-1520",
+      "keptId": "ph-2",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1530",
+      "keptId": "gen-philosophie-1518",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1531",
+      "keptId": "gen-philosophie-1519",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1532",
+      "keptId": "ph-2",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1533",
+      "keptId": "gen-philosophie-1521",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1534",
+      "keptId": "gen-philosophie-1522",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1535",
+      "keptId": "gen-philosophie-1523",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1536",
+      "keptId": "gen-philosophie-1524",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1537",
+      "keptId": "gen-philosophie-1525",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1538",
+      "keptId": "gen-philosophie-1526",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1539",
+      "keptId": "gen-philosophie-1527",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1540",
+      "keptId": "gen-philosophie-1528",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1541",
+      "keptId": "gen-philosophie-1529",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1542",
+      "keptId": "gen-philosophie-1518",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1543",
+      "keptId": "gen-philosophie-1519",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1544",
+      "keptId": "ph-2",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1545",
+      "keptId": "gen-philosophie-1521",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1546",
+      "keptId": "gen-philosophie-1522",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1547",
+      "keptId": "gen-philosophie-1523",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1548",
+      "keptId": "gen-philosophie-1524",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1549",
+      "keptId": "gen-philosophie-1525",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1550",
+      "keptId": "gen-philosophie-1526",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1551",
+      "keptId": "gen-philosophie-1527",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1552",
+      "keptId": "gen-philosophie-1528",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1553",
+      "keptId": "gen-philosophie-1529",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1554",
+      "keptId": "gen-philosophie-1518",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1555",
+      "keptId": "gen-philosophie-1519",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1556",
+      "keptId": "ph-2",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1557",
+      "keptId": "gen-philosophie-1521",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1558",
+      "keptId": "gen-philosophie-1522",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1559",
+      "keptId": "gen-philosophie-1523",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1560",
+      "keptId": "gen-philosophie-1524",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1561",
+      "keptId": "gen-philosophie-1525",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1562",
+      "keptId": "gen-philosophie-1526",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1563",
+      "keptId": "gen-philosophie-1527",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1564",
+      "keptId": "gen-philosophie-1528",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1565",
+      "keptId": "gen-philosophie-1529",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1566",
+      "keptId": "gen-philosophie-1518",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1567",
+      "keptId": "gen-philosophie-1519",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1568",
+      "keptId": "ph-2",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1569",
+      "keptId": "gen-philosophie-1521",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1570",
+      "keptId": "gen-philosophie-1522",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1571",
+      "keptId": "gen-philosophie-1523",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1572",
+      "keptId": "gen-philosophie-1524",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1573",
+      "keptId": "gen-philosophie-1525",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1574",
+      "keptId": "gen-philosophie-1526",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1575",
+      "keptId": "gen-philosophie-1527",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1576",
+      "keptId": "gen-philosophie-1528",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1577",
+      "keptId": "gen-philosophie-1529",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1578",
+      "keptId": "gen-philosophie-1518",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1579",
+      "keptId": "gen-philosophie-1519",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1580",
+      "keptId": "ph-2",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1581",
+      "keptId": "gen-philosophie-1521",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1582",
+      "keptId": "gen-philosophie-1522",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1583",
+      "keptId": "gen-philosophie-1523",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1584",
+      "keptId": "gen-philosophie-1524",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1585",
+      "keptId": "gen-philosophie-1525",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1586",
+      "keptId": "gen-philosophie-1526",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1587",
+      "keptId": "gen-philosophie-1527",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1588",
+      "keptId": "gen-philosophie-1528",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1589",
+      "keptId": "gen-philosophie-1529",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1590",
+      "keptId": "gen-philosophie-1518",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1591",
+      "keptId": "gen-philosophie-1519",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1592",
+      "keptId": "ph-2",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1593",
+      "keptId": "gen-philosophie-1521",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1594",
+      "keptId": "gen-philosophie-1522",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1595",
+      "keptId": "gen-philosophie-1523",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1596",
+      "keptId": "gen-philosophie-1524",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1597",
+      "keptId": "gen-philosophie-1525",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1598",
+      "keptId": "gen-philosophie-1526",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1599",
+      "keptId": "gen-philosophie-1527",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1600",
+      "keptId": "gen-philosophie-1528",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1601",
+      "keptId": "gen-philosophie-1529",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1602",
+      "keptId": "gen-philosophie-1518",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1603",
+      "keptId": "gen-philosophie-1519",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1604",
+      "keptId": "ph-2",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1605",
+      "keptId": "gen-philosophie-1521",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1606",
+      "keptId": "gen-philosophie-1522",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1607",
+      "keptId": "gen-philosophie-1523",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1608",
+      "keptId": "gen-philosophie-1524",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1609",
+      "keptId": "gen-philosophie-1525",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1610",
+      "keptId": "gen-philosophie-1526",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1611",
+      "keptId": "gen-philosophie-1527",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1612",
+      "keptId": "gen-philosophie-1528",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1613",
+      "keptId": "gen-philosophie-1529",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1614",
+      "keptId": "gen-philosophie-1518",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1615",
+      "keptId": "gen-philosophie-1519",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1616",
+      "keptId": "ph-2",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1617",
+      "keptId": "gen-philosophie-1521",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1618",
+      "keptId": "gen-philosophie-1522",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1619",
+      "keptId": "gen-philosophie-1523",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1620",
+      "keptId": "gen-philosophie-1524",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1621",
+      "keptId": "gen-philosophie-1525",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1622",
+      "keptId": "gen-philosophie-1526",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1623",
+      "keptId": "gen-philosophie-1527",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1624",
+      "keptId": "gen-philosophie-1528",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1625",
+      "keptId": "gen-philosophie-1529",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1626",
+      "keptId": "gen-philosophie-1518",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1627",
+      "keptId": "gen-philosophie-1519",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1628",
+      "keptId": "ph-2",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1629",
+      "keptId": "gen-philosophie-1521",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1630",
+      "keptId": "gen-philosophie-1522",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1631",
+      "keptId": "gen-philosophie-1523",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1632",
+      "keptId": "gen-philosophie-1524",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1633",
+      "keptId": "gen-philosophie-1525",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1634",
+      "keptId": "gen-philosophie-1526",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1635",
+      "keptId": "gen-philosophie-1527",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1636",
+      "keptId": "gen-philosophie-1528",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1637",
+      "keptId": "gen-philosophie-1529",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1638",
+      "keptId": "gen-philosophie-1518",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1639",
+      "keptId": "gen-philosophie-1519",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1640",
+      "keptId": "ph-2",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1641",
+      "keptId": "gen-philosophie-1521",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1642",
+      "keptId": "gen-philosophie-1522",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1643",
+      "keptId": "gen-philosophie-1523",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1644",
+      "keptId": "gen-philosophie-1524",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1645",
+      "keptId": "gen-philosophie-1525",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1646",
+      "keptId": "gen-philosophie-1526",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1647",
+      "keptId": "gen-philosophie-1527",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1648",
+      "keptId": "gen-philosophie-1528",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1649",
+      "keptId": "gen-philosophie-1529",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1650",
+      "keptId": "gen-philosophie-1518",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1651",
+      "keptId": "gen-philosophie-1519",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1652",
+      "keptId": "ph-2",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1653",
+      "keptId": "gen-philosophie-1521",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1654",
+      "keptId": "gen-philosophie-1522",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1655",
+      "keptId": "gen-philosophie-1523",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1656",
+      "keptId": "gen-philosophie-1524",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1657",
+      "keptId": "gen-philosophie-1525",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1658",
+      "keptId": "gen-philosophie-1526",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1659",
+      "keptId": "gen-philosophie-1527",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1660",
+      "keptId": "gen-philosophie-1528",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1661",
+      "keptId": "gen-philosophie-1529",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1662",
+      "keptId": "gen-philosophie-1518",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1663",
+      "keptId": "gen-philosophie-1519",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1664",
+      "keptId": "ph-2",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1665",
+      "keptId": "gen-philosophie-1521",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1666",
+      "keptId": "gen-philosophie-1522",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1667",
+      "keptId": "gen-philosophie-1523",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1668",
+      "keptId": "gen-philosophie-1524",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1669",
+      "keptId": "gen-philosophie-1525",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1670",
+      "keptId": "gen-philosophie-1526",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1671",
+      "keptId": "gen-philosophie-1527",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1672",
+      "keptId": "gen-philosophie-1528",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1673",
+      "keptId": "gen-philosophie-1529",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1679",
+      "keptId": "gen-philosophie-1674",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1680",
+      "keptId": "gen-philosophie-1675",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1681",
+      "keptId": "gen-philosophie-1676",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1682",
+      "keptId": "gen-philosophie-1677",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1683",
+      "keptId": "gen-philosophie-1678",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1684",
+      "keptId": "gen-philosophie-1674",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1685",
+      "keptId": "gen-philosophie-1675",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1686",
+      "keptId": "gen-philosophie-1676",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1687",
+      "keptId": "gen-philosophie-1677",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1688",
+      "keptId": "gen-philosophie-1678",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1689",
+      "keptId": "gen-philosophie-1674",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1690",
+      "keptId": "gen-philosophie-1675",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1691",
+      "keptId": "gen-philosophie-1676",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1692",
+      "keptId": "gen-philosophie-1677",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1693",
+      "keptId": "gen-philosophie-1678",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1694",
+      "keptId": "gen-philosophie-1674",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1695",
+      "keptId": "gen-philosophie-1675",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1696",
+      "keptId": "gen-philosophie-1676",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1697",
+      "keptId": "gen-philosophie-1677",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1698",
+      "keptId": "gen-philosophie-1678",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1699",
+      "keptId": "gen-philosophie-1674",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1700",
+      "keptId": "gen-philosophie-1675",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1701",
+      "keptId": "gen-philosophie-1676",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1702",
+      "keptId": "gen-philosophie-1677",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1703",
+      "keptId": "gen-philosophie-1678",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1704",
+      "keptId": "gen-philosophie-1674",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1705",
+      "keptId": "gen-philosophie-1675",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1706",
+      "keptId": "gen-philosophie-1676",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1707",
+      "keptId": "gen-philosophie-1677",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-philosophie-1708",
+      "keptId": "gen-philosophie-1678",
+      "subject": "philosophie"
+    },
+    {
+      "id": "gen-francais-1764",
+      "keptId": "gen-francais-1756",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1765",
+      "keptId": "gen-francais-1757",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1766",
+      "keptId": "gen-francais-1758",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1767",
+      "keptId": "gen-francais-1759",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1768",
+      "keptId": "gen-francais-1760",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1769",
+      "keptId": "gen-francais-1761",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1770",
+      "keptId": "gen-francais-1762",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1771",
+      "keptId": "gen-francais-1763",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1772",
+      "keptId": "gen-francais-1756",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1773",
+      "keptId": "gen-francais-1757",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1774",
+      "keptId": "gen-francais-1758",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1775",
+      "keptId": "gen-francais-1759",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1776",
+      "keptId": "gen-francais-1760",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1777",
+      "keptId": "gen-francais-1761",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1778",
+      "keptId": "gen-francais-1762",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-francais-1779",
+      "keptId": "gen-francais-1763",
+      "subject": "francais"
+    },
+    {
+      "id": "gen-anglais-1788",
+      "keptId": "gen-anglais-1780",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1789",
+      "keptId": "gen-anglais-1781",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1790",
+      "keptId": "gen-anglais-1782",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1791",
+      "keptId": "gen-anglais-1783",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1792",
+      "keptId": "gen-anglais-1784",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1793",
+      "keptId": "gen-anglais-1785",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1794",
+      "keptId": "gen-anglais-1786",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1795",
+      "keptId": "gen-anglais-1787",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1796",
+      "keptId": "gen-anglais-1780",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1797",
+      "keptId": "gen-anglais-1781",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1798",
+      "keptId": "gen-anglais-1782",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1799",
+      "keptId": "gen-anglais-1783",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1800",
+      "keptId": "gen-anglais-1784",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1801",
+      "keptId": "gen-anglais-1785",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1802",
+      "keptId": "gen-anglais-1786",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1803",
+      "keptId": "gen-anglais-1787",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1804",
+      "keptId": "gen-anglais-1780",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1805",
+      "keptId": "gen-anglais-1781",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1806",
+      "keptId": "gen-anglais-1782",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1807",
+      "keptId": "gen-anglais-1783",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1808",
+      "keptId": "gen-anglais-1784",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1809",
+      "keptId": "gen-anglais-1785",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1810",
+      "keptId": "gen-anglais-1786",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1811",
+      "keptId": "gen-anglais-1787",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1828",
+      "keptId": "gen-anglais-1820",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1829",
+      "keptId": "gen-anglais-1821",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1830",
+      "keptId": "gen-anglais-1822",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1831",
+      "keptId": "gen-anglais-1823",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1832",
+      "keptId": "gen-anglais-1824",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1833",
+      "keptId": "gen-anglais-1825",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1834",
+      "keptId": "gen-anglais-1826",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-anglais-1835",
+      "keptId": "gen-anglais-1827",
+      "subject": "anglais"
+    },
+    {
+      "id": "gen-arabe-1846",
+      "keptId": "gen-arabe-1836",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1847",
+      "keptId": "gen-arabe-1837",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1848",
+      "keptId": "gen-arabe-1838",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1849",
+      "keptId": "gen-arabe-1839",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1850",
+      "keptId": "gen-arabe-1840",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1851",
+      "keptId": "gen-arabe-1841",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1852",
+      "keptId": "gen-arabe-1842",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1853",
+      "keptId": "gen-arabe-1843",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1854",
+      "keptId": "gen-arabe-1844",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1855",
+      "keptId": "gen-arabe-1845",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1856",
+      "keptId": "gen-arabe-1836",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1857",
+      "keptId": "gen-arabe-1837",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1858",
+      "keptId": "gen-arabe-1838",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1859",
+      "keptId": "gen-arabe-1839",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1860",
+      "keptId": "gen-arabe-1840",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1861",
+      "keptId": "gen-arabe-1841",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1862",
+      "keptId": "gen-arabe-1842",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1863",
+      "keptId": "gen-arabe-1843",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1864",
+      "keptId": "gen-arabe-1844",
+      "subject": "arabe"
+    },
+    {
+      "id": "gen-arabe-1865",
+      "keptId": "gen-arabe-1845",
+      "subject": "arabe"
+    },
+    {
+      "id": "pred-informatique-2028",
+      "keptId": "pred-informatique-2020",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2029",
+      "keptId": "pred-informatique-2021",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2030",
+      "keptId": "pred-informatique-2022",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2031",
+      "keptId": "pred-informatique-2023",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2032",
+      "keptId": "pred-informatique-2024",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2033",
+      "keptId": "pred-informatique-2025",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2034",
+      "keptId": "pred-informatique-2026",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2035",
+      "keptId": "pred-informatique-2027",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2036",
+      "keptId": "pred-informatique-2020",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2037",
+      "keptId": "pred-informatique-2021",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2038",
+      "keptId": "pred-informatique-2022",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2039",
+      "keptId": "pred-informatique-2023",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2040",
+      "keptId": "pred-informatique-2024",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2041",
+      "keptId": "pred-informatique-2025",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2042",
+      "keptId": "pred-informatique-2026",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2043",
+      "keptId": "pred-informatique-2027",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2044",
+      "keptId": "pred-informatique-2020",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2045",
+      "keptId": "pred-informatique-2021",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2046",
+      "keptId": "pred-informatique-2022",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2047",
+      "keptId": "pred-informatique-2023",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2048",
+      "keptId": "pred-informatique-2024",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2049",
+      "keptId": "pred-informatique-2025",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2050",
+      "keptId": "pred-informatique-2026",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-informatique-2051",
+      "keptId": "pred-informatique-2027",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-francais-2060",
+      "keptId": "pred-francais-2052",
+      "subject": "francais"
+    },
+    {
+      "id": "pred-francais-2061",
+      "keptId": "pred-francais-2053",
+      "subject": "francais"
+    },
+    {
+      "id": "pred-anglais-2062",
+      "keptId": "pred-anglais-2054",
+      "subject": "anglais"
+    },
+    {
+      "id": "pred-anglais-2063",
+      "keptId": "pred-anglais-2055",
+      "subject": "anglais"
+    },
+    {
+      "id": "pred-arabe-2064",
+      "keptId": "pred-arabe-2056",
+      "subject": "arabe"
+    },
+    {
+      "id": "pred-arabe-2065",
+      "keptId": "pred-arabe-2057",
+      "subject": "arabe"
+    },
+    {
+      "id": "pred-philosophie-2066",
+      "keptId": "pred-philosophie-2058",
+      "subject": "philosophie"
+    },
+    {
+      "id": "pred-philosophie-2067",
+      "keptId": "pred-philosophie-2059",
+      "subject": "philosophie"
+    },
+    {
+      "id": "pred-francais-2068",
+      "keptId": "pred-francais-2052",
+      "subject": "francais"
+    },
+    {
+      "id": "pred-francais-2069",
+      "keptId": "pred-francais-2053",
+      "subject": "francais"
+    },
+    {
+      "id": "pred-anglais-2070",
+      "keptId": "pred-anglais-2054",
+      "subject": "anglais"
+    },
+    {
+      "id": "pred-anglais-2071",
+      "keptId": "pred-anglais-2055",
+      "subject": "anglais"
+    },
+    {
+      "id": "pred-arabe-2072",
+      "keptId": "pred-arabe-2056",
+      "subject": "arabe"
+    },
+    {
+      "id": "pred-arabe-2073",
+      "keptId": "pred-arabe-2057",
+      "subject": "arabe"
+    },
+    {
+      "id": "pred-philosophie-2074",
+      "keptId": "pred-philosophie-2058",
+      "subject": "philosophie"
+    },
+    {
+      "id": "pred-philosophie-2075",
+      "keptId": "pred-philosophie-2059",
+      "subject": "philosophie"
+    },
+    {
+      "id": "pred-francais-2076",
+      "keptId": "pred-francais-2052",
+      "subject": "francais"
+    },
+    {
+      "id": "pred-francais-2077",
+      "keptId": "pred-francais-2053",
+      "subject": "francais"
+    },
+    {
+      "id": "pred-anglais-2078",
+      "keptId": "pred-anglais-2054",
+      "subject": "anglais"
+    },
+    {
+      "id": "pred-anglais-2079",
+      "keptId": "pred-anglais-2055",
+      "subject": "anglais"
+    },
+    {
+      "id": "pred-arabe-2080",
+      "keptId": "pred-arabe-2056",
+      "subject": "arabe"
+    },
+    {
+      "id": "pred-arabe-2081",
+      "keptId": "pred-arabe-2057",
+      "subject": "arabe"
+    },
+    {
+      "id": "pred-philosophie-2082",
+      "keptId": "pred-philosophie-2058",
+      "subject": "philosophie"
+    },
+    {
+      "id": "pred-philosophie-2083",
+      "keptId": "pred-philosophie-2059",
+      "subject": "philosophie"
+    },
+    {
+      "id": "pred-francais-2084",
+      "keptId": "pred-francais-2052",
+      "subject": "francais"
+    },
+    {
+      "id": "pred-francais-2085",
+      "keptId": "pred-francais-2053",
+      "subject": "francais"
+    },
+    {
+      "id": "pred-anglais-2086",
+      "keptId": "pred-anglais-2054",
+      "subject": "anglais"
+    },
+    {
+      "id": "pred-anglais-2087",
+      "keptId": "pred-anglais-2055",
+      "subject": "anglais"
+    },
+    {
+      "id": "pred-arabe-2088",
+      "keptId": "pred-arabe-2056",
+      "subject": "arabe"
+    },
+    {
+      "id": "pred-arabe-2089",
+      "keptId": "pred-arabe-2057",
+      "subject": "arabe"
+    },
+    {
+      "id": "pred-philosophie-2090",
+      "keptId": "pred-philosophie-2058",
+      "subject": "philosophie"
+    },
+    {
+      "id": "pred-philosophie-2091",
+      "keptId": "pred-philosophie-2059",
+      "subject": "philosophie"
+    },
+    {
+      "id": "pred-francais-2098",
+      "keptId": "pred-francais-2092",
+      "subject": "francais"
+    },
+    {
+      "id": "pred-arabe-2099",
+      "keptId": "pred-arabe-2093",
+      "subject": "arabe"
+    },
+    {
+      "id": "pred-maths-2100",
+      "keptId": "pred-maths-2094",
+      "subject": "maths"
+    },
+    {
+      "id": "pred-informatique-2101",
+      "keptId": "pred-informatique-2095",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-chimie-2102",
+      "keptId": "pred-chimie-2096",
+      "subject": "chimie"
+    },
+    {
+      "id": "pred-technologie-elec-2103",
+      "keptId": "pred-technologie-elec-2097",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "pred-francais-2104",
+      "keptId": "pred-francais-2092",
+      "subject": "francais"
+    },
+    {
+      "id": "pred-arabe-2105",
+      "keptId": "pred-arabe-2093",
+      "subject": "arabe"
+    },
+    {
+      "id": "pred-maths-2106",
+      "keptId": "pred-maths-2094",
+      "subject": "maths"
+    },
+    {
+      "id": "pred-informatique-2107",
+      "keptId": "pred-informatique-2095",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-chimie-2108",
+      "keptId": "pred-chimie-2096",
+      "subject": "chimie"
+    },
+    {
+      "id": "pred-technologie-elec-2109",
+      "keptId": "pred-technologie-elec-2097",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "pred-francais-2110",
+      "keptId": "pred-francais-2092",
+      "subject": "francais"
+    },
+    {
+      "id": "pred-arabe-2111",
+      "keptId": "pred-arabe-2093",
+      "subject": "arabe"
+    },
+    {
+      "id": "pred-maths-2112",
+      "keptId": "pred-maths-2094",
+      "subject": "maths"
+    },
+    {
+      "id": "pred-informatique-2113",
+      "keptId": "pred-informatique-2095",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-chimie-2114",
+      "keptId": "pred-chimie-2096",
+      "subject": "chimie"
+    },
+    {
+      "id": "pred-technologie-elec-2115",
+      "keptId": "pred-technologie-elec-2097",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "pred-francais-2116",
+      "keptId": "pred-francais-2092",
+      "subject": "francais"
+    },
+    {
+      "id": "pred-arabe-2117",
+      "keptId": "pred-arabe-2093",
+      "subject": "arabe"
+    },
+    {
+      "id": "pred-maths-2118",
+      "keptId": "pred-maths-2094",
+      "subject": "maths"
+    },
+    {
+      "id": "pred-informatique-2119",
+      "keptId": "pred-informatique-2095",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-chimie-2120",
+      "keptId": "pred-chimie-2096",
+      "subject": "chimie"
+    },
+    {
+      "id": "pred-technologie-elec-2121",
+      "keptId": "pred-technologie-elec-2097",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "pred-francais-2122",
+      "keptId": "pred-francais-2092",
+      "subject": "francais"
+    },
+    {
+      "id": "pred-arabe-2123",
+      "keptId": "pred-arabe-2093",
+      "subject": "arabe"
+    },
+    {
+      "id": "pred-maths-2124",
+      "keptId": "pred-maths-2094",
+      "subject": "maths"
+    },
+    {
+      "id": "pred-informatique-2125",
+      "keptId": "pred-informatique-2095",
+      "subject": "informatique"
+    },
+    {
+      "id": "pred-chimie-2126",
+      "keptId": "pred-chimie-2096",
+      "subject": "chimie"
+    },
+    {
+      "id": "pred-technologie-elec-2127",
+      "keptId": "pred-technologie-elec-2097",
+      "subject": "technologie-elec"
+    },
+    {
+      "id": "pred-francais-2201",
+      "keptId": "pred-francais-2197",
+      "subject": "francais"
+    },
+    {
+      "id": "pred-anglais-2202",
+      "keptId": "pred-anglais-2198",
+      "subject": "anglais"
+    },
+    {
+      "id": "pred-arabe-2203",
+      "keptId": "pred-arabe-2199",
+      "subject": "arabe"
+    },
+    {
+      "id": "pred-philosophie-2204",
+      "keptId": "pred-philosophie-2200",
+      "subject": "philosophie"
+    },
+    {
+      "id": "pred-francais-2205",
+      "keptId": "pred-francais-2197",
+      "subject": "francais"
+    },
+    {
+      "id": "pred-anglais-2206",
+      "keptId": "pred-anglais-2198",
+      "subject": "anglais"
+    },
+    {
+      "id": "pred-arabe-2207",
+      "keptId": "pred-arabe-2199",
+      "subject": "arabe"
+    },
+    {
+      "id": "pred-philosophie-2208",
+      "keptId": "pred-philosophie-2200",
+      "subject": "philosophie"
+    },
+    {
+      "id": "pred-francais-2209",
+      "keptId": "pred-francais-2197",
+      "subject": "francais"
+    },
+    {
+      "id": "pred-anglais-2210",
+      "keptId": "pred-anglais-2198",
+      "subject": "anglais"
+    },
+    {
+      "id": "pred-arabe-2211",
+      "keptId": "pred-arabe-2199",
+      "subject": "arabe"
+    },
+    {
+      "id": "pred-philosophie-2212",
+      "keptId": "pred-philosophie-2200",
+      "subject": "philosophie"
+    },
+    {
+      "id": "pred-francais-2213",
+      "keptId": "pred-francais-2197",
+      "subject": "francais"
+    },
+    {
+      "id": "pred-anglais-2214",
+      "keptId": "pred-anglais-2198",
+      "subject": "anglais"
+    },
+    {
+      "id": "pred-arabe-2215",
+      "keptId": "pred-arabe-2199",
+      "subject": "arabe"
+    },
+    {
+      "id": "pred-philosophie-2216",
+      "keptId": "pred-philosophie-2200",
+      "subject": "philosophie"
+    },
+    {
+      "id": "pred-francais-2217",
+      "keptId": "pred-francais-2197",
+      "subject": "francais"
+    },
+    {
+      "id": "pred-anglais-2218",
+      "keptId": "pred-anglais-2198",
+      "subject": "anglais"
+    },
+    {
+      "id": "pred-arabe-2219",
+      "keptId": "pred-arabe-2199",
+      "subject": "arabe"
+    },
+    {
+      "id": "pred-philosophie-2220",
+      "keptId": "pred-philosophie-2200",
+      "subject": "philosophie"
+    }
+  ],
+  "rejectedLegacyRecords": [
+    {
+      "id": "gen-maths-617",
+      "subject": "maths",
+      "reason": "artificial distractor"
+    },
+    {
+      "id": "gen-maths-627",
+      "subject": "maths",
+      "reason": "artificial distractor"
+    },
+    {
+      "id": "gen-maths-637",
+      "subject": "maths",
+      "reason": "artificial distractor"
+    },
+    {
+      "id": "gen-informatique-989",
+      "subject": "informatique",
+      "reason": "artificial distractor"
+    },
+    {
+      "id": "gen-anglais-1217",
+      "subject": "anglais",
+      "reason": "artificial distractor"
+    },
+    {
+      "id": "gen-anglais-1218",
+      "subject": "anglais",
+      "reason": "artificial distractor"
+    },
+    {
+      "id": "gen-anglais-1219",
+      "subject": "anglais",
+      "reason": "artificial distractor"
+    },
+    {
+      "id": "gen-anglais-1220",
+      "subject": "anglais",
+      "reason": "artificial distractor"
+    },
+    {
+      "id": "gen-anglais-1222",
+      "subject": "anglais",
+      "reason": "artificial distractor"
+    },
+    {
+      "id": "gen-anglais-1224",
+      "subject": "anglais",
+      "reason": "artificial distractor"
+    },
+    {
+      "id": "gen-anglais-1226",
+      "subject": "anglais",
+      "reason": "artificial distractor"
+    },
+    {
+      "id": "gen-anglais-1228",
+      "subject": "anglais",
+      "reason": "artificial distractor"
+    },
+    {
+      "id": "gen-anglais-1236",
+      "subject": "anglais",
+      "reason": "artificial distractor"
+    },
+    {
+      "id": "gen-anglais-1238",
+      "subject": "anglais",
+      "reason": "artificial distractor"
+    },
+    {
+      "id": "gen-anglais-1240",
+      "subject": "anglais",
+      "reason": "artificial distractor"
+    },
+    {
+      "id": "gen-anglais-1242",
+      "subject": "anglais",
+      "reason": "artificial distractor"
+    }
+  ],
+  "errors": [],
+  "limits": [
+    "Quantitative totals include meaningful parameterized direct/inverse practice, not 1,000 separately authored templates.",
+    "Language/philosophy expansion is 24 authored exercises; no inflated 1,000-question claim.",
+    "74 authored chapter courses compose three structured study paths each; 222 paths are not 222 separately written courses.",
+    "Independent formula auditing covers all 6,048 new computations, not the entire legacy answer bank.",
+    "16 legacy records with artificial distractors are quarantined; source files and IDs remain unchanged.",
+    "Original and predicted source labels are editorial practice categories, not verified papers or success probabilities.",
+    "French, English, Arabic and philosophy additions are substantive original material but still require qualified teacher review."
+  ]
+}
