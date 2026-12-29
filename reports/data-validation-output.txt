@@ -1,0 +1,90 @@
+
+> validate:data
+> tsx scripts/validate-data.ts
+
+{
+  "valid": true,
+  "quality": {
+    "raw": 9022,
+    "retained": 8216,
+    "duplicates": 790,
+    "rejected": 16,
+    "augmented": 6072,
+    "subjects": [
+      {
+        "id": "technologie-meca",
+        "raw": 1411,
+        "retained": 1381,
+        "duplicates": 30,
+        "rejected": 0
+      },
+      {
+        "id": "technologie-elec",
+        "raw": 1413,
+        "retained": 1362,
+        "duplicates": 51,
+        "rejected": 0
+      },
+      {
+        "id": "maths",
+        "raw": 1498,
+        "retained": 1482,
+        "duplicates": 13,
+        "rejected": 3
+      },
+      {
+        "id": "physique",
+        "raw": 1256,
+        "retained": 1252,
+        "duplicates": 4,
+        "rejected": 0
+      },
+      {
+        "id": "chimie",
+        "raw": 1237,
+        "retained": 1206,
+        "duplicates": 31,
+        "rejected": 0
+      },
+      {
+        "id": "informatique",
+        "raw": 1269,
+        "retained": 1204,
+        "duplicates": 64,
+        "rejected": 1
+      },
+      {
+        "id": "francais",
+        "raw": 244,
+        "retained": 135,
+        "duplicates": 109,
+        "rejected": 0
+      },
+      {
+        "id": "anglais",
+        "raw": 223,
+        "retained": 101,
+        "duplicates": 110,
+        "rejected": 12
+      },
+      {
+        "id": "arabe",
+        "raw": 246,
+        "retained": 56,
+        "duplicates": 190,
+        "rejected": 0
+      },
+      {
+        "id": "philosophie",
+        "raw": 225,
+        "retained": 37,
+        "duplicates": 188,
+        "rejected": 0
+      }
+    ]
+  },
+  "independentlyAuditedNewComputations": 6048,
+  "authoredCourses": 74,
+  "structuredStudyPaths": 222,
+  "errors": []
+}

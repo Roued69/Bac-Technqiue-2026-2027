@@ -7,9 +7,8 @@
 // récupèrent ces fiches (retrieveKnowledge) et enseignent à partir
 // d'elles, exemple de la vie quotidienne d'abord, en derja tunisien.
 
-import { SUBJECTS, QUESTIONS as CURATED, type Question, type SubjectId } from "./data";
-import { EXTRA_QUESTIONS } from "./bank";
-import { GENERATED_QUESTIONS } from "./generators";
+import { SUBJECTS, type Question, type SubjectId } from "./data";
+import { VALIDATED_QUESTIONS } from "./validatedBank";
 import { COURSES } from "./courses";
 
 export interface KnowledgeFiche {
@@ -658,7 +657,7 @@ Object.assign(KNOWLEDGE, {
 });
 
 // ── Comptages honnêtes de la base de connaissances ───────────────────
-export const ALL_QUESTIONS_KB: Question[] = [...CURATED, ...EXTRA_QUESTIONS, ...GENERATED_QUESTIONS];
+export const ALL_QUESTIONS_KB: Question[] = VALIDATED_QUESTIONS;
 export const KNOWLEDGE_FICHE_COUNT = Object.keys(KNOWLEDGE).length;
 export const KNOWLEDGE_ITEM_COUNT = Object.values(KNOWLEDGE).reduce(
   (n, f) => n + f.definitions.length + f.formulas.length + f.methods.length

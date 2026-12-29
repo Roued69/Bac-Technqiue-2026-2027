@@ -1,3 +1,4 @@
+import { VERIFIED_SOURCES } from "./verifiedSources";
 // Prize2Pride Academy — Teacher Mind / Exam Radar.
 //
 // Modèle honnête de la façon dont les professeurs tunisiens du Bac
@@ -16,9 +17,9 @@ import { ALL_QUESTIONS_KB, KNOWLEDGE } from "./knowledge";
 
 export type RadarLabel = "very-likely" | "likely" | "possible";
 export const RADAR_LABEL_TEXT: Record<RadarLabel, string> = {
-  "very-likely": "Très probable",
-  likely: "Probable",
-  possible: "Possible",
+  "very-likely": "Priorité forte",
+  likely: "Priorité moyenne",
+  possible: "À travailler",
 };
 
 export interface ChapterRadar {
@@ -234,14 +235,14 @@ export const CHAPTER_RADAR: ChapterRadar[] = SUBJECTS.flatMap((subject) => {
       chapter,
       score: row[0],
       label: labelFor(row[0]),
-      rotation: row[1],
+      rotation: "Rotation historique non mesurée · conseil éditorial",
       teacherLove: row[2],
     };
   });
 });
 
 export const RADAR_DISCLAIMER =
-  "Estimations d'après les motifs des sujets publics passés (programme officiel, sujets et devoirs publiés) — jamais des garanties ni les questions du prochain examen. La meilleure stratégie reste de maîtriser tout le programme, en commençant par les chapitres très probables ET tes chapitres faibles.";
+  "Indices éditoriaux de priorité, pas des probabilités calculées. Un sujet Technologie 2025 a été vérifié; aucune fréquence ni rotation historique n’est calibrée. Les exercices prédits sont originaux: aucun accès aux futurs examens. Travaille tout le programme à ton rythme.";
 
 /** Exercices originaux « prédiction prof » (étiquetés dans l'énoncé). */
 export const PREDICTED_QUESTIONS: Question[] = ALL_QUESTIONS_KB.filter(
@@ -296,7 +297,7 @@ export function formatRadarForTeachers(
   weakChapters: { subject: string; chapter: string }[] = [],
 ): string[] {
   const lines = radarPriorities(weakChapters, 5).map((r) =>
-    `[Radar ${RADAR_LABEL_TEXT[r.label]} ~${r.score}%] ${r.subjectLabel} / ${r.chapter}: ` +
+    `[Radar ${RADAR_LABEL_TEXT[r.label]} indice éditorial ${r.score}/100] ${r.subjectLabel} / ${r.chapter}: ` +
     `les professeurs aiment: ${r.teacherLove}. Rotation: ${r.rotation}.` +
     (r.weak ? " C'est aussi un chapitre faible de l'élève: priorité double." : ""));
   const traps = radarPriorities(weakChapters, 3)
@@ -315,7 +316,7 @@ export interface SourceEntry {
   kind: string;
   inspires: string;
 }
-export const SOURCE_INDEX: SourceEntry[] = [
+const LEGACY_SOURCE_INDEX: SourceEntry[] = [
   {
     label: "Programme officiel Technologie 3ème & 4ème ST (ministère, PDF)",
     url: "https://www.ibe.unesco.org/curricula/tunisia/ti_us_tc_2006_fre.pdf",
@@ -427,3 +428,5 @@ export const SOURCE_INDEX: SourceEntry[] = [
     inspires: "Styles d'exercices des anciennes sessions, rotation des chapitres",
   })),
 ];
+
+export const SOURCE_INDEX: SourceEntry[] = [...VERIFIED_SOURCES, ...LEGACY_SOURCE_INDEX.map(s => ({...s, kind: "Lien historique non revérifié · " + s.kind}))];

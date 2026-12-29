@@ -1,14 +1,12 @@
 {
   "extends": "../tsconfig.base.json",
   "compilerOptions": {
-    "lib": ["ES2022"],
-    "types": ["bun-types"],
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"],
     "outDir": "./dist",
-    "rootDir": ".",
-    "tsBuildInfoFile": "./.tsbuildinfo.server",
-    "paths": {
-      "@space/privileged": ["./.generated/privileged.contract"]
-    }
+    "rootDir": "..",
+    "tsBuildInfoFile": "./.tsbuildinfo.server"
   },
-  "include": ["src/**/*", ".generated/**/*"]
+  "include": ["src/index.ts", "src/actions.ts", "src/founder.ts", "../shared/**/*"],
+  "exclude": ["src/schema.ts", "dist"]
 }

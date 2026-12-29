@@ -33,7 +33,18 @@ export interface StandaloneData {
 }
 
 export function buildStandaloneHtml(data: StandaloneData): string {
-  const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  // Only embedded raster portraits can become image resources in the offline file.
+  const blankPhoto = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=";
+  const embeddedPhoto = (url: string) => /^data:image\/(?:png|jpe?g|webp|gif);base64,[a-z0-9+/=\s]+$/i.test(url) ? url : blankPhoto;
+  const embeddedData = {
+    ...data,
+    images: {
+      prizer: embeddedPhoto(data.images.prizer), prizie: embeddedPhoto(data.images.prizie),
+      prizerFace: embeddedPhoto(data.images.prizerFace), prizieFace: embeddedPhoto(data.images.prizieFace),
+    },
+    outfits: data.outfits.map(outfit => ({ ...outfit, dataUrl: embeddedPhoto(outfit.dataUrl) })),
+  };
+  const json = JSON.stringify(embeddedData).replace(/</g, "\\u003c");
   return `<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -96,7 +107,7 @@ a{color:#b8860b;font-weight:700}
 #closeTeachers{background:#c9a227;color:#14213d;border:none;width:44px;height:44px;border-radius:50%;font-size:20px;font-weight:900;padding:0;min-height:44px}
 .photos{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#0b0f1a}
 .photos figure{margin:0;position:relative}
-.photos img{width:100%;height:34vh;object-fit:cover;object-position:top center;display:block}
+.photos img{width:100%;height:34vh;object-fit:contain;object-position:center;display:block}
 .photos figcaption{position:absolute;left:8px;bottom:8px;background:rgba(20,33,61,.85);color:#f2c14e;font-weight:900;border-radius:99px;padding:3px 12px;font-size:13px}
 .controls{padding:10px 12px 0;display:flex;gap:8px;flex-wrap:wrap}
 .controls button{padding:8px 12px;min-height:40px;font-size:14px}
@@ -130,6 +141,7 @@ body{background:#10131c;color:#f2efe6}.card,button{background:#1a1f2e;color:#f2e
 <h1>🏆 Prize2Pride Academy</h1>
 <p>Of All Sciences, Arts and Humanities · Bac Sciences Techniques · Founder: Roued Fadhel</p>
 </header>
+<p id="storageWarning" role="status" hidden style="max-width:760px;margin:12px auto;padding:12px;background:#fff4e5;color:#7b1d12;border-radius:12px"></p>
 <main id="app"></main>
 <nav id="mainNav" aria-label="Academy"></nav>
 <button id="teacherBox" type="button" aria-label="Open Prizer and Prizie"></button>
@@ -142,16 +154,70 @@ var KNOWLEDGE = DATA.knowledge || {}, RADAR = DATA.radar || [], TEACHER_MIND = D
 var PREDICTED = QUESTIONS.filter(function(q){ return String(q.id).indexOf("pred-")===0; });
 function ficheCount(){ return Object.keys(KNOWLEDGE).length; }
 function radarOf(sid,ch){ for(var i=0;i<RADAR.length;i++){ if(RADAR[i].subject===sid&&RADAR[i].chapter===ch) return RADAR[i]; } return null; }
-function radarLabel(r){ return r.label==="very-likely"?"Très probable":r.label==="likely"?"Probable":"Possible"; }
+function radarLabel(r){ return r.label==="high-priority"||r.label==="very-likely"?"Haute priorité / High priority":r.label==="priority"||r.label==="likely"?"Priorité / Priority":"À réviser / Review"; }
 var COEFFICIENTS = DATA.coefficients;
 var LS_KEY = "prize2pride-academy-v1";
+var storageError="";
 var state = load();
-function load(){
-  try{ var s = JSON.parse(localStorage.getItem(LS_KEY) || "null"); if(s && s.attempts) return s; }catch(e){}
+function defaultProgress(){
   return { attempts:[], done:{}, name:"", goal:20, lang:"ar", teacher:"both",
            outfits:{prizer:"elegant",prizie:"elegant"}, chat:[], voice:true };
 }
-function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+function validateProgress(s){
+  function invalid(){ throw new Error("Sauvegarde invalide ou incompatible avec cette édition."); }
+  function obj(v){ return v&&typeof v==="object"&&!Array.isArray(v); }
+  if(!obj(s)||!Array.isArray(s.attempts)||s.attempts.length>8000||!obj(s.done)) invalid();
+  var clean=defaultProgress(), known={};
+  QUESTIONS.forEach(function(q){ known[q.id]=q; });
+  clean.attempts=s.attempts.map(function(a){
+    if(!obj(a)||typeof a.q!=="string"||!Object.prototype.hasOwnProperty.call(known,a.q)) invalid();
+    var q=known[a.q];
+    if(a.subject!==q.subject||a.chapter!==q.chapter||typeof a.correct!=="boolean"||!Number.isFinite(a.ts)||a.ts<0||a.ts>8640000000000000) invalid();
+    return {q:q.id,subject:q.subject,chapter:q.chapter,correct:a.correct,ts:a.ts};
+  });
+  var chapterKeys={};
+  SUBJECTS.forEach(function(subject){ subject.chapters.forEach(function(ch){ chapterKeys[subject.id+"|"+ch]=true; }); });
+  Object.keys(s.done).forEach(function(k){
+    if(!Object.prototype.hasOwnProperty.call(chapterKeys,k)||typeof s.done[k]!=="boolean") invalid();
+    clean.done[k]=s.done[k];
+  });
+  if(s.name!==undefined){ if(typeof s.name!=="string"||s.name.length>40) invalid(); clean.name=s.name; }
+  if(s.goal!==undefined){ if(!Number.isFinite(s.goal)||s.goal<5||s.goal>200) invalid(); clean.goal=s.goal; }
+  if(s.lang!==undefined){ if(["ar","fr","en"].indexOf(s.lang)<0) invalid(); clean.lang=s.lang; }
+  if(s.teacher!==undefined){ if(["both","prizer","prizie"].indexOf(s.teacher)<0) invalid(); clean.teacher=s.teacher; }
+  if(s.voice!==undefined){ if(typeof s.voice!=="boolean") invalid(); clean.voice=s.voice; }
+  if(s.outfits!==undefined){
+    if(!obj(s.outfits)) invalid();
+    ["prizer","prizie"].forEach(function(who){
+      var outfit=s.outfits[who];
+      if(typeof outfit!=="string"||["elegant","tunisian","graduation","scientist","sporty","royal","future2030","superhero","prize2pride"].indexOf(outfit)<0) invalid();
+      clean.outfits[who]=outfit;
+    });
+  }
+  if(s.chat!==undefined){
+    if(!Array.isArray(s.chat)||s.chat.length>60) invalid();
+    clean.chat=s.chat.map(function(m){
+      if(!obj(m)||["me","prizer","prizie"].indexOf(m.who)<0||typeof m.text!=="string"||m.text.length>12000) invalid();
+      // Never trust executable markup in a backup or stored chat. Text remains available.
+      return {who:m.who,text:m.text,html:""};
+    });
+  }
+  return clean;
+}
+function load(){
+  try{ var s = JSON.parse(localStorage.getItem(LS_KEY) || "null"); if(s) return validateProgress(s); }
+  catch(e){ storageError="Le stockage local est indisponible ou contient des données invalides. Ta progression peut être temporaire : exporte une sauvegarde privée depuis Taqaddom."; }
+  return defaultProgress();
+}
+function showStorageWarning(){
+  var el=document.getElementById("storageWarning");
+  if(el){ el.hidden=!storageError; el.textContent=storageError; }
+}
+function save(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); storageError=""; }
+  catch(e){ storageError="Sauvegarde locale impossible (stockage bloqué ou plein). La progression reste dans cette page seulement : exporte ton JSON privé avant de fermer."; }
+  showStorageWarning();
+}
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
 function subj(id){ for(var i=0;i<SUBJECTS.length;i++) if(SUBJECTS[i].id===id) return SUBJECTS[i]; return SUBJECTS[0]; }
@@ -203,10 +269,7 @@ function record(q,correct){
 }
 function chapterQuestions(sid,ch){ return QUESTIONS.filter(function(q){return q.subject===sid&&q.chapter===ch;}); }
 function lessonCount(){
-  var n=0;
-  SUBJECTS.forEach(function(s){ s.chapters.forEach(function(ch){
-    n+=1+Math.min(10,chapterQuestions(s.id,ch).length); }); });
-  return n;
+  return Object.keys(COURSES).length;
 }
 var view="home", currentSubject=null, session=null, timerId=null;
 var app=document.getElementById("app"), nav=document.getElementById("mainNav");
@@ -222,6 +285,7 @@ nav.addEventListener("click",function(e){
 });
 function stopTimer(){ if(timerId){ clearInterval(timerId); timerId=null; } }
 function render(){
+  showStorageWarning();
   renderNav();
   if(view==="home") renderHome();
   else if(view==="subjects") renderSubjects();
@@ -237,8 +301,8 @@ function render(){
 function renderHome(){
   var st=stats(), goalPct=Math.min(100,Math.round(st.today/state.goal*100));
   var html='<section class="card navy"><h2>'+(state.name?("Ahla "+esc(state.name)+" 👋"):"Ahla bik fi Prize2Pride 👋")+'</h2>'
-    +'<p style="margin:0 0 10px;opacity:.92">Mission el youm testanna fik: '+QUESTIONS.length+' exercice (mi2at fi koll matière), '
-    +lessonCount()+' leçons, '+ficheCount()+' fiches de connaissances, Exam Radar, w Prizer w Prizie ma3ak fi el صندوق el sghir louta. Beshwaya beshwaya, koll nhar khotwa.</p>'
+    +'<p style="margin:0 0 10px;opacity:.92">Mission el youm testanna fik: '+QUESTIONS.length+' exercices, '
+    +lessonCount()+' cours rédigés (exemples et quiz non comptés comme cours), '+ficheCount()+' fiches de connaissances, Exam Radar, w Prizer w Prizie ma3ak fi el صندوق el sghir louta. Beshwaya beshwaya, koll nhar khotwa.</p>'
     +'<div class="grid3"><div class="stat"><b>'+st.level+'</b><span>Niveau</span></div>'
     +'<div class="stat"><b>'+st.xp+'</b><span>XP</span></div>'
     +'<div class="stat"><b>🔥 '+st.streak+'</b><span>Jours de suite</span></div></div>'
@@ -256,8 +320,8 @@ function renderHome(){
     +'<div class="grid2" style="margin-top:10px">'
     +'<button data-act="knowledge">🧠 Bibliothèque el ma3rifa ('+ficheCount()+' fiches)</button>'
     +'<button data-act="radar">📡 Teacher Mind / Exam Radar</button></div>'
-    +'<button class="btn" data-act="predicted" style="margin-top:10px;background:#6741d9;border-color:#6741d9">🎯 Mission prédiction prof el youm (10)</button>'
-    +'<p class="dim">Estimations honnêtes d\\'après les sujets publics — jamais des garanties ni les questions du bac.</p></section>'
+    +'<button class="btn" data-act="predicted" style="margin-top:10px;background:#6741d9;border-color:#6741d9">🎯 Mission priorités Radar el youm (10)</button>'
+    +'<p class="dim">Conseils éditoriaux de révision, pas des probabilités ni des prédictions du bac. Travaille tout le programme.</p></section>'
     +weeklyMission(st)
     +'<section class="card"><h2>🏅 Badges</h2><div>'
     +badges(st).map(function(b){ return '<span class="badge'+(b.got?"":" off")+'"><i>'+b.icon+'</i>'+esc(b.label)+'</span>'; }).join("")
@@ -313,20 +377,9 @@ function renderSubject(){
     var chQs=qs.filter(function(q){return q.chapter===ch;});
     var n=chQs.length;
     html+='<div class="chapter"><b>'+(done?"✅ ":"")+esc(ch)+'</b> <span class="dim">('+n+' exercices · '
-      +(1+Math.min(10,n))+' leçons: cours + exemples corrigés + mini-quiz)</span>';
+      +(course?"1 cours rédigé":"cours à compléter")+' · exemples et mini-quiz séparés)</span>';
     if(course){
-      html+='<div class="lesson"><p style="margin:0 0 8px">🏠 <b>Exemple mel hayat:</b> '+esc(course.ex)+'</p>'
-        +'<p style="margin:0 0 8px">📐 <b>El 9a3da el رسمية:</b> '+esc(course.rule)+'</p>'
-        +'<p style="margin:0 0 8px">⚠️ <b>Fakh el bac:</b> '+esc(course.trap)+'</p>'
-        +ficheHtml(s.id,ch)+'</div>'
-        +'<details><summary style="font-weight:800;padding:8px 0;cursor:pointer">✏️ Exemples corrigés pas à pas ('+Math.min(10,n)+')</summary>'
-        +chQs.slice(0,6).map(function(q,i){
-            return '<div class="lesson"><p style="margin:0 0 6px" dir="auto"><b>Leçon '+(i+2)+'.</b> '+esc(q.q)+'</p>'
-              +'<p style="margin:0 0 6px" dir="auto">✅ <b>'+esc(q.choices[q.answer])+'</b></p>'
-              +'<p style="margin:0 0 6px">🏠 '+esc(q.example)+'</p>'
-              +'<p style="margin:0">📐 '+esc(q.explain)+'</p></div>';
-          }).join("")
-        +'</details>';
+      html+=coursePathsHtml(s.id,ch,chQs);
     }
     html+='<div class="grid2"><button data-chapter-practice="'+esc(ch)+'">🎯 Mini-quiz el chapitre</button>'
       +'<button data-chapter-done="'+esc(ch)+'">'+(done?"↩️ Mazel ma kammaltouch":"✅ Rاجعtou")+'</button></div></div>';
@@ -334,6 +387,25 @@ function renderSubject(){
   app.innerHTML=html+'</section>';
 }
 
+function coursePathsHtml(sid,ch,qs){
+  var course=COURSES[sid+"|"+ch]; if(!course) return "";
+  var example=qs[0];
+  return '<p class="dim">Trois parcours du même cours existant, pas trois cours supplémentaires. Durées indicatives; prends une pause.</p>'
+    +'<details><summary style="font-weight:800;padding:8px 0">⚡ 5 min — essentiel</summary>'
+    +'<div class="lesson"><p>📐 '+esc(course.rule)+'</p><p>⚠️ '+esc(course.trap)+'</p>'
+    +'<p>Mini-check: reformule la règle avec tes mots, puis essaie le mini-quiz sans regarder la correction.</p></div></details>'
+    +'<details open><summary style="font-weight:800;padding:8px 0">📚 Complet / Full — cours et fiche</summary>'
+    +'<div class="lesson"><p style="margin:0 0 8px">🏠 <b>Exemple mel hayat:</b> '+esc(course.ex)+'</p>'
+    +'<p style="margin:0 0 8px">📐 <b>El 9a3da el رسمية:</b> '+esc(course.rule)+'</p>'
+    +'<p style="margin:0 0 8px">⚠️ <b>Fakh el bac:</b> '+esc(course.trap)+'</p>'+ficheHtml(sid,ch)+'</div></details>'
+    +'<details><summary style="font-weight:800;padding:8px 0">🔎 Approfondi / Deep — exemples corrigés ('+Math.min(6,qs.length)+')</summary>'
+    +'<p class="dim">Cherche seul, compare chaque étape, explique le piège, puis refais une question sans aide.</p>'
+    +qs.slice(0,6).map(function(q,i){
+      return '<div class="lesson"><p style="margin:0 0 6px" dir="auto"><b>Exemple corrigé '+(i+1)+'.</b> '+esc(q.q)+'</p>'
+        +'<p style="margin:0 0 6px" dir="auto">✅ <b>'+esc(q.choices[q.answer])+'</b></p>'
+        +'<p style="margin:0 0 6px">🏠 '+esc(q.example)+'</p><p style="margin:0">📐 '+esc(q.explain)+'</p></div>';
+    }).join("")+(example?'':'<p class="dim">Aucun exemple disponible dans ce chapitre.</p>')+'</details>';
+}
 function ficheHtml(sid,ch){
   var f=KNOWLEDGE[sid+"|"+ch]; if(!f) return "";
   var r=radarOf(sid,ch);
@@ -344,7 +416,7 @@ function ficheHtml(sid,ch){
     +'<p style="margin:0 0 6px">🪜 <b>Méthodes:</b> '+esc(f.methods.join(" · "))+'</p>'
     +'<p style="margin:0 0 6px">🎯 <b>Types de questions au bac:</b> '+esc(f.questionTypes.join(" · "))+'</p>'
     +'<p style="margin:0 0 6px">🪤 <b>Pièges des professeurs:</b> '+esc(f.traps.join(" · "))+'</p>'
-    +(r?'<p style="margin:0">📡 <b>Exam Radar:</b> '+radarLabel(r)+' ~'+r.score+'% — '+esc(r.teacherLove)+' '+esc(r.rotation)+' (estimation honnête, pas une garantie.)</p>':"")
+    +(r?'<p style="margin:0">📡 <b>Exam Radar:</b> '+radarLabel(r)+' — angle de travail proposé: '+esc(r.teacherLove)+' (conseil éditorial, pas une probabilité).</p>':"")
     +'</div>';
 }
 var knowledgeQuery="";
@@ -396,31 +468,30 @@ function renderRadar(){
     return (b.score+(weakKeys[b.subject+"|"+b.chapter]?25:0))-(a.score+(weakKeys[a.subject+"|"+a.chapter]?25:0));
   }).slice(0,5);
   var html='<section class="card navy"><h2>📡 Teacher Mind / Exam Radar</h2>'
-    +'<p style="opacity:.92;line-height:1.6">Kifeh yfakkrou asatdhet el Bac Technique: chnowa y7ebbou ye9tar7ou, el fakhakh elli yet3awdou, w el chapitres el akther i7timalan.</p>'
-    +'<p style="line-height:1.6">⚖️ Estimations d\\'après les motifs des sujets publics passés — jamais des garanties ni les questions du prochain examen. Ma na9rawch el afkar: na9raw el programme w el sujets w el devoirs el manshoura ('+SOURCE_INDEX.length+' sources), w nsan3ou exercices originaux.</p>'
-    +'<div class="grid2"><button class="btn" data-act="predicted">🎯 Mission prédiction (10)</button>'
-    +'<button class="btn-gold" data-act="predicted-mock">📡 Examen blanc prédiction (20)</button></div>'
-    +'<p class="dim" style="color:#f2c14e">'+PREDICTED.length+' exercices originaux « prédiction prof » b corrigés calculés.</p></section>'
-    +'<section class="card"><h2>🎯 Priorités mta3ek: faibles × très probables</h2>'
+    +'<p style="opacity:.92;line-height:1.6">Des priorités éditoriales pour organiser la révision et retravailler tes chapitres faibles. Haute priorité / High priority · Priorité / Priority · À réviser / Review.</p>'
+    +'<p style="line-height:1.6">⚖️ Pas de probabilités calculées, de fréquences mesurées ou de rotation historique calibrée. Aucun accès aux pensées des professeurs ni aux futurs examens. Les '+SOURCE_INDEX.length+' liens publics sont une bibliographie, pas une validation statistique. Révise tout le programme.</p>'
+    +'<div class="grid2"><button class="btn" data-act="predicted">🎯 Mission priorités (10)</button>'
+    +'<button class="btn-gold" data-act="predicted-mock">📡 Test Radar original (20)</button></div>'
+    +'<p class="dim" style="color:#f2c14e">'+PREDICTED.length+' exercices originaux de révision avec corrigés; aucun sujet officiel reproduit.</p></section>'
+    +'<section class="card"><h2>🎯 Priorités mta3ek: révision × chapitres faibles</h2>'
     +priorities.map(function(r,i){
-        return '<p style="margin:8px 0"><b>'+(i+1)+'. '+esc(r.chapter)+'</b> — '+radarLabel(r)+' ~'+r.score+'%'
+        return '<p style="margin:8px 0"><b>'+(i+1)+'. '+esc(r.chapter)+'</b> — '+radarLabel(r)
           +(weakKeys[r.subject+"|"+r.chapter]?" · chapitre faible 🎯":"")
-          +'<br><span class="dim">'+esc(r.subjectLabel)+' · El asatdha y7ebbou: '+esc(r.teacherLove)+'</span></p>';
+          +'<br><span class="dim">'+esc(r.subjectLabel)+' · Angle de travail proposé: '+esc(r.teacherLove)+'</span></p>';
       }).join("")+'</section>'
-    +'<section class="card"><h2>🧠 Kifeh yfakkrou el asatdha</h2>'
+    +'<section class="card"><h2>🧠 Teacher Mind — conseils de méthode éditoriaux</h2><p class="dim">Formats de travail proposés, pas une description certaine des choix des professeurs ou du prochain sujet.</p>'
     +TEACHER_MIND.map(function(m){
         var s=subj(m.subject);
         return '<details style="margin:8px 0"><summary style="font-weight:800;cursor:pointer">'+s.icon+' '+esc(s.label)+'</summary>'
-          +'<p>'+esc(m.mindset)+'</p><p><b>Formats favoris:</b> '+esc(m.favouriteFormats.join(" · "))+'</p>'
-          +'<p><b>Correction:</b> '+esc(m.markingHabits.join(" · "))+'</p>'
-          +'<p><b>Difficulté:</b> '+esc(m.difficultyProgression)+'</p></details>';
+          +'<p><b>Formats à travailler:</b> '+esc(m.favouriteFormats.join(" · "))+'</p>'
+          +'<p><b>Conseils de rédaction et correction:</b> '+esc(m.markingHabits.join(" · "))+'</p>'
+          +'<p><b>Parcours conseillé:</b> lecture et rappel du cours, calculs guidés, puis synthèse autonome. Adapte le rythme et fais une pause.</p></details>';
       }).join("")+'</section>'
     +'<section class="card"><h2>📊 Koll el chapitres bel Radar</h2>'
     +RADAR.slice().sort(function(a,b){ return b.score-a.score; }).map(function(r){
-        return '<div class="chapter"><b>'+esc(r.chapter)+'</b> <span class="tag">'+radarLabel(r)+' ~'+r.score+'%</span>'
-          +'<p class="dim" style="margin:4px 0">'+esc(r.subjectLabel)+' · '+esc(r.rotation)+'</p>'
-          +'<div class="bar" style="background:#e3ded2"><i style="width:'+r.score+'%;background:#c9a227"></i></div>'
-          +'<p style="margin:6px 0">🎯 '+esc(r.teacherLove)+'</p></div>';
+        return '<div class="chapter"><b>'+esc(r.chapter)+'</b> <span class="tag">'+radarLabel(r)+'</span>'
+          +'<p class="dim" style="margin:4px 0">'+esc(r.subjectLabel)+' · Conseil éditorial de révision</p>'
+          +'<p style="margin:6px 0">🎯 Angle de travail proposé: '+esc(r.teacherLove)+'</p></div>';
       }).join("")+'</section>';
   app.innerHTML=html;
 }
@@ -431,8 +502,11 @@ function renderTests(){
     return '<option value="'+s.id+'">'+s.icon+' '+esc(s.label)+' ('+n+' ex.)</option>';
   }).join("");
   app.innerHTML='<section class="card navy"><h2>👑 Boss Level — Examen blanc</h2>'
-    +'<p style="opacity:.92;line-height:1.6">20 questions mel koll el mawed, موزعة 7asb el coefficients, 20 دقيقة, note /20 w corrigé kamel fi el aخير. Ma t5afch: el Boss yet3awed.</p>'
+    +'<p style="opacity:.92;line-height:1.6">Boss mixte: 20 questions mel koll el mawed, موزعة 7asb el coefficients, 20 دقيقة, note /20 w corrigé kamel fi el aخير. QCM original de la banque, pas un vrai sujet officiel. Ma t5afch: el Boss yet3awed.</p>'
     +'<button class="btn-gold" data-act="boss">⚔️ Abda el Boss Level</button></section>'
+    +'<section class="card"><h2>⚙️ Technologie — entraînement original 4 h</h2>'
+    +'<p class="dim">Mécanique + électricité, jusqu’à 40 QCM originaux avec corrigés. Créneau de travail de 4 heures, avec pauses conseillées; tu peux terminer plus tôt. Ce n’est ni un vrai sujet officiel, ni une reproduction du dossier technique et des réponses rédigées du bac. Le Boss mixte de 20 min reste séparé.</p>'
+    +'<button class="btn-navy" data-act="technology-mock">▶️ QCM Technologie original · 4 h</button></section>'
     +'<section class="card"><h2>🧪 Tests b wa9t w corrigé kamel</h2>'
     +'<p class="dim">Koll test yetسحب mel banque ('+QUESTIONS.length+' exercice). Fi el aخير: note /20, el jawab el s7i7 w تفسير koll question.</p>'
     +'<div class="grid3">'
@@ -452,22 +526,23 @@ function simulatorHtml(){
   return '<section class="card"><h2>🧮 Simulateur el moyenne w score FG</h2>'
     +'<p class="dim">7ot el notes elli tetwa9a3hom w chouf el moyenne. El hadaf el awel: moyenne ≥ 10.</p>'
     +rows
-    +'<div class="row" style="margin:8px 0"><label for="mark-option">Matière optionnelle <span class="dim">(points fou9 10 yetzedou)</span></label>'
+    +'<div class="row" style="margin:8px 0"><label for="mark-option">Matière optionnelle <span class="dim">(note bornée 0–20; bonus au-dessus de 10, maximum 10 points)</span></label>'
     +'<input id="mark-option" type="number" min="0" max="20" step="0.25" inputmode="decimal" placeholder="/20" style="flex:0 0 96px;text-align:right"></div>'
     +'<div id="simResult" class="feedback ok" style="text-align:center;font-weight:700">3ammar koll el notes bech tchouf el moyenne.</div></section>';
 }
+function boundedMark(value){ var n=Number(value); return Number.isFinite(n)?Math.max(0,Math.min(20,n)):0; }
 function bindSimulator(){
   function calc(){
     var marks={}, filled=0, points=0, totalCoef=0;
     COEFFICIENTS.forEach(function(c){
       totalCoef+=c.coef;
       var el=document.querySelector('[data-mark="'+c.key+'"]');
-      var v=el&&el.value!==""?Math.min(20,Math.max(0,Number(el.value)||0)):null;
+      var v=el&&el.value!==""?boundedMark(el.value):null;
       marks[c.key]=v;
       if(v!==null){ filled++; points+=v*c.coef; }
     });
     var optEl=document.getElementById("mark-option");
-    var bonus=Math.max(0,(Number(optEl&&optEl.value)||0)-10);
+    var bonus=Math.max(0,boundedMark(optEl&&optEl.value)-10);
     var box=document.getElementById("simResult"); if(!box) return;
     if(filled<COEFFICIENTS.length){
       box.innerHTML="3ammar koll el notes ("+filled+"/"+COEFFICIENTS.length+") bech tchouf el moyenne.";
@@ -527,19 +602,64 @@ function renderProgress(){
     +'<button class="btn-navy" data-act="save-settings" style="margin-top:12px">💾 Sajjel</button>'
     +'<p id="settingsMsg" class="dim" role="status"></p>'
     +'<button data-act="reset" style="width:100%;margin-top:6px;color:#c0392b">🗑️ Ebda men jdid (yemsa7 el taqaddom el kol)</button>'
-    +'<p class="dim">El taqaddom mta3ek yetسجل fi telephonek bark (local storage). Ma fama hata compte w hata ma3louma tetb3ath le ay blasa.</p></section>'
+    +'<p class="dim">La progression et le tutorat écrit restent sur cet appareil (local storage), sans compte ni synchronisation. Les liens vers les sujets demandent internet uniquement si tu les ouvres. Le micro est facultatif: selon le navigateur, sa reconnaissance peut utiliser un service en ligne. Le texte reste disponible hors ligne; les voix dépendent des voix installées.</p></section>'
+    +'<section class="card"><h2>🔒 Sauvegarde privée / Private backup</h2>'
+    +'<p class="dim">Le stockage peut être effacé par le navigateur, le mode privé ou un changement de téléphone/fichier. Exporte régulièrement ton JSON et garde-le dans un dossier privé sur ton appareil. Il contient ton prénom, tes réponses, dates et conversations: ne le publie pas, ne le mets pas dans Git et ne le partage pas sur un appareil commun. Ce fichier est lisible, pas chiffré.</p>'
+    +'<p class="dim">Export et import sont locaux uniquement: aucun envoi, compte, synchronisation ni requête externe. Pour restaurer sur un autre appareil, transfère toi-même ce JSON en privé puis ouvre cette même édition de l’Academy. Un import valide remplace la progression actuelle après confirmation; sauvegarde-la avant. Les conversations sont restaurées en texte, sans HTML interactif.</p>'
+    +'<p class="dim" dir="auto">احفظ نسخة JSON في مكان خاص؛ ما تبعثهاش للناس. Keep a private copy; never upload it publicly.</p>'
+    +(storageError?'<p class="feedback no" role="status">'+esc(storageError)+'</p>':'')
+    +'<div class="grid2"><button data-act="export-progress">💾 Exporter mon JSON</button><button data-act="import-progress">📂 Importer un JSON</button></div>'
+    +'<input id="progressFile" type="file" accept="application/json,.json" hidden>'
+    +'<p id="backupMsg" class="dim" role="status"></p></section>'
     +wellbeing();
+  var fileInput=document.getElementById("progressFile");
+  if(fileInput) fileInput.addEventListener("change",function(){
+    var file=fileInput.files&&fileInput.files[0]; if(!file) return;
+    if(file.size>5*1024*1024){ backupMessage("Fichier trop volumineux: maximum 5 Mo. Rien n’a été modifié."); fileInput.value=""; return; }
+    var reader=new FileReader();
+    reader.onload=function(){ importProgress(String(reader.result||"")); fileInput.value=""; };
+    reader.onerror=function(){ backupMessage("Lecture impossible. Rien n’a été modifié."); fileInput.value=""; };
+    reader.readAsText(file);
+  });
+}
+function backupMessage(message){ var el=document.getElementById("backupMsg"); if(el) el.textContent=message; }
+function progressBackup(){
+  return JSON.stringify({format:"prize2pride-progress",version:1,exportedAt:new Date().toISOString(),progress:validateProgress(state)},null,2);
+}
+function exportProgress(){
+  var url="";
+  try{
+    var blob=new Blob([progressBackup()],{type:"application/json"});
+    url=URL.createObjectURL(blob);
+    var link=document.createElement("a"); link.href=url; link.download="prize2pride-progress-private-"+new Date().toISOString().slice(0,10)+".json";
+    document.body.appendChild(link); link.click(); link.remove();
+    backupMessage("JSON préparé localement. Vérifie le téléchargement et garde-le privé; aucune donnée envoyée.");
+    setTimeout(function(){ URL.revokeObjectURL(url); },1000);
+  }catch(e){ if(url) URL.revokeObjectURL(url); backupMessage("Export impossible dans ce navigateur. Essaie un navigateur permettant les téléchargements locaux."); }
+}
+function importProgress(text){
+  var next;
+  try{
+    if(text.length>5*1024*1024) throw new Error("Fichier trop volumineux.");
+    var backup=JSON.parse(text);
+    if(!backup||backup.format!=="prize2pride-progress"||backup.version!==1) throw new Error("Format/version de sauvegarde non reconnu.");
+    next=validateProgress(backup.progress);
+  }catch(e){ backupMessage("JSON invalide ou incompatible. Rien n’a été modifié; utilise une sauvegarde exportée par cette édition."); return false; }
+  if(!confirm("Remplacer toute la progression locale par ce JSON? Exporte d’abord la progression actuelle si tu veux la garder.")){ backupMessage("Import annulé. Rien n’a été modifié."); return false; }
+  stopTimer(); session=null; state=next; save(); view="progress"; render(); renderTeachers();
+  backupMessage(storageError?"JSON restauré dans cette page, mais le stockage reste indisponible: exporte avant de fermer.":"JSON validé et restauré localement. Aucun envoi externe.");
+  return true;
 }
 function startSession(kind,title,questions,timed,seconds){
   if(!questions.length){ alert("Ma fama hata exercice hna tawwa."); return; }
   session={kind:kind,title:title,questions:questions,idx:0,answers:[],timed:!!timed,
-           secondsLeft:seconds||0,answered:false,chosen:null,startedXp:stats().xp};
+           secondsLeft:seconds||0,endsAt:Date.now()+(seconds||0)*1000,answered:false,chosen:null,startedXp:stats().xp};
   view="session"; render(); window.scrollTo(0,0);
   if(session.timed&&session.secondsLeft>0){
     stopTimer();
     timerId=setInterval(function(){
       if(!session){ stopTimer(); return; }
-      session.secondsLeft--;
+      session.secondsLeft=Math.max(0,Math.ceil((session.endsAt-Date.now())/1000));
       var el=document.getElementById("timer");
       if(el) el.textContent=fmtTime(session.secondsLeft);
       if(session.secondsLeft<=0){ finishSession(); }
@@ -562,6 +682,13 @@ function bossQuestions(){
     qs=qs.concat(shuffle(QUESTIONS.filter(function(q){return q.subject===w[0];})).slice(0,w[1]));
   });
   return shuffle(qs).slice(0,20);
+}
+function technologyQuestions(){
+  var qs=[];
+  ["technologie-meca","technologie-elec"].forEach(function(sid){
+    qs=qs.concat(shuffle(QUESTIONS.filter(function(q){return q.subject===sid;})).slice(0,20));
+  });
+  return shuffle(qs);
 }
 function renderSession(){
   if(!session){ go("home"); return; }
@@ -590,7 +717,8 @@ function renderSession(){
   }else if(session.timed){
     html+='<button class="btn" data-act="next" '+(session.chosen===null?"disabled style=opacity:.5":"")+'>'
       +(session.idx+1<session.questions.length?"➡️ Question elli ba3dha":"🏁 Kammel w chouf el note")+'</button>'
-      +'<p class="dim" style="text-align:center">El corrigé el kamel yji fi el aخير, kima el bac belضبط.</p>';
+      +'<p class="dim" style="text-align:center">Corrigé à la fin. QCM original de formation, non officiel; toutes les questions, même sans réponse, comptent dans la note /20.</p>'
+      +'<button data-act="finish" style="width:100%;margin-top:8px">🏁 Terminer maintenant et corriger</button>';
   }
   html+='<button data-act="quit" style="width:100%;margin-top:10px">✕ A7bes hna</button></section>';
   app.innerHTML=html;
@@ -621,22 +749,39 @@ function nextQuestion(){
 function finishSession(){
   stopTimer();
   if(!session){ go("home"); return; }
+  if(session.timed&&session.answers[session.idx]===undefined&&session.chosen!==null){
+    var current=session.questions[session.idx];
+    session.answers[session.idx]=session.chosen;
+    record(current,session.chosen===current.answer);
+  }
   // Any timed questions never reached count as unanswered in the correction.
   view="result"; render(); window.scrollTo(0,0);
 }
 function renderResult(){
   if(!session){ go("home"); return; }
-  var total=session.questions.length, correct=0;
-  session.questions.forEach(function(q,i){ if(session.answers[i]===q.answer) correct++; });
-  var note=Math.round(correct/total*20*4)/4;
+  var total=session.questions.length, correct=0, unanswered=0, breakdown={};
+  session.questions.forEach(function(q,i){
+    var answer=session.answers[i], blank=answer===undefined||answer===null, key=q.subject+"|"+q.chapter;
+    if(answer===q.answer) correct++; if(blank) unanswered++;
+    var row=breakdown[key]||(breakdown[key]={subject:q.subject,chapter:q.chapter,total:0,correct:0,unanswered:0});
+    row.total++; if(answer===q.answer) row.correct++; if(blank) row.unanswered++;
+  });
+  var note=total?Math.round(correct/total*20*4)/4:0;
   var xpEarned=stats().xp-session.startedXp;
   var html='<section class="card" style="text-align:center"><h2>'
     +(correct===total?"Kollhom s7a7! Enti نجمة ⭐":"Kammalt el mission! 🎉")+'</h2>'
     +'<p class="big">'+correct+' / '+total+' s7a7</p>'
-    +(session.timed?'<p class="big" style="color:#b8860b">Note: '+note+'/20</p>':"")
+    +'<p class="big" style="color:#b8860b">Note: '+note+'/20</p>'
+    +'<p class="dim">Dénominateur: toutes les '+total+' questions, y compris '+unanswered+' sans réponse (0 point). '+(total-correct-unanswered)+' incorrectes. Note de cette session uniquement, pas une moyenne officielle du bac.</p>'
     +'<p class="dim">+'+xpEarned+' XP · koll ghalta tawwa terja3lek fi mission ghodwa hatta tet9anha.</p>'
     +'<div class="grid2"><button class="btn" data-act="daily">🎯 Mission okhra</button>'
     +'<button class="btn-navy" data-act="home">🏠 El dar</button></div></section>'
+    +'<section class="card"><h2>📊 Bilan par chapitre / Chapter breakdown</h2>'
+    +Object.keys(breakdown).map(function(key){
+      var row=breakdown[key], chapterNote=Math.round(row.correct/row.total*20*4)/4;
+      return '<div class="chapter"><b>'+esc(subj(row.subject).short)+' / '+esc(row.chapter)+'</b>'
+        +'<p>'+row.correct+'/'+row.total+' correctes · '+(row.total-row.correct-row.unanswered)+' incorrectes · '+row.unanswered+' sans réponse · '+chapterNote+'/20</p></div>';
+    }).join("")+'</section>'
     +'<section class="card"><h2>📝 El corrigé el kamel</h2>';
   session.questions.forEach(function(q,i){
     var chosen=session.answers[i], ok=chosen===q.answer;
@@ -678,8 +823,8 @@ app.addEventListener("click",function(e){
   else if(a==="tests") go("tests");
   else if(a==="knowledge") go("knowledge");
   else if(a==="radar") go("radar");
-  else if(a==="predicted") startSession("test","🎯 Mission prédiction prof — estimations honnêtes",predictedQuestions(10),true,10*60);
-  else if(a==="predicted-mock") startSession("test","📡 Examen blanc prédiction prof (original)",shuffle(PREDICTED).slice(0,20),true,20*60);
+  else if(a==="predicted") startSession("test","🎯 Mission priorités Radar — QCM original",predictedQuestions(10),true,10*60);
+  else if(a==="predicted-mock") startSession("test","📡 Test Radar — QCM original, non officiel",shuffle(PREDICTED).slice(0,20),true,20*60);
   else if(a==="daily") startSession("daily","Mission el youm 🎯",dailyQuestions(),false,0);
   else if(a==="mistakes"){
     if(!st.mistakes.length){ alert("Ma 3andek hata ghalta testanna — bravo! 🎉 A3mel mission jdida."); return; }
@@ -689,7 +834,8 @@ app.addEventListener("click",function(e){
     var hard=QUESTIONS.filter(function(q){return q.difficulty===3;});
     startSession("bonus","Question bonus surprise 🎁",shuffle(hard).slice(0,1),false,0);
   }
-  else if(a==="boss") startSession("boss","Boss Level — Examen blanc 👑",bossQuestions(),true,20*60);
+  else if(a==="boss") startSession("boss","Boss mixte original — 20 min 👑",bossQuestions(),true,20*60);
+  else if(a==="technology-mock") startSession("technology-mock","Technologie — QCM original non officiel · 4 h",technologyQuestions(),true,4*60*60);
   else if(a==="practice-subject"){
     var pool2=QUESTIONS.filter(function(q){return q.subject===currentSubject;});
     startSession("subject","Entraînement — "+subj(currentSubject).short,shuffle(pool2).slice(0,10),false,0);
@@ -705,14 +851,17 @@ app.addEventListener("click",function(e){
     startSession("test","Test — "+subj(sid).label+" 🧪",shuffle(pool4).slice(0,20),true,20*60);
   }
   else if(a==="next") nextQuestion();
+  else if(a==="finish") finishSession();
   else if(a==="quit"){ stopTimer(); session=null; go("home"); }
+  else if(a==="export-progress") exportProgress();
+  else if(a==="import-progress"){ var fileInput=document.getElementById("progressFile"); if(fileInput) fileInput.click(); }
   else if(a==="save-settings"){
     var nameEl=document.getElementById("studentName"), goalEl=document.getElementById("dailyGoal");
     state.name=(nameEl?nameEl.value:"").trim().slice(0,40);
     state.goal=Math.min(200,Math.max(5,Number(goalEl&&goalEl.value)||20));
     save();
     var msg=document.getElementById("settingsMsg");
-    if(msg) msg.textContent="✅ Tsajjel! Prizer w Prizie ynadiwek b esmek tawwa.";
+    if(msg) msg.textContent=storageError||"✅ Tsajjel! Prizer w Prizie ynadiwek b esmek tawwa.";
   }
   else if(a==="reset"){
     if(confirm("Metأكدة? El taqaddom el kol (exercices, XP, badges, محادثات) yetمسح w tebda men jdid.")){
@@ -754,16 +903,16 @@ var T={
   ar:{title:"Prizer & Prizie — Astra 7.5",sub:"أساتذتك في Prize2Pride · عربي · Français · English",
     both:"الزوز مع بعضهم",placeholder:"اكتب سؤالك… أي مادة، أي درس، أي تمرين",send:"ابعث",mic:"🎙️ احكي",
     listening:"نسمع فيك… احكي توا 🎙️",voiceOn:"🔊 الصوت",voiceOff:"🔇 الصوت",convo:"🗣️ محادثة بالمايك",
-    chips:["علّمني درس صعيب بمثال من الحياة","درّبني بسؤال من أضعف فصل عندي","علّمني من امتحان قديم","شنوّة خطتي اليوم؟","شنوّة يحبّوا الأساتذة يقترحوا؟ 📡","تحدّي ممتع 🎮","قولي نكتة 😄"],
+    chips:["علّمني درس صعيب بمثال من الحياة","درّبني بسؤال من أضعف فصل عندي","علّمني من امتحان قديم","شنوّة خطتي اليوم؟","شنوّة أولويات المراجعة؟ Radar 📡","تحدّي ممتع 🎮","قولي نكتة 😄"],
     greet:function(n,st){return "أهلا "+(n||"بطلتي")+"! احنا Prizer و Prizie، أساتذتك. عندي في يدي "+QUESTIONS.length+" تمرين بالتصحيح، "+Object.keys(COURSES).length+" درس، "+ficheCount()+" fiche معرفة، Exam Radar، والتيستات والامتحانات القديمة. اليوم عملت "+st.today+" من "+state.goal+" تمرين"+(st.mistakes.length?"، وعندك "+st.mistakes.length+" غلطة نعاودوها مع بعضنا":"")+". اسألني بالمايك ولا اكتب، على أي حاجة في الباك!";},
     planTitle:"📋 خطتك اليوم",quizTitle:"سؤال التمرين",another:"سؤال آخر",teachMore:"فسّرلي الدرس",
     micNo:"المايك ما يخدمش في المتصفح هذا. جرّب Chrome، ولا اكتب سؤالك هنا — أنا معاك في الحالتين.",
     notFound:"سؤال باهي! ما لقيتش الدرس هذا بالضبط في البيانات اللي عندي. جرّب تسمّي المادة والفصل، مثال: «علّمني اللوغاريتم» ولا «درّبني فيزياء»، ولا اختار من الأزرار اللي تحت.",
     wardrobe:"👗 خزانة الملابس (صور جاهزة في الملف)",locked:"مقفلة — كمّل: ",notIncluded:"الصورة هذي ما هيش في الملف هذا"},
   fr:{title:"Prizer & Prizie — Astra 7.5",sub:"Tes professeurs Prize2Pride · عربي · Français · English",
-    both:"Les deux ensemble",placeholder:"Écris ta question… toute matière, tout cours",send:"Envoyer",mic:"🎙️ Parler",
+    both:"Les deux ensemble",placeholder:"Écris ta question… toute matière، tout cours",send:"Envoyer",mic:"🎙️ Parler",
     listening:"On t'écoute… parle maintenant 🎙️",voiceOn:"🔊 Voix",voiceOff:"🔇 Voix",convo:"🗣️ Conversation micro",
-    chips:["Explique-moi un cours difficile","Entraîne-moi sur mon chapitre faible","Apprends-moi un ancien examen","Quel est mon plan aujourd'hui ?","Que proposent les professeurs ? 📡","Défi fun 🎮","Raconte-moi une blague 😄"],
+    chips:["Explique-moi un cours difficile","Entraîne-moi sur mon chapitre faible","Apprends-moi un ancien examen","Quel est mon plan aujourd'hui ?","Quelles priorités de révision ? Radar 📡","Défi fun 🎮","Raconte-moi une blague 😄"],
     greet:function(n,st){return "Bonjour "+(n||"championne")+" ! Nous sommes Prizer et Prizie, tes professeurs. J'ai avec moi "+QUESTIONS.length+" exercices corrigés, "+Object.keys(COURSES).length+" cours, "+ficheCount()+" fiches de connaissances, l\\'Exam Radar, les tests et les anciens examens. Aujourd'hui : "+st.today+"/"+state.goal+" exercices"+(st.mistakes.length?", et "+st.mistakes.length+" erreurs à refaire ensemble":"")+". Parle au micro ou écris, demande-moi tout sur le bac !";},
     planTitle:"📋 Ton plan aujourd'hui",quizTitle:"Question d'entraînement",another:"Autre question",teachMore:"Explique le cours",
     micNo:"Le micro ne marche pas dans ce navigateur. Essaie Chrome, ou écris ta question ici — je suis avec toi dans les deux cas.",
@@ -772,8 +921,8 @@ var T={
   en:{title:"Prizer & Prizie — Astra 7.5",sub:"Your Prize2Pride teachers · عربي · Français · English",
     both:"Both together",placeholder:"Ask anything… any subject, lesson, exercise",send:"Send",mic:"🎙️ Speak",
     listening:"Listening… speak now 🎙️",voiceOn:"🔊 Voice",voiceOff:"🔇 Voice",convo:"🗣️ Mic conversation",
-    chips:["Teach me a hard lesson","Train me on my weakest chapter","Teach me from an old exam","What is my plan today?","What do teachers love to propose? 📡","Fun challenge 🎮","Tell me a joke 😄"],
-    greet:function(n,st){return "Hello "+(n||"champion")+"! We are Prizer and Prizie, your teachers. I carry "+QUESTIONS.length+" corrected exercises, "+Object.keys(COURSES).length+" lessons, "+ficheCount()+" knowledge fiches, the Exam Radar, the tests and the old exams. Today: "+st.today+"/"+state.goal+" exercises"+(st.mistakes.length?", with "+st.mistakes.length+" mistakes to redo together":"")+". Speak into the mic or type — ask me anything about the bac!";},
+    chips:["Teach me a hard lesson","Train me on my weakest chapter","Teach me from an old exam","What is my plan today?","What are my revision priorities? Radar 📡","Fun challenge 🎮","Tell me a joke 😄"],
+    greet:function(n,st){return "Hello "+(n||"champion")+"! We are Prizer and Prizie, your teachers. I carry "+QUESTIONS.length+" corrected exercises, "+Object.keys(COURSES).length+" authored courses (worked examples are separate), "+ficheCount()+" knowledge fiches, the Exam Radar, the tests and the old exams. Today: "+st.today+"/"+state.goal+" exercises"+(st.mistakes.length?", with "+st.mistakes.length+" mistakes to redo together":"")+". Speak into the mic or type — ask me anything about the bac!";},
     planTitle:"📋 Your plan today",quizTitle:"Training question",another:"Another question",teachMore:"Explain the lesson",
     micNo:"The mic does not work in this browser. Try Chrome, or type your question here — I am with you either way.",
     notFound:"Good question! I could not find that exact lesson in my data. Name the subject and chapter, for example “teach me logarithms” or “train me in physics”, or tap a button below.",
@@ -820,6 +969,7 @@ function renderTeachers(){
     +'<button id="voiceToggle">'+(state.voice?tt.voiceOn:tt.voiceOff)+'</button>'
     +'<button id="convoToggle" class="'+(convoMode?"on":"")+'">'+tt.convo+'</button>'
     +'</div>'
+    +'<p class="dim" dir="auto" style="margin:8px 12px 0">'+(state.lang==="ar"?'الكتابة تخدم بلا إنترنت. المايك اختياري وقد يحتاج خدمة أونلاين حسب المتصفح؛ الصوت حسب الأصوات الموجودة.':state.lang==="fr"?'Texte disponible hors ligne. Micro facultatif: il peut utiliser un service en ligne selon le navigateur; voix selon les voix installées.':'Text works offline. Optional microphone recognition may use an online browser service; speech depends on installed voices.')+'</p>'
     +'<div class="wardrobe"><label>'+tt.wardrobe+'</label><div class="row">'
     +'<select id="wardrobePrizer" aria-label="Prizer outfit">'+wardrobeOptions("prizer")+'</select>'
     +'<select id="wardrobePrizie" aria-label="Prizie outfit">'+wardrobeOptions("prizie")+'</select>'
@@ -903,7 +1053,7 @@ function speak(text,who){
   if(!state.voice||!window.speechSynthesis) { maybeListenAgain(); return; }
   try{
     speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(text.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,""));
+    var u=new SpeechSynthesisUtterance(text.replace(/[\\u{1F300}-\\u{1FAFF}\\u2600-\\u27BF]/gu,""));
     u.lang=state.lang==="ar"?"ar-TN":state.lang==="fr"?"fr-FR":"en-US";
     var voices=speechSynthesis.getVoices()||[];
     var female=/female|woman|zira|samantha|amelie|amélie|hortense|aicha|salma|mariam|google.*(français|english us|العربية)/i;
@@ -1132,17 +1282,17 @@ function askTeacher(text){
     }).slice(0,3);
     var whoR=state.teacher==="prizie"?"prizie":"prizer";
     var msgR=(state.lang==="ar"
-      ?"الأساتذة يحبّوا الفخاخ والأسئلة اللي شفتها في المواضيع المنشورة. أولوياتك توا (تقديرات، موش ضمانات): "
+      ?"هذي أولويات مراجعة تحريرية، موش احتمالات محسوبة ولا قراءة لأفكار الأساتذة. راجع البرنامج الكل: "
       :state.lang==="fr"
-      ?"Les professeurs adorent les pièges et formats vus dans les sujets publics. Tes priorités (estimations, pas des garanties) : "
-      :"Teachers love the traps and formats seen in public papers. Your priorities (estimates, not guarantees): ")
-      +prio.map(function(r){ return r.chapter+" ("+radarLabel(r)+" ~"+r.score+"%)"; }).join(" · ")
-      +(state.lang==="ar"?". ندرّبك توا بسؤال prédiction prof أصلي من الأوّل فيهم:"
-        :state.lang==="fr"?". Je t\'entraîne maintenant avec une question prédiction prof originale sur le premier :"
-        :". Now a teacher-prediction original question on the first one:");
+      ?"Voici des conseils éditoriaux de révision, pas des probabilités ni une lecture des pensées des professeurs. Révise tout le programme : "
+      :"These are editorial revision priorities, not probabilities or certainty about teachers. Study the whole syllabus: ")
+      +prio.map(function(r){ return r.chapter+" ("+radarLabel(r)+")"; }).join(" · ")
+      +(state.lang==="ar"?". ندرّبك بسؤال أصلي من البنك:"
+        :state.lang==="fr"?". Entraînons-nous avec une question originale de la banque :"
+        :". Let us practise an original question from the bank:");
     pushMsg(whoR,msgR); speak(msgR,whoR);
     setTimeout(function(){
-      var pool=PREDICTED.filter(function(q){ return q.subject===prio[0].subject&&q.chapter===prio[0].chapter; });
+      var pool=prio.length?PREDICTED.filter(function(q){ return q.subject===prio[0].subject&&q.chapter===prio[0].chapter; }):[];
       if(pool.length){ pendingQuiz=shuffle(pool)[0];
         pushMsg(whoR,state.lang==="ar"?"يالله، سؤال التحدّي:":state.lang==="fr"?"Allez, question défi :":"Here is your challenge question:",quizHtml(pendingQuiz));
       } else giveQuiz(null);
@@ -1212,7 +1362,7 @@ function askTeacher(text){
     pushMsg(whoQ,introQ,htmlQ); speak(introQ+" "+fq.example,whoQ);
     return;
   }
-  if(/سلام|اهلا|أهلا|bonjour|salut|hello|hi\b/.test(n)){
+  if(/سلام|اهلا|أهلا|bonjour|salut|hello|hi\\b/.test(n)){
     var greet=t().greet(state.name,stats());
     var whoG=state.teacher==="prizie"?"prizie":"prizer";
     pushMsg(whoG,greet); speak(greet,whoG);

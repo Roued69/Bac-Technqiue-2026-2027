@@ -1,0 +1,10 @@
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+const assets=readdirSync('dist/assets').filter(f=>/\.(js|css|webp|png|woff2?)$/.test(f)).map(f=>'/assets/'+f);
+const version=createHash('sha256').update(assets.join('|')).digest('hex').slice(0,12);
+const paths=['/','/manifest.webmanifest','/icon.png',...assets];
+let sw=readFileSync('client/public/sw.js','utf8');
+sw=sw.replace(/const CACHE = .*?;/,`const CACHE = 'prize2pride-${version}';`);
+sw=sw.replace("['/', '/manifest.webmanifest', '/icon.png']",JSON.stringify(paths));
+writeFileSync('dist/sw.js',sw);
+console.log(`Service worker precaches ${paths.length} public study assets; API/founder excluded.`);

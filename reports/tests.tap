@@ -1,0 +1,554 @@
+
+> test
+> tsx --test tests/*.test.ts
+
+TAP version 13
+# Subtest: local state persists across instances, independent of a server/account
+ok 1 - local state persists across instances, independent of a server/account
+  ---
+  duration_ms: 7.67404
+  type: 'test'
+  ...
+# Subtest: chapter toggles do not duplicate and false removes the marker
+ok 2 - chapter toggles do not duplicate and false removes the marker
+  ---
+  duration_ms: 1.880208
+  type: 'test'
+  ...
+# Subtest: invalid input rejects without changing local state
+ok 3 - invalid input rejects without changing local state
+  ---
+  duration_ms: 2.583471
+  type: 'test'
+  ...
+# Subtest: quota failure is explicit and the new progress is still exportable in memory
+ok 4 - quota failure is explicit and the new progress is still exportable in memory
+  ---
+  duration_ms: 0.994016
+  type: 'test'
+  ...
+# Subtest: unavailable browser storage has an explicit volatile-state warning
+ok 5 - unavailable browser storage has an explicit volatile-state warning
+  ---
+  duration_ms: 0.824611
+  type: 'test'
+  ...
+# Subtest: corrupt persisted data is neither silently discarded nor overwritten
+ok 6 - corrupt persisted data is neither silently discarded nor overwritten
+  ---
+  duration_ms: 0.520434
+  type: 'test'
+  ...
+# Subtest: attempt cap refuses the new attempt, never evicts old progress
+ok 7 - attempt cap refuses the new attempt, never evicts old progress
+  ---
+  duration_ms: 238.13217
+  type: 'test'
+  ...
+# Subtest: backup import validates before replacing state, export/import round-trips
+ok 8 - backup import validates before replacing state, export/import round-trips
+  ---
+  duration_ms: 1.433154
+  type: 'test'
+  ...
+# Subtest: history is local, capped with a notice, and clear/reset preserve settings
+ok 9 - history is local, capped with a notice, and clear/reset preserve settings
+  ---
+  duration_ms: 95.986381
+  type: 'test'
+  ...
+# Subtest: embedded exercises use real four-choice bank items for every subject
+ok 10 - embedded exercises use real four-choice bank items for every subject
+  ---
+  duration_ms: 51.354487
+  type: 'test'
+  ...
+# Subtest: embedded exercise reports unavailable chapters honestly
+ok 11 - embedded exercise reports unavailable chapters honestly
+  ---
+  duration_ms: 0.501128
+  type: 'test'
+  ...
+# Subtest: simple explanations retrieve real course, analogy, rule, trap and mini-check
+ok 12 - simple explanations retrieve real course, analogy, rule, trap and mini-check
+  ---
+  duration_ms: 0.818178
+  type: 'test'
+  ...
+# Subtest: Socratic first turn asks a question and does not show quiz correction
+ok 13 - Socratic first turn asks a question and does not show quiz correction
+  ---
+  duration_ms: 18.069006
+  type: 'test'
+  ...
+# Subtest: hint/unrelated messages retain pending quiz without revealing answer
+ok 14 - hint/unrelated messages retain pending quiz without revealing answer
+  ---
+  duration_ms: 361.408005
+  type: 'test'
+  ...
+# Subtest: pending exact answer is corrected after an attempt, without a new quiz
+ok 15 - pending exact answer is corrected after an attempt, without a new quiz
+  ---
+  duration_ms: 75.533308
+  type: 'test'
+  ...
+# Subtest: pending letter is graded against bank choice order, wrong attempts are gentle
+ok 16 - pending letter is graded against bank choice order, wrong attempts are gentle
+  ---
+  duration_ms: 243.488129
+  type: 'test'
+  ...
+# Subtest: old-paper claims remain original practice, with no fabricated official source
+ok 17 - old-paper claims remain original practice, with no fabricated official source
+  ---
+  duration_ms: 14.416432
+  type: 'test'
+  ...
+# Subtest: Arabic/English embedded replies retain professional question-first guidance
+ok 18 - Arabic/English embedded replies retain professional question-first guidance
+  ---
+  duration_ms: 33.093298
+  type: 'test'
+  ...
+# Subtest: hosted service has no implicit key and pending quiz never calls external API
+ok 19 - hosted service has no implicit key and pending quiz never calls external API
+  ---
+  duration_ms: 93.580274
+  type: 'test'
+  ...
+# Subtest: hosted provider request is bounded and secrets/name are absent from prompt
+ok 20 - hosted provider request is bounded and secrets/name are absent from prompt
+  ---
+  duration_ms: 68.121639
+  type: 'test'
+  ...
+# Subtest: timeout and malformed hosted JSON gracefully fall back
+ok 21 - timeout and malformed hosted JSON gracefully fall back
+  ---
+  duration_ms: 83.952195
+  type: 'test'
+  ...
+# Subtest: server public routes need no student auth and never offer fake sync
+ok 22 - server public routes need no student auth and never offer fake sync
+  ---
+  duration_ms: 87.480477
+  type: 'test'
+  ...
+# Subtest: server rejects invalid, oversized and malformed inputs with clean errors
+ok 23 - server rejects invalid, oversized and malformed inputs with clean errors
+  ---
+  duration_ms: 30.625602
+  type: 'test'
+  ...
+# Subtest: server rate limit bounds public chat
+ok 24 - server rate limit bounds public chat
+  ---
+  duration_ms: 51.762902
+  type: 'test'
+  ...
+# Subtest: founder report and CSV require server token, reject query tokens, exclude secrets
+ok 25 - founder report and CSV require server token, reject query tokens, exclude secrets
+  ---
+  duration_ms: 44.844533
+  type: 'test'
+  ...
+# Subtest: unconfigured founder access fails closed and helmet remains iframe compatible
+ok 26 - unconfigured founder access fails closed and helmet remains iframe compatible
+  ---
+  duration_ms: 10.136287
+  type: 'test'
+  ...
+# Subtest: founder JS is syntactically valid and imports/rendering avoid innerHTML
+ok 27 - founder JS is syntactically valid and imports/rendering avoid innerHTML
+  ---
+  duration_ms: 0.973479
+  type: 'test'
+  ...
+# Subtest: typed API works offline in isolated browser storage, network failure falls back
+ok 28 - typed API works offline in isolated browser storage, network failure falls back
+  ---
+  duration_ms: 36.077752
+  type: 'test'
+  ...
+# Subtest: chat contract bounds retrieved inputs and supports teachers' existing context
+ok 29 - chat contract bounds retrieved inputs and supports teachers' existing context
+  ---
+  duration_ms: 0.633347
+  type: 'test'
+  ...
+# Subtest: 6,048 quantitative additions + 24 individually authored language/philosophy questions
+ok 30 - 6,048 quantitative additions + 24 individually authored language/philosophy questions
+  ---
+  duration_ms: 5.485487
+  type: 'test'
+  ...
+# Subtest: every new question has unique content, four meaningful distinct choices and complete pedagogy
+ok 31 - every new question has unique content, four meaningful distinct choices and complete pedagogy
+  ---
+  duration_ms: 966.518345
+  type: 'test'
+  ...
+# Subtest: technologie-meca/clearance: direct and inverse numerical keys independently audited
+ok 32 - technologie-meca/clearance: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 6.37062
+  type: 'test'
+  ...
+# Subtest: technologie-meca/screw-travel: direct and inverse numerical keys independently audited
+ok 33 - technologie-meca/screw-travel: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 3.949826
+  type: 'test'
+  ...
+# Subtest: technologie-meca/torsion-solid: direct and inverse numerical keys independently audited
+ok 34 - technologie-meca/torsion-solid: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 4.086181
+  type: 'test'
+  ...
+# Subtest: technologie-meca/beam-central: direct and inverse numerical keys independently audited
+ok 35 - technologie-meca/beam-central: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 3.625398
+  type: 'test'
+  ...
+# Subtest: technologie-meca/turning-speed: direct and inverse numerical keys independently audited
+ok 36 - technologie-meca/turning-speed: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 3.827387
+  type: 'test'
+  ...
+# Subtest: technologie-meca/brake-energy: direct and inverse numerical keys independently audited
+ok 37 - technologie-meca/brake-energy: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 3.640036
+  type: 'test'
+  ...
+# Subtest: technologie-elec/counter-divider: direct and inverse numerical keys independently audited
+ok 38 - technologie-elec/counter-divider: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 3.938322
+  type: 'test'
+  ...
+# Subtest: technologie-elec/pic-timer: direct and inverse numerical keys independently audited
+ok 39 - technologie-elec/pic-timer: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 4.503073
+  type: 'test'
+  ...
+# Subtest: technologie-elec/ali-noninverting: direct and inverse numerical keys independently audited
+ok 40 - technologie-elec/ali-noninverting: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 3.6104
+  type: 'test'
+  ...
+# Subtest: technologie-elec/dc-motor: direct and inverse numerical keys independently audited
+ok 41 - technologie-elec/dc-motor: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 3.462163
+  type: 'test'
+  ...
+# Subtest: technologie-elec/chopper-duty: direct and inverse numerical keys independently audited
+ok 42 - technologie-elec/chopper-duty: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 3.245396
+  type: 'test'
+  ...
+# Subtest: technologie-elec/three-phase-power: direct and inverse numerical keys independently audited
+ok 43 - technologie-elec/three-phase-power: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 3.632997
+  type: 'test'
+  ...
+# Subtest: maths/affine-inverse: direct and inverse numerical keys independently audited
+ok 44 - maths/affine-inverse: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 3.15463
+  type: 'test'
+  ...
+# Subtest: maths/integral-linear: direct and inverse numerical keys independently audited
+ok 45 - maths/integral-linear: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 4.12568
+  type: 'test'
+  ...
+# Subtest: maths/log-product: direct and inverse numerical keys independently audited
+ok 46 - maths/log-product: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 3.157412
+  type: 'test'
+  ...
+# Subtest: maths/exponential-growth: direct and inverse numerical keys independently audited
+ok 47 - maths/exponential-growth: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 3.405711
+  type: 'test'
+  ...
+# Subtest: maths/conditional-probability: direct and inverse numerical keys independently audited
+ok 48 - maths/conditional-probability: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 3.019589
+  type: 'test'
+  ...
+# Subtest: maths/arithmetic-sequence: direct and inverse numerical keys independently audited
+ok 49 - maths/arithmetic-sequence: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 3.264926
+  type: 'test'
+  ...
+# Subtest: physique/rc-constant: direct and inverse numerical keys independently audited
+ok 50 - physique/rc-constant: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 2.830072
+  type: 'test'
+  ...
+# Subtest: physique/rl-constant: direct and inverse numerical keys independently audited
+ok 51 - physique/rl-constant: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 2.815146
+  type: 'test'
+  ...
+# Subtest: physique/lc-period: direct and inverse numerical keys independently audited
+ok 52 - physique/lc-period: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 2.833206
+  type: 'test'
+  ...
+# Subtest: physique/resonance-frequency: direct and inverse numerical keys independently audited
+ok 53 - physique/resonance-frequency: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 2.883882
+  type: 'test'
+  ...
+# Subtest: physique/filter-decibels: direct and inverse numerical keys independently audited
+ok 54 - physique/filter-decibels: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 2.860621
+  type: 'test'
+  ...
+# Subtest: physique/spring-period: direct and inverse numerical keys independently audited
+ok 55 - physique/spring-period: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 2.722812
+  type: 'test'
+  ...
+# Subtest: physique/wave-wavelength: direct and inverse numerical keys independently audited
+ok 56 - physique/wave-wavelength: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 2.723174
+  type: 'test'
+  ...
+# Subtest: chimie/equilibrium-extent: direct and inverse numerical keys independently audited
+ok 57 - chimie/equilibrium-extent: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 2.751729
+  type: 'test'
+  ...
+# Subtest: chimie/mass-action: direct and inverse numerical keys independently audited
+ok 58 - chimie/mass-action: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 2.75396
+  type: 'test'
+  ...
+# Subtest: chimie/buffer-ph: direct and inverse numerical keys independently audited
+ok 59 - chimie/buffer-ph: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 2.840451
+  type: 'test'
+  ...
+# Subtest: chimie/strong-acid-ph: direct and inverse numerical keys independently audited
+ok 60 - chimie/strong-acid-ph: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 3.128095
+  type: 'test'
+  ...
+# Subtest: chimie/acid-titration: direct and inverse numerical keys independently audited
+ok 61 - chimie/acid-titration: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 3.092533
+  type: 'test'
+  ...
+# Subtest: chimie/cell-emf: direct and inverse numerical keys independently audited
+ok 62 - chimie/cell-emf: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 2.785099
+  type: 'test'
+  ...
+# Subtest: chimie/electrolysis-charge: direct and inverse numerical keys independently audited
+ok 63 - chimie/electrolysis-charge: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 2.828472
+  type: 'test'
+  ...
+# Subtest: informatique/division-remainder: direct and inverse numerical keys independently audited
+ok 64 - informatique/division-remainder: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 3.206291
+  type: 'test'
+  ...
+# Subtest: informatique/loop-sum: direct and inverse numerical keys independently audited
+ok 65 - informatique/loop-sum: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 3.194524
+  type: 'test'
+  ...
+# Subtest: informatique/array-sum: direct and inverse numerical keys independently audited
+ok 66 - informatique/array-sum: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 3.418019
+  type: 'test'
+  ...
+# Subtest: informatique/string-length: direct and inverse numerical keys independently audited
+ok 67 - informatique/string-length: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 3.144186
+  type: 'test'
+  ...
+# Subtest: informatique/function-affine: direct and inverse numerical keys independently audited
+ok 68 - informatique/function-affine: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 2.946579
+  type: 'test'
+  ...
+# Subtest: informatique/record-file-size: direct and inverse numerical keys independently audited
+ok 69 - informatique/record-file-size: direct and inverse numerical keys independently audited
+  ---
+  duration_ms: 4.474412
+  type: 'test'
+  ...
+# Subtest: formula auditors detect a corrupted key, corrupted metadata, missing data and unsupported relation
+ok 70 - formula auditors detect a corrupted key, corrupted metadata, missing data and unsupported relation
+  ---
+  duration_ms: 0.882828
+  type: 'test'
+  ...
+# Subtest: numerical units and physical/template applicability conditions are respected
+ok 71 - numerical units and physical/template applicability conditions are respected
+  ---
+  duration_ms: 10.974535
+  type: 'test'
+  ...
+# Subtest: generation is pure and IDs depend on content/parameters, never array positions
+ok 72 - generation is pure and IDs depend on content/parameters, never array positions
+  ---
+  duration_ms: 189.788845
+  type: 'test'
+  ...
+# Subtest: variant labels are not counted as meaningful differences, real parameters are retained
+ok 73 - variant labels are not counted as meaningful differences, real parameters are retained
+  ---
+  duration_ms: 0.279627
+  type: 'test'
+  ...
+# Subtest: validated bank preserves first valid IDs, legacy content and honest quality accounting
+ok 74 - validated bank preserves first valid IDs, legacy content and honest quality accounting
+  ---
+  duration_ms: 417.484488
+  type: 'test'
+  ...
+# Subtest: structural gate rejects invalid answer index, repeated choices and artificial padding
+ok 75 - structural gate rejects invalid answer index, repeated choices and artificial padding
+  ---
+  duration_ms: 0.33498
+  type: 'test'
+  ...
+# Subtest: 74 actual courses compose three honest paths each with three unique difficulty-selected examples
+ok 76 - 74 actual courses compose three honest paths each with three unique difficulty-selected examples
+  ---
+  duration_ms: 44.55753
+  type: 'test'
+  ...
+# Subtest: complete validation has no invalid retained records, no hidden new defects and six target subjects
+ok 77 - complete validation has no invalid retained records, no hidden new defects and six target subjects
+  ---
+  duration_ms: 1290.434432
+  type: 'test'
+  ...
+# Subtest: unanswered questions count in /20 denominator
+ok 78 - unanswered questions count in /20 denominator
+  ---
+  duration_ms: 1.063482
+  type: 'test'
+  ...
+# Subtest: coefficient total is 16 and FG follows official 2026 formula
+ok 79 - coefficient total is 16 and FG follows official 2026 formula
+  ---
+  duration_ms: 2.096686
+  type: 'test'
+  ...
+# Subtest: marks cannot escape allowed bounds or propagate NaN
+ok 80 - marks cannot escape allowed bounds or propagate NaN
+  ---
+  duration_ms: 0.2696
+  type: 'test'
+  ...
+# Subtest: standalone preserves the HTML builder and embeds syntactically valid JS without external resources
+ok 81 - standalone preserves the HTML builder and embeds syntactically valid JS without external resources
+  ---
+  duration_ms: 11.176335
+  type: 'test'
+  ...
+# Subtest: authored courses use Object.keys(COURSES), never worked examples or study paths
+ok 82 - authored courses use Object.keys(COURSES), never worked examples or study paths
+  ---
+  duration_ms: 9.665946
+  type: 'test'
+  ...
+# Subtest: Radar, fiches and trilingual teacher replies display editorial priorities without score percentages or mind certainty
+ok 83 - Radar, fiches and trilingual teacher replies display editorial priorities without score percentages or mind certainty
+  ---
+  duration_ms: 13.412084
+  type: 'test'
+  ...
+# Subtest: session /20 and chapter breakdown count every question, including unanswered questions
+ok 84 - session /20 and chapter breakdown count every question, including unanswered questions
+  ---
+  duration_ms: 4.476726
+  type: 'test'
+  ...
+# Subtest: finishing a timed session saves the current selected answer once
+ok 85 - finishing a timed session saves the current selected answer once
+  ---
+  duration_ms: 3.242755
+  type: 'test'
+  ...
+# Subtest: simulator clamps all marks and option to 0–20 and keeps FG = 4MG + 1.5TE + 1.5M + SP + F + Ang
+ok 86 - simulator clamps all marks and option to 0–20 and keeps FG = 4MG + 1.5TE + 1.5M + SP + F + Ang
+  ---
+  duration_ms: 4.249539
+  type: 'test'
+  ...
+# Subtest: storage failures warn visibly and learning stays usable
+ok 87 - storage failures warn visibly and learning stays usable
+  ---
+  duration_ms: 4.016001
+  type: 'test'
+  ...
+# Subtest: private progress JSON round-trips locally, strips imported HTML and rejects malformed or incompatible records atomically
+ok 88 - private progress JSON round-trips locally, strips imported HTML and rejects malformed or incompatible records atomically
+  ---
+  duration_ms: 9.206435
+  type: 'test'
+  ...
+# Subtest: cancelled import and corrupted stored progress never replace existing state or crash startup
+ok 89 - cancelled import and corrupted stored progress never replace existing state or crash startup
+  ---
+  duration_ms: 7.404211
+  type: 'test'
+  ...
+# Subtest: original four-hour technology QCM is distinct from the preserved mixed 20-minute Boss
+ok 90 - original four-hour technology QCM is distinct from the preserved mixed 20-minute Boss
+  ---
+  duration_ms: 4.208611
+  type: 'test'
+  ...
+1..90
+# tests 90
+# suites 0
+# pass 90
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4005.947061

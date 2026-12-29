@@ -1,0 +1,32 @@
+
+> build
+> node scripts/make-snapshot.mjs && npm run build:client && npm run build:server && npm run standalone && node scripts/build-sw.mjs
+
+Safe source snapshot: 80 files; date 2026-12-29. No secrets or private records included.
+
+> build:client
+> vite build
+
+vite v6.3.5 building for production...
+transforming...
+✓ 181 modules transformed.
+rendering chunks...
+computing gzip size...
+../dist/index.html                          0.64 kB │ gzip:   0.40 kB
+../dist/assets/prizer-face-Aj2gf1zR.webp    5.49 kB
+../dist/assets/prizie-face-Bjzh7vsp.webp    5.67 kB
+../dist/assets/prizie-CEcgqBFH.webp       132.77 kB
+../dist/assets/prizer-BVYnJf_i.webp       146.18 kB
+../dist/assets/index-PZIZlNbn.css          24.79 kB │ gzip:   5.73 kB
+../dist/assets/index-2_BprPRS.js          839.86 kB │ gzip: 281.53 kB
+✓ built in 2.64s
+
+> build:server
+> esbuild server/src/index.ts --bundle --platform=node --target=node22 --format=esm --packages=external --outfile=server/dist/index.js
+
+
+> standalone
+> tsx scripts/build-standalone.ts
+
+Standalone: 8216 unique exercises, 74 written courses, 12.83 MiB
+Service worker precaches 9 public study assets; API/founder excluded.

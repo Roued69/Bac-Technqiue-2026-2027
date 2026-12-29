@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { SafeAreaTopScrim } from "@hatch/space-sdk/client";
 import { api } from "./api";
 import {
-  SUBJECTS, QUESTIONS as CURATED_QUESTIONS, PAST_PAPERS, OLD_PAPERS, COEFFICIENTS,
+  SUBJECTS, PAST_PAPERS, OLD_PAPERS, COEFFICIENTS,
   type Question, type Subject, type SubjectId,
 } from "./data";
-import { EXTRA_QUESTIONS } from "./bank";
-import { GENERATED_QUESTIONS } from "./generators";
+import { VALIDATED_QUESTIONS } from "./validatedBank";
+import { calculateBacScore, gradeSession } from "./scoring";
 import { COURSES } from "./courses";
+import { StudyPaths } from "./StudyPaths";
+import { ProgressBackup, StorageNotice } from "./ProgressBackup";
 import {
   KNOWLEDGE, KNOWLEDGE_FICHE_COUNT, KNOWLEDGE_ITEM_COUNT, retrieveKnowledge,
 } from "./knowledge";
@@ -18,21 +19,17 @@ import {
 } from "./radar";
 import { TeachersWidget, type WeakChapter } from "./teachers";
 import { DownloadPackageCard } from "./DownloadPackage";
-import prizerFull from "./assets/prizer.webp";
-import prizieFull from "./assets/prizie.webp";
-import prizerFace from "./assets/prizer-face.webp";
-import prizieFace from "./assets/prizie-face.webp";
+import { prizerFull, prizieFull, prizerFace, prizieFace } from "./teacherAssets";
 
 // Banque complète : questions rédigées + variantes paramétriques à
 // corrigé calculé par le code (centaines par matière, voir generators.ts)
-const ALL_QUESTIONS: Question[] = [...CURATED_QUESTIONS, ...EXTRA_QUESTIONS, ...GENERATED_QUESTIONS];
+const ALL_QUESTIONS: Question[] = VALIDATED_QUESTIONS;
 // Leçons par chapitre : cours écrit (exemple de la vie → règle → piège)
 // + exemples corrigés pas à pas + mini-quiz. Comptées honnêtement.
 export function lessonsForChapter(subject: string, chapter: string): Question[] {
   return ALL_QUESTIONS.filter((q) => q.subject === subject && q.chapter === chapter).slice(0, 10);
 }
-const LESSON_COUNT = SUBJECTS.reduce(
-  (n, s) => n + s.chapters.reduce((m, ch) => m + 1 + lessonsForChapter(s.id, ch).length, 0), 0);
+const LESSON_COUNT = Object.keys(COURSES).length;
 const COUNT_BY_SUBJECT = new Map<string, number>();
 for (const q of ALL_QUESTIONS) COUNT_BY_SUBJECT.set(q.subject, (COUNT_BY_SUBJECT.get(q.subject) ?? 0) + 1);
 
@@ -95,7 +92,11 @@ export function App() {
     onSettled: invalidate, onError: () => {},
   });
 
-  const [view, setView] = useState<View>("home");
+  const [view, setView] = useState<View>(() => {
+    const v = window.location.hash.slice(1);
+    return (["home", "subjects", "boss", "progress", "papers", "astra", "knowledge", "radar"] as View[]).includes(v as View) ? v as View : "home";
+  });
+  useEffect(() => { if (view !== "practice" && view !== "subject") history.replaceState(null, "", `#${view}`); }, [view]);
   const [subjectId, setSubjectId] = useState<SubjectId>("technologie-meca");
   const [session, setSession] = useState<Session | null>(null);
   const [teachersOpen, setTeachersOpen] = useState(false);
@@ -249,8 +250,9 @@ export function App() {
 
   return (
     <div className="min-h-screen text-[var(--text)]">
-      <SafeAreaTopScrim backgroundColor="var(--bg)" />
-      <main className="mx-auto w-full max-w-3xl px-4 pb-28">
+      <a href="#academy-main" className="sr-only focus:not-sr-only">Aller au contenu</a>
+
+      <main id="academy-main" className="mx-auto w-full max-w-3xl px-4 pb-28">
         {/* Brand */}
         <header className="pt-5 pb-3 text-center">
           <div className="text-4xl" aria-hidden>🏆</div>
@@ -261,17 +263,22 @@ export function App() {
             Of All Sciences, Arts and Humanities
           </p>
           <p className="mt-1 text-base font-bold text-[var(--accent)]">
-            Bac Tech Tounsi — بشوية بشوية، تتعلّم وتنجح
+            Bac Tech Tounsi — بشوية بشوية، كل تمرين خطوة
           </p>
           <p className="mt-1 text-xs text-[var(--dim)]">Founder — Roued Fadhel</p>
           <p className="mt-2 inline-block rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-bold">
-            📚 {ALL_QUESTIONS.length} exercices (centaines par matière, dont {PREDICTED_QUESTIONS.length} prédictions prof) · {LESSON_COUNT} leçons · 🧠 {KNOWLEDGE_FICHE_COUNT} fiches de connaissances ({KNOWLEDGE_ITEM_COUNT} définitions/formules/méthodes/pièges) · 📡 Exam Radar ✨
+            📚 {ALL_QUESTIONS.length} exercices (questions uniques, dont {PREDICTED_QUESTIONS.length} prédictions prof) · {LESSON_COUNT} cours écrits · 🧠 {KNOWLEDGE_FICHE_COUNT} fiches de connaissances ({KNOWLEDGE_ITEM_COUNT} définitions/formules/méthodes/pièges) · 📡 Exam Radar ✨
           </p>
           {studentName && (
             <p className="mt-2 text-sm">Ahla <strong>{studentName}</strong> 👋 Yalla, mission jdida تستنى fik!</p>
           )}
         </header>
 
+        <details className="mb-3 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-3 text-sm">
+          <summary className="cursor-pointer font-semibold">À ton rythme · calme et soutien</summary>
+          <p className="mt-2" dir="auto">إنتي موش وحدك. خذ راحة، اشرب ماء، والنوم مهم. كان الضغط كبير، احكي مع شخص كبير تثق فيه أو مختص. Urgence médicale en Tunisie : <a href="tel:190">SAMU 190</a>. Écoute psychologique : <a href="tel:80105050">80 105 050</a> (horaires à vérifier).</p>
+        </details>
+        <StorageNotice />
         {state.isPending && <p className="py-10 text-center text-[var(--dim)]">نحضّرو في الأكاديمية…</p>}
         {state.error && (
           <p className="py-6 text-center text-[var(--red)]" role="alert">
@@ -420,7 +427,7 @@ export function App() {
             stats={stats} badges={badges} dailyGoal={dailyGoal} studentName={studentName}
             chaptersDoneCount={chaptersDone.size}
             chaptersTotal={SUBJECTS.reduce((n, s) => n + s.chapters.length, 0)}
-            onSave={(g, name) => saveSettings.mutate({ dailyGoal: g, studentName: name })}
+            onSave={async (g, name) => { try { const r = await saveSettings.mutateAsync({ dailyGoal: g, studentName: name }); return r.ok && !r.warning; } catch { return false; } }}
             onReset={() => reset.mutate()}
             generatedOutfits={outfitsQuery.data?.outfits ?? []}
           />
@@ -589,8 +596,8 @@ function Home(props: {
       <button type="button" onClick={props.onAstra}
         className="mt-3 flex w-full items-center gap-3 rounded-[var(--radius)] border-2 border-[#c9a227] bg-[#14213d] px-4 py-3 text-left shadow">
         <span className="flex shrink-0 -space-x-4">
-          <img src={prizerFace} alt="" className="h-14 w-14 rounded-full border-2 border-[#c9a227] object-cover object-top" />
-          <img src={prizieFace} alt="" className="h-14 w-14 rounded-full border-2 border-[#c9a227] object-cover object-top" />
+          <img src={prizerFace} alt="" className="h-14 w-14 rounded-full border-2 border-[#c9a227] object-contain object-top" />
+          <img src={prizieFace} alt="" className="h-14 w-14 rounded-full border-2 border-[#c9a227] object-contain object-top" />
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-lg font-extrabold text-white">🎙️ Prizer &amp; Prizie — Astra 7.5</span>
@@ -648,7 +655,7 @@ function Home(props: {
         className="mt-2 w-full rounded-[var(--radius)] bg-[#6741d9] px-4 py-3 text-start font-extrabold text-white">
         🎯 Mission prédiction prof el youm — 10 questions originales style examen
         <span className="block text-xs font-semibold opacity-90">
-          Chapitres faibles × très probables, corrigé kamel. Estimations d'après les sujets publics, pas les questions du bac.
+          Chapitres faibles × priorités éditoriales, corrigé kamel. Exercices originaux, pas les questions du prochain bac.
         </span>
       </button>
 
@@ -800,10 +807,10 @@ function SubjectDetail(props: {
                 </label>
               </div>
               <p className="text-xs text-[var(--dim)]">
-                {count} exercices · {1 + lessonsForChapter(s.id, chapter).length} leçons
+                {count} exercices · 1 cours + {lessonsForChapter(s.id, chapter).length} exemples
                 (cours + exemples corrigés + mini-quiz)
                 {radarForChapter(s.id, chapter) && (
-                  <> · 📡 Radar: <strong>{RADAR_LABEL_TEXT[radarForChapter(s.id, chapter)?.label ?? "possible"]} ~{radarForChapter(s.id, chapter)?.score}%</strong> (estimation)</>
+                  <> · 📡 Radar: <strong>{RADAR_LABEL_TEXT[radarForChapter(s.id, chapter)?.label ?? "possible"]}</strong> (estimation)</>
                 )}
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
@@ -818,7 +825,7 @@ function SubjectDetail(props: {
                 </button>
                 <button type="button" disabled={busy !== null} onClick={() => doExplain(chapter)}
                   className="rounded-full border border-[var(--border)] px-3 py-1.5 text-sm font-bold disabled:opacity-50">
-                  {busy === `explain-${chapter}` ? "نفسّرو…" : "💡 Fasserli akther (IA)"}
+                  {busy === `explain-${chapter}` ? "نفسّرو…" : "💡 Fasserli akther (base locale)"}
                 </button>
                 <button type="button" disabled={busy !== null} onClick={() => doGenerate(chapter, "moyen")}
                   className="rounded-full border border-[var(--border)] px-3 py-1.5 text-sm font-bold disabled:opacity-50">
@@ -827,6 +834,7 @@ function SubjectDetail(props: {
               </div>
               {openCourse === chapter && COURSES[`${s.id}|${chapter}`] && (
                 <div className="pop mt-3 space-y-2 rounded-[var(--radius)] bg-[var(--bg)] p-3 text-sm">
+                  <StudyPaths subject={s.id} chapter={chapter} />
                   <p><strong>🌍 مثال mel 7ayat:</strong> {COURSES[`${s.id}|${chapter}`]?.ex}</p>
                   <p><strong>📏 El 9a3da الرسمية:</strong> {COURSES[`${s.id}|${chapter}`]?.rule}</p>
                   <p><strong>⚠️ El فخ elli yet3awed fi el bac:</strong> {COURSES[`${s.id}|${chapter}`]?.trap}</p>
@@ -839,14 +847,14 @@ function SubjectDetail(props: {
                       <p><strong>🎯 Types de questions au bac:</strong> {KNOWLEDGE[`${s.id}|${chapter}`]?.questionTypes.join(" · ")}</p>
                       <p><strong>🪤 Pièges des professeurs:</strong> {KNOWLEDGE[`${s.id}|${chapter}`]?.traps.join(" · ")}</p>
                       {radarForChapter(s.id, chapter) && (
-                        <p><strong>📡 Exam Radar:</strong> {RADAR_LABEL_TEXT[radarForChapter(s.id, chapter)?.label ?? "possible"]} ~{radarForChapter(s.id, chapter)?.score}% — {radarForChapter(s.id, chapter)?.teacherLove}. {radarForChapter(s.id, chapter)?.rotation}. (Estimation honnête, pas une garantie.)</p>
+                        <p><strong>📡 Exam Radar:</strong> {RADAR_LABEL_TEXT[radarForChapter(s.id, chapter)?.label ?? "possible"]} — {radarForChapter(s.id, chapter)?.teacherLove}. {radarForChapter(s.id, chapter)?.rotation}. (Estimation honnête, pas une garantie.)</p>
                       )}
                     </div>
                   )}
                   <p className="pt-1 font-extrabold">✏️ Exemples corrigés pas à pas ({lessonsForChapter(s.id, chapter).length})</p>
                   {lessonsForChapter(s.id, chapter).slice(0, 6).map((q, i) => (
                     <div key={q.id} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-2.5">
-                      <p dir="auto"><strong>Leçon {i + 2}.</strong> {q.q}</p>
+                      <p dir="auto"><strong>Exemple {i + 1}.</strong> {q.q}</p>
                       <p dir="auto">✅ <strong>{q.choices[q.answer]}</strong></p>
                       <p>🏠 {q.example}</p>
                       <p>📐 {q.explain}</p>
@@ -948,9 +956,9 @@ function Practice(props: {
   if (finished || !q) {
     const correctCount = results.filter(Boolean).length;
     const total = session.questions.length;
-    const note = total ? Math.round((correctCount / total) * 20 * 2) / 2 : 0;
+    const note = gradeSession(results, total);
     const wrongQs = session.questions.filter((_, i) => results[i] === false);
-    const xpEarned = correctCount * 10 * (session.kind === "bonus" ? 2 : 1) + results.length * 2;
+    const xpEarned = correctCount * 10 + results.length * 2;
     return (
       <section aria-label="Résultat de la session" className="pop rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-5 text-center">
         <div className="text-5xl" aria-hidden>{correctCount === total && total > 0 ? "🏆" : correctCount >= total / 2 ? "🎉" : "🌱"}</div>
@@ -984,6 +992,14 @@ function Practice(props: {
             🏠 Erja3 lel Mission
           </button>
         </div>
+        <details className="mt-4 text-left rounded-[var(--radius)] border border-[var(--border)] p-3">
+          <summary className="cursor-pointer font-bold">Résultats par chapitre</summary>
+          {[...new Set(session.questions.map(qq => `${qq.subject}|${qq.chapter}`))].map(key => {
+            const indices = session.questions.map((qq, i) => `${qq.subject}|${qq.chapter}` === key ? i : -1).filter(i => i >= 0);
+            const good = indices.filter(i => results[i] === true).length;
+            return <p key={key} className="mt-2 text-sm">{key.split('|')[1]} : {good}/{indices.length} · {gradeSession(indices.map(i => results[i] === true), indices.length)}/20</p>;
+          })}
+        </details>
         <h3 className="mt-6 text-left text-lg font-extrabold">🔑 El corrigé kamel — el ajwiba w el تفسير</h3>
         <p className="text-left text-sm text-[var(--dim)]">7ell koll question bech tchouf el jawab el s7i7 w 3lech. El aghlat houma akber معلم.</p>
         <ul className="mt-2 space-y-2 text-left">
@@ -1099,14 +1115,7 @@ function Simulator(props: { onBoss: () => void; onTest: (count: number, sid?: Su
   const [marks, setMarks] = useState<Record<string, string>>({});
   const [option, setOption] = useState("");
   const filled = COEFFICIENTS.filter((c) => marks[c.key] !== undefined && marks[c.key] !== "");
-  const totalCoef = COEFFICIENTS.reduce((n, c) => n + c.coef, 0);
-  const points = filled.reduce((n, c) => n + Math.min(20, Math.max(0, Number(marks[c.key]) || 0)) * c.coef, 0);
-  const optionBonus = Math.max(0, (Number(option) || 0) - 10);
-  const moyenne = filled.length === COEFFICIENTS.length ? (points + optionBonus) / totalCoef : null;
-  const fg = moyenne !== null
-    ? 4 * moyenne + 1.5 * (Number(marks.tech) || 0) + 1.5 * (Number(marks.math) || 0)
-      + (Number(marks.sp) || 0) + (Number(marks.fr) || 0) + (Number(marks.en) || 0)
-    : null;
+  const { moyenne, fg } = calculateBacScore(marks, option);
 
   return (
     <section aria-label="Boss level et simulateur de moyenne">
@@ -1293,7 +1302,7 @@ function TeachersPage(props: {
           <figure className="relative">
             <img src={props.outfitUrls["prizer"] ?? prizerFull}
               alt="Prizer, professeur Astra 7.5 de 25 ans, en pied"
-              className="h-80 w-full object-cover object-top sm:h-96" />
+              className="h-80 w-full object-contain object-top sm:h-96" />
             <figcaption className="absolute bottom-2 start-2 rounded-full bg-black/55 px-2.5 py-1 text-sm font-extrabold text-white">
               👨‍🏫 Prizer · 25 ans
             </figcaption>
@@ -1301,7 +1310,7 @@ function TeachersPage(props: {
           <figure className="relative">
             <img src={props.outfitUrls["prizie"] ?? prizieFull}
               alt="Prizie, professeure Astra 7.5, en pied"
-              className="h-80 w-full object-cover object-top sm:h-96" />
+              className="h-80 w-full object-contain object-top sm:h-96" />
             <figcaption className="absolute bottom-2 start-2 rounded-full bg-black/55 px-2.5 py-1 text-sm font-extrabold text-white">
               👩‍🏫 Prizie
             </figcaption>
@@ -1450,7 +1459,7 @@ function Progress(props: {
   badges: { icon: string; label: string; hint: string; got: boolean }[];
   dailyGoal: number; studentName: string;
   chaptersDoneCount: number; chaptersTotal: number;
-  onSave: (goal: number, name: string) => void;
+  onSave: (goal: number, name: string) => Promise<boolean>;
   onReset: () => void;
   generatedOutfits: { teacher: string; outfit: string; url: string }[];
 }) {
@@ -1522,7 +1531,7 @@ function Progress(props: {
         <div>
           <label htmlFor="student-name" className="text-sm font-bold">Esmek el awel (bech nناديوك bih)</label>
           <input id="student-name" type="text" maxLength={40} value={name}
-            onChange={(e) => setName(e.target.value)} placeholder="Ex: Yassmine"
+            onChange={(e) => setName(e.target.value)} placeholder="Prénom (facultatif)"
             className="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2" />
         </div>
         <div>
@@ -1534,7 +1543,7 @@ function Progress(props: {
           <p className="text-xs text-[var(--dim)]">El mouhem el استمرارية: 10 koll nhar a7sen men 100 marra wa7da w ba3d توقف.</p>
         </div>
         <button type="button"
-          onClick={() => { props.onSave(goal, name); setSaved(true); }}
+          onClick={async () => { setSaved(await props.onSave(goal, name)); }}
           className="w-full rounded-[var(--radius)] bg-[var(--accent)] px-4 py-3 font-extrabold text-[var(--on-accent)]">
           💾 Sajjel
         </button>
@@ -1558,6 +1567,7 @@ function Progress(props: {
         )}
       </div>
 
+      <ProgressBackup />
       <DownloadPackageCard generatedOutfits={props.generatedOutfits} />
     </section>
   );
@@ -1621,7 +1631,7 @@ function KnowledgeLibrary(props: {
                 <span className="font-extrabold">{h.chapter}</span>
                 <span className="block text-xs font-bold text-[var(--dim)]">
                   {h.subjectLabel}
-                  {radar ? ` · 📡 ${RADAR_LABEL_TEXT[radar.label]} ~${radar.score}% (estimation)` : ""}
+                  {radar ? ` · 📡 ${RADAR_LABEL_TEXT[radar.label]} (priorité éditoriale)` : ""}
                 </span>
               </button>
               {open && (
@@ -1685,7 +1695,7 @@ function ExamRadar(props: {
         <h2 className="text-xl font-extrabold">📡 Teacher Mind / Exam Radar</h2>
         <p className="mt-1 text-sm font-semibold text-[#f2c14e]">
           Kifeh yfakkrou asatdhet el Bac Technique el tounesiyyin: chnowa y7ebbou ye9tar7ou,
-          el fakhakh elli yet3awdou, w el chapitres el akther i7timalan.
+          el méthodes w el fakhakh elli lazem tet3allemhom.
         </p>
         <p className="mt-2 text-sm leading-relaxed text-white/85">
           ⚖️ {RADAR_DISCLAIMER} Ma na9rawch el afkar w ma na3rfouch as2ilet el examen el jey:
@@ -1709,7 +1719,7 @@ function ExamRadar(props: {
         </p>
       </div>
 
-      <h3 className="mt-5 text-lg font-extrabold">🎯 Priorités mta3ek: chapitres faibles × très probables</h3>
+      <h3 className="mt-5 text-lg font-extrabold">🎯 Priorités mta3ek: chapitres faibles × priorités éditoriales</h3>
       <ol className="mt-2 space-y-2">
         {priorities.map((r, i) => (
           <li key={`${r.subject}|${r.chapter}`}>
@@ -1717,7 +1727,7 @@ function ExamRadar(props: {
               className="w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-start">
               <span className="font-extrabold">{i + 1}. {r.chapter}</span>
               <span className="block text-xs font-bold text-[var(--accent)]">
-                {r.subjectLabel} · {RADAR_LABEL_TEXT[r.label]} ~{r.score}%{r.weak ? " · chapitre faible mta3ek 🎯" : ""}
+                {r.subjectLabel} · {RADAR_LABEL_TEXT[r.label]}{r.weak ? " · chapitre faible mta3ek 🎯" : ""}
               </span>
               <span className="block text-sm text-[var(--dim)]">El asatdha y7ebbou: {r.teacherLove}</span>
             </button>
@@ -1760,15 +1770,10 @@ function ExamRadar(props: {
               <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-extrabold ${
                 r.label === "very-likely" ? "bg-[#c0392b] text-white"
                 : r.label === "likely" ? "bg-[#e8590c] text-white" : "bg-[var(--border)]"}`}>
-                {RADAR_LABEL_TEXT[r.label]} ~{r.score}%
+                {RADAR_LABEL_TEXT[r.label]}
               </span>
             </div>
             <p className="text-xs font-bold text-[var(--dim)]">{r.subjectLabel} · {r.rotation}</p>
-            <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[var(--border)]" role="progressbar"
-              aria-valuenow={r.score} aria-valuemin={0} aria-valuemax={100}
-              aria-label={`Probabilité estimée ${r.chapter}: ${r.score} pour cent`}>
-              <div className="h-full bg-[#c9a227]" style={{ width: `${r.score}%` }} />
-            </div>
             <p className="mt-1.5 text-sm">🎯 El asatdha y7ebbou: {r.teacherLove}</p>
             <button type="button" onClick={() => props.onPractice(r.subject, r.chapter)}
               className="mt-2 rounded-full bg-[var(--navy)] px-3 py-1.5 text-sm font-extrabold text-white">

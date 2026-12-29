@@ -1,10 +1,4 @@
-// Client bundle for the space.
-//
-// Bundling is owned by the SDK so every space produces an identical
-// production-mode React bundle. See @hatch/space-sdk/build for the
-// canonical Bun.build() configuration (entrypoint, outdir, NODE_ENV
-// define, asset naming, tailwind plugin).
-
-import { buildClient } from "@hatch/space-sdk/build";
-
-await buildClient();
+// Compatibility entry for collaborators who previously used client/build.mjs.
+// Vite owns the portable client build; no Muse SDK is required.
+import { build } from 'vite';
+await build({ configFile: new URL('../vite.config.ts', import.meta.url).pathname });

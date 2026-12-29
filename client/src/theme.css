@@ -74,3 +74,17 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .pop { animation: none; }
 }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; }
+button, input, select, summary, a { -webkit-tap-highlight-color: transparent; }
+button, select, summary { min-height: 44px; }
+button { touch-action: manipulation; }
+img { max-width: 100%; }
+main, section, article, li { min-width: 0; overflow-wrap: anywhere; }
+input, select { min-width: 0; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 400px) {
+  .grid-cols-3 { gap: 0.375rem; }
+  nav button { font-size: 11px; padding-left: 3px; padding-right: 3px; }
+}

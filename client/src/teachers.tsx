@@ -1,16 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./api";
-import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
-import type { Actions } from "../../server/src/actions";
-
-const FIELDS = actionFields<typeof Actions>();
+const FIELDS = { astraChat: { message: { maxLength: 4000 } } };
 import { retrieveKnowledge, formatKnowledgeForTeachers, KNOWLEDGE_FICHE_COUNT, ALL_QUESTIONS_KB } from "./knowledge";
 import { formatRadarForTeachers, PREDICTED_QUESTIONS } from "./radar";
-import prizerFull from "./assets/prizer.webp";
-import prizieFull from "./assets/prizie.webp";
-import prizerFace from "./assets/prizer-face.webp";
-import prizieFace from "./assets/prizie-face.webp";
+import { prizerFull, prizieFull, prizerFace, prizieFace } from "./teacherAssets";
 
 export type TeacherLang = "ar" | "fr" | "en";
 export type TeacherChoice = "prizer" | "prizie" | "both";
@@ -283,7 +277,7 @@ export function TeachersWidget(props: {
     }),
     onSuccess: (r) => {
       if (r.ok && r.reply) {
-        setError("");
+        setError(r.warning ?? "");
         setFocus(r.focus ?? "");
         setPlan(r.plan);
         setLesson(r.lesson);
@@ -291,7 +285,7 @@ export function TeachersWidget(props: {
           setQuiz(r.quiz);
           setQuizId(`astra-${Date.now()}`);
           setQuizPick(null);
-        } else if (sentWithQuiz.current) {
+        } else if (sentWithQuiz.current && r.pendingQuizStatus !== "awaiting") {
           setQuiz(null);
           setQuizPick(null);
         }
@@ -386,8 +380,8 @@ export function TeachersWidget(props: {
       <button type="button" onClick={props.onOpen} aria-label={t.open}
         className="pop fixed bottom-32 end-3 z-20 flex items-center gap-2 rounded-2xl border-2 border-[#c9a227] bg-[#14213d] py-1.5 pe-3 ps-1.5 shadow-2xl">
         <span className="flex -space-x-3">
-          <img src={prizerFace} alt="" className="h-9 w-9 rounded-full border-2 border-[#c9a227] object-cover object-top" />
-          <img src={prizieFace} alt="" className="h-9 w-9 rounded-full border-2 border-[#c9a227] object-cover object-top" />
+          <img src={prizerFace} alt="" className="h-9 w-9 rounded-full border-2 border-[#c9a227] object-contain object-top" />
+          <img src={prizieFace} alt="" className="h-9 w-9 rounded-full border-2 border-[#c9a227] object-contain object-top" />
         </span>
         <span className="text-start leading-tight">
           <span className="block text-sm font-extrabold text-white">Prizer &amp; Prizie</span>
@@ -480,7 +474,7 @@ export function TeachersWidget(props: {
             <div key={m.id} className={`flex items-end gap-2 ${isStudent ? "flex-row-reverse" : ""}`}>
               {!isStudent && (
                 <img src={isPrizie ? prizieFace : prizerFace} alt=""
-                  className="h-9 w-9 shrink-0 rounded-full border-2 border-[#c9a227] object-cover object-top" />
+                  className="h-9 w-9 shrink-0 rounded-full border-2 border-[#c9a227] object-contain object-top" />
               )}
               <div dir="auto"
                 className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 text-[15px] leading-relaxed shadow-sm ${
@@ -495,7 +489,7 @@ export function TeachersWidget(props: {
                     {isPrizie ? "Prizie 👩‍🏫" : "Prizer 👨‍🏫"}
                   </span>
                 )}
-                {m.content}
+                <span className="whitespace-pre-wrap break-words">{m.content}</span>
               </div>
             </div>
           );

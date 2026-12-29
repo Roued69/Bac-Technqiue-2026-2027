@@ -1,0 +1,7 @@
+export const VERIFIED_SOURCES = [
+  { label: 'Guide officiel orientation 2026 — formule FG', url: 'https://www.orientation.tn/orient/pdf/guide2026.pdf', kind: 'Vérifié · officiel · 2026', inspires: 'FG Technique = 4MG + 1,5TE + 1,5M + SP + F + Ang', subject: 'all', year: 2026, checkedOn: '2026-12-29' },
+  { label: 'Ministère de l’Éducation — programmes officiels', url: 'https://education.gov.tn/?p=500&lang=fr', kind: 'Vérifié · répertoire officiel', inspires: 'Liens vers les programmes secondaires. Correspondance chapitre par chapitre à compléter.', subject: 'all', year: null, checkedOn: '2026-12-29' },
+  { label: 'Archive Technique 2009–2026 et coefficients', url: 'https://www.reviserbac.tn/section/technique', kind: 'Vérifié · archive publique non ministérielle', inspires: 'Annales et coefficients; aucune fréquence de chapitre calculée à partir de ce seul index.', subject: 'all', year: 2026, checkedOn: '2026-12-29' },
+  { label: 'Technologie 2025 principale — format vérifié', url: 'https://www.reviserbac.tn/sujets/technique/technologie/2025-principale', kind: 'Vérifié · page d’annale · 2025', inspires: '4 h, coefficient 3, méca 10 points + élec 10 points. FAST, cotation, transmission, torsion, GRAFCET, moteur, ALI, PIC. Un seul sujet: aucune probabilité future.', subject: 'technologie', year: 2025, checkedOn: '2026-12-29' },
+];
+export const EXAM_EVIDENCE = { subject: 'technologie', year: 2025, session: 'principale', durationMinutes: 240, mechanicalPoints: 10, electricalPoints: 10, taggedPaperCount: 1, sourceUrl: VERIFIED_SOURCES[3]!.url };
