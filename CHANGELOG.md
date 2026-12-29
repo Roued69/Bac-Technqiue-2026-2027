@@ -1,0 +1,17 @@
+# Changelog
+
+## 2026-12-29 — Manus portability and validated expansion
+
+Imported the existing academy at revision `2866e5a15a807d3cc11c33eac8ff1b7435fbbf96` and recorded the baseline before fixes: 2,950 raw questions, 74 chapters/courses and 611 meaningful duplicate stems under the baseline normalization. The original npm install was blocked by an unavailable local Hatch SDK; four teacher binaries and the source snapshot were missing.
+
+Preserved the original GitHub ancestry and Muse’s hand-in-hand collaboration/skills additions, including the standing Google Drive backup instruction. Replaced the runtime with pinned npm, Vite and Express instead of rebuilding the UI from zero. Kept historical Muse data and metadata as collaboration history.
+
+Added 6,048 independently audited quantitative questions from 38 relation templates and 24 individually authored language/philosophy questions. The exposed bank retains 8,216 unique records from 9,022 raw candidates. Its expanded normalization removes 790 duplicates and quarantines 16 invalid legacy distractor records. Legacy source files remain intact. All exposed questions gain time/trap/source-style/derja/correction metadata. Six quantitative subjects exceed 1,000; languages/philosophy do not.
+
+Corrected course counts to 74 authored courses. Added 222 composed study paths, never counted as independently written courses. Added per-chapter test results and bounded /20/moyenne/FG calculations based on the checked 2026 orientation formula. Removed unsupported Radar percentage claims and marked rotation unmeasured.
+
+Committed two real full-body fictional adult teacher WebPs and two face crops. Preserved trilingual pop-out tutoring, teacher choice and browser mic/text controls. Replaced mandatory remote AI with embedded Socratic retrieval plus optional server-only hosted chat. No automatic paid wardrobe generation runs.
+
+Made student progress authoritative in local browser storage, with visible quota/corruption warnings and private validated JSON backup/restore. Added token-protected founder reports/source package, local backup inspection dashboard, validation, body bounds and rate limits. No student server database or durable synchronization is claimed.
+
+Added a self-contained offline HTML build, PWA caching, portable Docker/static deployment declarations, source/knowledge exports and repeatable unit/data/smoke checks. Updated run/deployment/privacy documentation and the next augmentation roadmap. Actual push, backup and publication receipts are recorded in FINAL-REPORT.md and reports/delivery-manifest.json after they complete.

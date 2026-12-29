@@ -1,5 +1,12 @@
 # Data Plan
 
+## Current validation status — Manus portable version
+
+The entries below are historical collaboration notes and describe earlier builds. Their old counts, probability claims, Muse calls and source-verification wording are not current acceptance evidence. The baseline audit records 2,950 raw questions and 74 written courses. The current shared bank exposes 8,216 unique records, with 6,048 independently recomputed new quantitative keys and 24 new individually authored language/philosophy questions. It removes 790 meaningful duplicate candidates and quarantines 16 invalid historical distractor records. See reports/coverage.md and reports/public-source-evidence.md.
+
+The app now uses Vite/Express, browser-local progress and embedded tutoring with an optional founder-configured provider. It has no durable server student sync, no automatic paid outfit generation and no calibrated Radar probabilities. The 74 authored courses compose 222 study paths; examples and derived paths are not new authored courses. Official FG for 2026 is verified from orientation.tn; the 2027 guide and full chapter alignment remain open. Old past-paper links are retained but individually rechecked links are identified in the current source report.
+
+
 ## Context provenance
 - `She is enrolled at the baccalaureate Of Technological Sciences baccalaureate Sciences Techniques in Tunisia.` (prior user statement; defines section, country, curriculum)
 - `who doesn't understand unless she practices a lot` (prior user statement; core design = high-repetition practice engine with spaced repetition of mistakes, short series, instant correction)

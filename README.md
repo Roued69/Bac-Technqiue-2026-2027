@@ -1,40 +1,98 @@
-# Prize2Pride Academy Of All Sciences Arts and Humanities
+# Prize2Pride Academy
 
-Founder: **Roued Fadhel**
+Prize2Pride Academy is Roued Fadhel’s no-account practice academy for Tunisian Bac Sciences Techniques. This version preserves the original React academy and its shared GitHub knowledge base. It replaces the unavailable Muse SDK with a portable Vite client and a small Express backend.
 
-An interactive practice academy for a Tunisian **Baccalauréat Sciences Techniques (Bac Technique)** student who learns through extensive repeated practice and assessment.
+## Verified bank and preserved features
 
-## What is inside
+The current shared bank exposes **8,216 unique questions** after removing 790 meaningful duplicates and quarantining 16 invalid legacy distractor records. It contains 6,048 new quantitative questions whose keys are independently recomputed in tests, plus 24 individually authored language/philosophy additions. Parameter variants are practice questions, not separately authored templates. Structural checks apply to the entire exposed bank; legacy numerical keys still need a full subject-teacher audit.
 
-- **2,595 exercises** with answer keys and Tunisian-dialect explanations, hundreds per subject: Technologie mécanique, Technologie électrique, Maths, Physique, Chimie, Informatique, Français, Anglais, Arabe and Philosophie.
-- **796 lessons**: written courses for all 73 chapters, worked examples and mini-quizzes. Every lesson starts from an everyday-life example, then the official exam rule and terminology, then the bac trap.
-- Timed 10/20/40-question tests and per-subject tests, marked **/20** with full correction keys.
-- Daily/weekly missions, XP, levels, streaks, badges, reward chest, spaced repetition of mistakes, Boss Level mock exam, moyenne/FG score simulator, chapter checklists and formula fiches.
-- Old-exam links (2010–2021 linked directly; other years 2000–2026 taught as original era-style exercises, honestly labeled).
-- **Prizer & Prizie — Astra 7.5 AI teachers**: ultra-realistic full-body teachers who pop out in a full-photo panel, close with an X to a persistent little box, teach with fun, jokes and encouragement, talk through the microphone in Arabic, French and English, track weak chapters, and have a fashion wardrobe with unlockable outfits.
-- A standalone single-file HTML export (`client/src/standalone.ts`) that the student in Tunisia can open with **no account, no sign-up, no sign-in and no waitlist**, working offline with progress saved on her phone.
-- A founder-only code-package ZIP export (`client/src/exportPackage.ts`, `client/src/DownloadPackage.tsx`).
+| Subject | Retained questions |
+|---|---:|
+| Mechanical technology | 1,381 |
+| Electrical technology | 1,362 |
+| Mathematics | 1,482 |
+| Physics | 1,252 |
+| Chemistry | 1,206 |
+| Informatics | 1,204 |
+| French | 135 |
+| English | 101 |
+| Arabic | 56 |
+| Philosophy | 37 |
 
-## Structure
+All 74 chapters retain their written courses and knowledge fiches. Three structured study paths reuse each course and its worked examples; they are not 222 separately authored courses. Daily/weekly missions, XP, levels, streaks, badges, reward chests, repeated mistakes, chapter checklists, formula fiches, timed tests, corrections, the moyenne/FG simulator, Radar views and the Prizer/Prizie widget remain.
 
-- `client/src/App.tsx` — main academy app (subjects, practice, tests, missions, progress, simulator)
-- `client/src/teachers.tsx` — Prizer & Prizie pop-out panel, chat, microphone, wardrobe
-- `client/src/data.ts` — subjects, chapters, curated questions, past papers, coefficients
-- `client/src/bank.ts` — parametric exercise bank with computed answer keys
-- `client/src/generators.ts` — additional exercise generators (hundreds per subject)
-- `client/src/courses.ts` — written course for every chapter
-- `client/src/standalone.ts` — standalone no-account academy file builder
-- `client/src/exportPackage.ts` / `DownloadPackage.tsx` — founder ZIP + standalone downloads
-- `server/src/actions.ts` — server actions, including Prizer/Prizie AI teacher prompts
-- `server/src/schema.ts`, `drizzle/` — database schema and migrations
-- `MANUS-PROMPT.md` — ready-to-paste prompt for Manus Pro Unlimited to develop and augment this project further
-- `DATA-PLAN.md` — curriculum sources and design provenance
+Radar labels are editorial revision priorities. Historical frequency and rotation have not been measured across a tagged corpus. The app does not forecast the next exam. The official 2026 orientation guide confirms `FG = 4MG + 1.5TE + 1.5M + SP + F + Ang`; the 2027 guide is not yet verified. Sources and limitations are recorded in `reports/public-source-evidence.md`.
 
-## Notes for further development
+## Run locally
 
-- This code was built as a Muse TypeScript space. To host it standalone outside Muse, replace the Muse-specific parts: `@hatch/space-sdk` imports and build (`client/build.mjs`, `space.json`), the AI chat call and outfit image generation in `server/src/actions.ts`, and the database layer. Use Vite/Next.js plus a small backend with the founder's own AI API key stored server-side only.
-- Teacher photos (`client/src/assets/prizer.webp`, `prizie.webp`, `prizer-face.webp`, `prizie-face.webp`) are binary assets included in the founder code-package ZIP downloaded from the academy; they are not in this text snapshot. Regenerate or copy them into `client/src/assets/` before building.
-- No secrets, API keys, credentials or private student data are in this repository. Never commit real keys; use environment variables.
-- The student must never be prompted to create an account. Any account or billing belongs to the founder only.
-- Original practice modeled on the official programme and past-exam styles; do not reproduce whole copyrighted books verbatim.
-- Encouraging and supportive always: no shaming, no threats, no guaranteed-success claims. Discreet wellbeing note included (Tunisia SAMU 190).
+Use Node.js 22 and npm. Install the pinned dependencies:
+
+```bash
+npm ci
+```
+
+Start these in separate terminals:
+
+```bash
+npm run dev          # Vite at http://localhost:3000
+npm run dev:server   # Express at http://localhost:3001
+```
+
+Vite proxies `/api`, `/founder` and `/founder.js` to the backend. Students can study and practise without the backend or an account. The optional backend supplies hosted tutor chat and private founder controls.
+
+```bash
+npm run typecheck
+npm test
+npm run validate:data
+npm run build
+npm start            # production Express, PORT=3000 by default
+```
+
+`npm run build` creates `dist`, `server/dist`, the safe source snapshot and `artifacts/prize2pride-offline.html`. `npm run standalone` rebuilds the offline file and machine-readable exercise/course/knowledge/source exports. `node scripts/make-snapshot.mjs` refreshes the safe founder-only source snapshot after source changes. The single-use `port-client.py` and `integrate-*.py` migrations have already been applied; do not rerun them blindly.
+
+## No-account and offline delivery
+
+`artifacts/prize2pride-offline.html` contains the bank, courses, knowledge, styles, logic and four teacher images in one file. It needs no CDN, Muse account, signup or waitlist. Send it as a WhatsApp/Messenger **document**, download it, then open it in a browser. In-app document previews may refuse to execute HTML; the browser must open the saved file.
+
+Progress stays on the current browser/device. Both versions provide local backup controls and storage failure notices. A private progress backup may contain a name and chat history: never commit it or place it in shared Drive. The web and standalone versions use different backup schemas; restore a backup in the version that produced it. Browser speech recognition and voices depend on the device and may need the browser vendor’s network service. Typed tutoring works as the fallback.
+
+The hosted client also has a service worker for cached study assets. The self-contained HTML is the strongest offline delivery option because it does not depend on a prior cache fill. Past-paper links need internet access.
+
+## Founder backend and dashboard
+
+Configure server-only variables from `.env.example` on the host. Never put real keys in this repository or any client build. `FOUNDER_TOKEN` protects founder reports and source-package downloads. With no token, these endpoints fail closed.
+
+`/founder` provides a local dashboard shell. Private server reports require the token. It can inspect a consensually supplied browser progress backup locally; it does not upload that file. No shared student database, automatic synchronization, cross-device identity or durable progress storage is implemented. Server reports explicitly state that student metrics are unavailable without sync.
+
+Hosted tutor chat is optional: configure `AI_API_KEY`, `AI_BASE_URL` and `AI_MODEL` on the server. No live founder key is configured in the delivered default. The embedded tutor retrieves the bank and asks Socratic questions without provider billing. Hosted requests are bounded and exclude the student name and full local history. Set provider budget limits before enabling public paid usage.
+
+Prizer and Prizie are fictional adult AI-generated human portraits committed as WebP binaries. Full-body images and face thumbnails work offline. Wardrobe unlocks/themes remain, but alternate outfit photographs and paid wardrobe generation are not included.
+
+## Portable deployment
+
+The included `Dockerfile` installs, builds and starts Express with `PORT=3000`; `/api/health` is the unauthenticated health check. It can run on an ordinary container host. The Express production server serves the built `dist` client.
+
+`netlify.toml` supports a no-account static-only deployment of `dist`. Static hosting does not provide the founder API or live hosted tutor; local learning and the embedded tutor still work. No third-party hosting account has been created by this task.
+
+The Manus managed project is configured for static frontend plus container backend. First publication may be owner-only: choose **Public** in the publication card’s visibility selector before sending its URL to a student. That visibility setting is separate from the application’s no-account behavior.
+
+## Replacements and shared files
+
+| Original Muse component | Portable replacement |
+|---|---|
+| Missing `@hatch/space-sdk` archive and SDK build | Pinned npm dependencies, Vite, esbuild |
+| SDK actions/macros | Typed client facade and validated Express REST |
+| Server student state/database | Authoritative local browser state with private JSON backup |
+| `ctx.inference` tutor | Embedded deterministic tutor; optional server-only provider |
+| Automatic paid wardrobe media | Committed base portraits and non-billing themes/unlocks |
+| Missing teacher binaries | Two full-body WebPs and two deterministic face crops |
+| Missing source snapshot | Safe allowlisted generator and founder-protected package endpoint |
+| Muse-only mounting | Standard React DOM entry, mobile CSS and offline cache |
+
+`data.ts`, `bank.ts` and `generators.ts` are preserved. `validatedBank.ts` is the only exposed bank for both web and offline versions. `augmentation.ts` supplies new original exercises. `courseDepths.ts` composes study paths. `shared/tutor.ts` and `shared/contracts.ts` keep tutor behavior and request limits consistent. Historical Muse metadata, schema and SQL migrations remain as collaboration history, not active runtime dependencies.
+
+## Continue hand in hand
+
+The canonical shared knowledge repository is https://github.com/Roued69/Bac-Technqiue-2026-2027. Read `HAND-IN-HAND.md`, start with `skills/prize2pride-orchestrator/SKILL.md`, pull main and preserve concurrent work. See `AUDIT.md` for the exact original baseline, `reports/coverage.md` for current chapter counts, and `ROADMAP.md` for remaining work.
+
+Every augmentation, report, build, standalone file and knowledge export must be committed clearly and also backed up to the founder’s private Prize2Pride Google Drive folder. Never upload secrets, API keys, credentials or private student data. Preserve the encouraging professional tone, public-source attribution and honest limits.
