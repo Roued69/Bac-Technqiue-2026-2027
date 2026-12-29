@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-12-29T18:43:51.384Z",
+  "environment": "Manus Sandbox built-in browser against Vite port 3000",
+  "viewport": {"width": 1280, "height": 1100},
+  "failures": [],
+  "capturedRuntimeErrors": [],
+  "passed": ["No-account academy entry loads", "Ten daily questions come from the validated bank", "Daily mission completes 10/10 with corrections", "Per-chapter results available", "Actual local attempts persisted without server", "Deep course path and check available", "Knowledge search returns chapter", "Timed 10-question test starts", "Private progress restore input available", "Teacher popup shows real portrait assets", "No horizontal page overflow", "No captured runtime errors during interactions"],
+  "mobileEvidence": "Seven managed screenshots at 375x812 in reports/mobile-first-pass and reports/mobile-revised-pages",
+  "notes": "First smoke attempt needed an asynchronous subject-navigation wait in the test runner. The corrected persistent runner completed with no failures. Phone hardware microphone, in-app file opening and physical-device network performance remain unverified. Only synthetic local test progress was used; no private student records are in the reports."
+}

@@ -712,9 +712,11 @@ export function retrieveKnowledge(
       ].join(" "));
       let score = 0;
       for (const w of toks) {
-        if (hayChapter.includes(w)) score += 6 + Math.min(6, w.length);
+        if (normalizeText(chapter).includes(w)) score += 24 + Math.min(6, w.length);
+        else if (hayChapter.includes(w)) score += 6 + Math.min(6, w.length);
         else if (hayBody.includes(w)) score += 2;
       }
+      if (normalizeText(query).includes(normalizeText(chapter))) score += 100;
       if (weakKeys.has(key)) score += toks.length ? 3 : 10;
       if (score <= 0) continue;
       const pool = ALL_QUESTIONS_KB.filter(
