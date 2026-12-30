@@ -1,6 +1,6 @@
 const BASE = new URL('./', self.location.href);
-const CACHE = 'prize2pride-05fc5ba214d6';
-const PUBLIC_FILES = ["/","/manifest.webmanifest","/icon.png","/assets/index-DEHgJmI7.js","/assets/index-PZIZlNbn.css","/assets/prizer-BVYnJf_i.webp","/assets/prizer-face-Aj2gf1zR.webp","/assets/prizie-CEcgqBFH.webp","/assets/prizie-face-Bjzh7vsp.webp"];
+const CACHE = 'prize2pride-2ad1745a6ccb';
+const PUBLIC_FILES = ["/","/manifest.webmanifest","/icon.png","/assets/index-BmvX7Mlw.css","/assets/index-CQ5J-Vk2.js","/assets/prizer-BVYnJf_i.webp","/assets/prizer-face-Aj2gf1zR.webp","/assets/prizie-CEcgqBFH.webp","/assets/prizie-face-Bjzh7vsp.webp"];
 const localPath = path => new URL(path.replace(/^\//, ''), BASE).href;
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(PUBLIC_FILES.map(localPath))).then(() => self.skipWaiting()));
