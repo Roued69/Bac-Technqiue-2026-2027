@@ -58,6 +58,18 @@ Progress stays on the current browser/device. Both versions provide local backup
 
 The hosted client also has a service worker for cached study assets. The self-contained HTML is the strongest offline delivery option because it does not depend on a prior cache fill. Past-paper links need internet access.
 
+## Chapter Studio (local authoring workflow)
+
+Choose **Chapter Studio** from the academy Home view to prepare a chapter-specific, trilingual study page. The guided editor collects the source page inventory and readability notes, chapter explanations, an original exam-style problem, source-linked worked exercises, a quiz with feedback for every choice, a recap and a glossary. The readiness checklist blocks full export while pages, activity links, review notes or language variants remain unresolved. A submitted verification method is an editorial record, not a guarantee that a solution is correct.
+
+Selected PDF/image bytes remain in the current browser page session, and Studio does not upload or embed those documents. Chapter draft text and inventory metadata are kept in that browser’s local storage, separate from learner attempts; exports contain authored lesson text and source reference notes only. PDF preview is the browser’s built-in viewer with manually entered page count/readability; there is no OCR, equation extraction or diagram recognition. Image preview supports zoom. Once structurally complete, download the chapter HTML and put it beside `index-chapitres.html`; both work offline and have no external runtime dependency. Packages include no student identity and label solutions as non-official study guidance.
+
+No textbook pages accompanied the Studio request. The current release delivers the reusable editor and export mechanism only; it does not claim that a particular chapter has been read, solved, translated or verified.
+
+## Resizable tutor chat
+
+Open Prizer and Prizie, then pick **Compact**, **¾ screen** or **Full screen** in the panel header. The selected size is saved only in that browser. The conversation scrolls independently so the language/teacher selectors, voice actions, quick prompts and prompt box remain reachable; the prompt box accepts multiple lines, **Enter** sends and **Shift+Enter** adds a line. The microphone keeps its existing text fallback.
+
 ## Founder backend and dashboard
 
 Configure server-only variables from `.env.example` on the host. Never put real keys in this repository or any client build. `FOUNDER_TOKEN` protects founder reports and source-package downloads. With no token, these endpoints fail closed.

@@ -16,6 +16,10 @@ The three current modes compose one written course and its knowledge fiche. Add 
 
 QCM tests are useful repeated practice, but they do not replace a complete authentic written Bac exam. Add original multi-part mechanical/electrical industrial dossiers with structured responses and a four-hour practice schedule. Extend chapter/subject timed 10/20/40 choices and preserve the existing short mixed Boss mode.
 
+## Chapter Studio content phase
+
+The Chapter Studio now supplies the reusable local-only page inventory, trilingual authoring, review gates and offline HTML/index exporter. The next step is to use an actual teacher- or founder-supplied source chapter: compare every page and inventoried activity, resolve unreadable content, independently review quantitative solutions, and test the resulting Arabic/French/English package on a 390px viewport and offline. No sample lesson is fabricated to make the Studio appear populated; until source material arrives, no new chapter package is claimed complete.
+
 ## Source evidence and Radar
 
 Tag a licensed/public corpus by subject, year, session, chapter and question type. Measure frequency and rotation before displaying probabilities. The current Radar stays editorial, with no calibrated percentages or next-exam claims. Verify the 2027 official programme and orientation guide when published. Expand confirmed official past-paper links for 2000–2026; clearly label gaps and all original era-style practice.

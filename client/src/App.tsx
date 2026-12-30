@@ -20,6 +20,7 @@ import {
 import { TeachersWidget, type WeakChapter } from "./teachers";
 import { DownloadPackageCard } from "./DownloadPackage";
 import { prizerFull, prizieFull, prizerFace, prizieFace } from "./teacherAssets";
+import { ChapterStudio } from "./ChapterStudio";
 
 // Banque complète : questions rédigées + variantes paramétriques à
 // corrigé calculé par le code (centaines par matière, voir generators.ts)
@@ -33,7 +34,7 @@ const LESSON_COUNT = Object.keys(COURSES).length;
 const COUNT_BY_SUBJECT = new Map<string, number>();
 for (const q of ALL_QUESTIONS) COUNT_BY_SUBJECT.set(q.subject, (COUNT_BY_SUBJECT.get(q.subject) ?? 0) + 1);
 
-type View = "home" | "subjects" | "subject" | "practice" | "boss" | "progress" | "papers" | "astra" | "knowledge" | "radar";
+type View = "home" | "subjects" | "subject" | "practice" | "boss" | "progress" | "papers" | "astra" | "knowledge" | "radar" | "studio";
 type SessionKind = "daily" | "subject" | "chapter" | "mistakes" | "boss" | "bonus" | "generated" | "test";
 
 interface Session {
@@ -94,7 +95,7 @@ export function App() {
 
   const [view, setView] = useState<View>(() => {
     const v = window.location.hash.slice(1);
-    return (["home", "subjects", "boss", "progress", "papers", "astra", "knowledge", "radar"] as View[]).includes(v as View) ? v as View : "home";
+    return (["home", "subjects", "boss", "progress", "papers", "astra", "knowledge", "radar", "studio"] as View[]).includes(v as View) ? v as View : "home";
   });
   useEffect(() => { if (view !== "practice" && view !== "subject") history.replaceState(null, "", `#${view}`); }, [view]);
   const [subjectId, setSubjectId] = useState<SubjectId>("technologie-meca");
@@ -306,10 +307,13 @@ export function App() {
               questions: predictedMission(weakChapters, 10), timeLimitSec: 10 * 60,
             })}
             onAstra={() => { setView("astra"); window.scrollTo({ top: 0 }); }}
+            onStudio={() => { setView("studio"); window.scrollTo({ top: 0 }); }}
             bySubject={stats.bySubject}
             generatedOutfits={outfitsQuery.data?.outfits ?? []}
           />
         )}
+
+        {!state.isPending && view === "studio" && <ChapterStudio onBack={() => { setView("home"); window.scrollTo({ top: 0 }); }} />}
 
         {!state.isPending && view === "subjects" && (
           <section aria-label="Toutes les matières">
@@ -550,7 +554,7 @@ function Home(props: {
   bySubject: Map<string, { total: number; correct: number }>;
   onDaily: () => void; onMistakes: () => void; onBoss: () => void; onBonus: () => void;
   onSubject: (id: SubjectId) => void; onTests: () => void; onAstra: () => void;
-  onKnowledge: () => void; onRadar: () => void; onPredicted: () => void;
+  onKnowledge: () => void; onRadar: () => void; onPredicted: () => void; onStudio: () => void;
   generatedOutfits: { teacher: string; outfit: string; url: string }[];
 }) {
   const { stats } = props;
@@ -651,6 +655,13 @@ function Home(props: {
           </span>
         </button>
       </div>
+      <button type="button" onClick={props.onStudio}
+        className="mt-3 w-full rounded-[var(--radius)] border-2 border-[var(--accent)] bg-[var(--surface)] px-4 py-3 text-start font-extrabold">
+        🧩 Chapter Studio — préparer une fiche hors connexion
+        <span className="block text-sm font-semibold text-[var(--dim)]">
+          Outil d’auteur local : inventorier les pages, rédiger en arabe / français / anglais et vérifier avant export.
+        </span>
+      </button>
       <button type="button" onClick={props.onPredicted}
         className="mt-2 w-full rounded-[var(--radius)] bg-[#6741d9] px-4 py-3 text-start font-extrabold text-white">
         🎯 Mission prédiction prof el youm — 10 questions originales style examen

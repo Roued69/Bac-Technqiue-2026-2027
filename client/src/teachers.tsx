@@ -173,6 +173,8 @@ interface RecognitionLike {
   start: () => void; stop: () => void;
 }
 
+type ChatSize = 'compact' | 'threeQuarter' | 'full';
+
 export function TeachersWidget(props: {
   open: boolean;
   onOpen: () => void;
@@ -187,6 +189,12 @@ export function TeachersWidget(props: {
   const [lang, setLang] = useState<TeacherLang>("ar");
   const [teacher, setTeacher] = useState<TeacherChoice>("both");
   const [input, setInput] = useState("");
+  const [chatSize, setChatSize] = useState<ChatSize>(() => {
+    try {
+      const saved = localStorage.getItem('prize2pride-tutor-size');
+      return saved === 'threeQuarter' || saved === 'full' ? saved : 'compact';
+    } catch { return 'compact'; }
+  });
   const [pending, setPending] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [voiceOn, setVoiceOn] = useState(true);
@@ -203,6 +211,11 @@ export function TeachersWidget(props: {
   const recognitionRef = useRef<RecognitionLike | null>(null);
   const t = T[lang];
 
+  function chooseChatSize(size: ChatSize) {
+    setChatSize(size);
+    try { localStorage.setItem('prize2pride-tutor-size', size); } catch { /* Resizing still works when storage is unavailable. */ }
+  }
+
   const history = useQuery({
     queryKey: ["astra-history"],
     queryFn: () => api.getAstraHistory({ limit: 60 }),
@@ -212,7 +225,7 @@ export function TeachersWidget(props: {
   useEffect(() => {
     const el = scrollRef.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [messages.length, pending, quiz, lesson, props.open]);
+  }, [messages.length, pending, quiz, lesson, props.open, chatSize]);
 
   useEffect(() => () => {
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -374,6 +387,11 @@ export function TeachersWidget(props: {
 
   const prizerImg = props.outfitUrls["prizer"] ?? prizerFull;
   const prizieImg = props.outfitUrls["prizie"] ?? prizieFull;
+  const panelSize = chatSize === 'full'
+    ? 'inset-0 h-[100dvh] w-full max-w-none rounded-none border-0'
+    : chatSize === 'threeQuarter'
+      ? 'inset-x-2 bottom-20 h-[78dvh] max-h-[calc(100dvh-6rem)] w-auto rounded-3xl sm:inset-x-[5vw] sm:w-[90vw] sm:max-w-[1100px]'
+      : 'inset-x-2 bottom-20 h-[min(72dvh,620px)] max-h-[calc(100dvh-6rem)] w-auto rounded-3xl sm:inset-x-auto sm:end-4 sm:w-[30rem]';
 
   if (!props.open) {
     return (
@@ -393,20 +411,20 @@ export function TeachersWidget(props: {
 
   return (
     <div role="dialog" aria-label={t.title}
-      className="pop fixed inset-x-2 bottom-24 z-20 mx-auto flex max-h-[calc(100dvh-8rem)] w-auto max-w-xl flex-col overflow-hidden rounded-3xl border-2 border-[#c9a227] bg-[var(--surface)] shadow-2xl sm:inset-x-auto sm:end-4 sm:w-[30rem]">
+      className={`pop fixed ${panelSize} z-20 mx-auto flex flex-col overflow-hidden border-2 border-[#c9a227] bg-[var(--surface)] shadow-2xl`}>
       {/* Full-photo teachers header */}
       <div className="relative shrink-0 bg-[#14213d]">
         <div className="grid grid-cols-2">
           <figure className="relative">
             <img src={prizerImg} alt="Prizer, professeur Astra 7.5, en pied"
-              className="h-56 w-full bg-[#0b1226] object-contain sm:h-64" />
+              className="h-40 w-full bg-[#0b1226] object-contain sm:h-48" />
             <figcaption className="absolute bottom-1 start-2 rounded-full bg-black/55 px-2 py-0.5 text-xs font-extrabold text-white">
               👨‍🏫 Prizer · 25
             </figcaption>
           </figure>
           <figure className="relative">
             <img src={prizieImg} alt="Prizie, professeure Astra 7.5, en pied"
-              className="h-56 w-full bg-[#0b1226] object-contain sm:h-64" />
+              className="h-40 w-full bg-[#0b1226] object-contain sm:h-48" />
             <figcaption className="absolute bottom-1 start-2 rounded-full bg-black/55 px-2 py-0.5 text-xs font-extrabold text-white">
               👩‍🏫 Prizie
             </figcaption>
@@ -419,6 +437,14 @@ export function TeachersWidget(props: {
         <div className="px-4 py-2 text-center">
           <p className="font-extrabold leading-tight text-white">{t.title}</p>
           <p className="text-xs font-semibold text-[#f2c14e]">{t.sub}</p>
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-1.5 px-2 pb-2" role="group" aria-label={lang === 'ar' ? 'حجم نافذة الدردشة' : lang === 'fr' ? 'Taille de la fenêtre de chat' : 'Chat window size'}>
+          {([['compact', lang === 'ar' ? 'مضغوط' : lang === 'fr' ? 'Compact' : 'Compact'], ['threeQuarter', lang === 'ar' ? 'ثلاثة أرباع الشاشة' : lang === 'fr' ? '¾ écran' : '¾ screen'], ['full', lang === 'ar' ? 'ملء الشاشة' : lang === 'fr' ? 'Plein écran' : 'Full screen']] as [ChatSize, string][]).map(([size, label]) => (
+            <button key={size} type="button" aria-pressed={chatSize === size} onClick={() => chooseChatSize(size)}
+              className={`min-h-9 rounded-full px-3 py-1 text-xs font-extrabold ${chatSize === size ? 'bg-[#f2c14e] text-[#14213d]' : 'border border-white/50 text-white'}`}>
+              {label}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -454,7 +480,7 @@ export function TeachersWidget(props: {
 
       {/* Chat */}
       <div ref={scrollRef} dir={lang === "ar" ? "rtl" : "ltr"}
-        className="min-h-40 flex-1 space-y-3 overflow-y-auto bg-[var(--bg)] px-3 py-3">
+        className="min-h-16 flex-1 space-y-3 overflow-y-auto bg-[var(--bg)] px-3 py-3 sm:min-h-24">
         {messages.length === 0 && !pending && (
           <div className="rounded-2xl border border-[#c9a227]/50 bg-[var(--surface)] p-3 text-sm leading-relaxed">
             <p>{t.empty}</p>
@@ -621,18 +647,19 @@ export function TeachersWidget(props: {
 
       {/* Input */}
       <form
-        className="flex shrink-0 items-center gap-2 border-t border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 pb-safe"
+        className="flex shrink-0 items-end gap-2 border-t border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 pb-safe"
         onSubmit={(e) => { e.preventDefault(); send(input); }}>
         <button type="button" onClick={toggleMic} aria-label={t.mic} aria-pressed={listening}
           className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl ${listening ? "animate-pulse bg-[var(--red)] text-white" : "bg-[#14213d] text-[#f2c14e]"}`}>
           🎙️
         </button>
         <label className="sr-only" htmlFor="teachers-input">{t.placeholder}</label>
-        <input id="teachers-input" value={input} {...FIELDS.astraChat.message}
+        <textarea id="teachers-input" rows={2} value={input} {...FIELDS.astraChat.message}
           onChange={(e) => setInput(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(input); } }}
           placeholder={listening ? t.listening : t.placeholder}
           dir="auto"
-          className="min-w-0 flex-1 rounded-full border border-[var(--border)] bg-[var(--bg)] px-4 py-3" />
+          className="min-h-12 max-h-32 min-w-0 flex-1 resize-y rounded-2xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 leading-relaxed" />
         <button type="submit" disabled={chat.isPending || !input.trim()} aria-label={t.send}
           className="h-12 shrink-0 rounded-full bg-[var(--accent)] px-4 font-extrabold text-[var(--on-accent)] disabled:opacity-50">
           {t.send}

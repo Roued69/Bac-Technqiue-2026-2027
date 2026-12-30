@@ -120,3 +120,14 @@ The next content phase should expand teacher-reviewed French, English, Arabic an
 [4]: https://www.reviserbac.tn/sujets/technique/technologie/2025-principale "Technology 2025 main-session public paper page"
 [5]: https://www.gov.uk/guidance/mental-health-support-for-british-nationals-in-tunisia "FCDO mental health and emergency support in Tunisia"
 [6]: https://universnews.tn/numero-vert-pour-les-personnes-en-detresse-psychologique/ "Univers News psychological support line report"
+
+
+## Chapter Studio and resizable tutor augmentation — 30 December 2026
+
+The release adds a client-side, chapter-by-chapter Studio at `/#studio`, based on the attached Bac platform workflow. It supports a human-reviewed page inventory, session-only local PDF/image preview, trilingual lesson and exercise fields, step-by-step answer verification notes, per-choice quiz explanations, glossary entries, a separate original Bac-style problem, readiness checks, and self-contained offline chapter and index exports. Arabic lesson content is RTL; mathematical expressions remain LTR. The browser draft stores author-entered text and page inventory locally; source file bytes remain session-only. No OCR, PDF text extraction, or automatic correctness claim was added.
+
+The tutor panel now has compact, three-quarter-screen and full-screen presets, remembers the selected size on the device, and uses a multiline vertically resizable composer with Enter-to-send and Shift+Enter for a line break. Interactive mobile-preview verification opened the Studio at 390×844 and exercised the three-quarter and fullscreen panel presets; the close button, teacher/language controls, quick prompts, dialogue area and composer were visible. Automated checks passed: **104/104 tests**, client/server TypeScript typechecks, data validation (`errors: []`), and the complete production build (server, client, standalone HTML, and service worker). The 390×844 Chapter Studio screenshot is at `/home/ubuntu/.addon-screenshots/wdp_0e0bfb3ce0c1b933b7ec14f1/20261230-105534-4ho7WA/0-studio.png`.
+
+No source textbook chapter was supplied. Accordingly, no subject chapter is represented as read, translated, solved, or verified; the blank Studio remains blocked by its completeness gate until an author provides and checks the source and all required language fields. A real-device PDF viewer, native microphone, and offline mobile acceptance were not part of this browser check.
+
+At the time this paragraph was written, the work was not yet committed or pushed to either repository and the updated artifacts had not yet received their Drive receipts. Do not treat this report as confirmation of a GitHub push, saved Webdev checkpoint, managed deployment, Pages update, or Drive upload; those outcomes are to be filled only after their receipts are confirmed.
